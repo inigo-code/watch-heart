@@ -88,14 +88,15 @@ export function TitleExtras({ source, sourceId, imdbId, title, year, series, the
             label="IMDb"
             value={data.omdb.imdb.rating}
             sub={`${data.omdb.imdb.votes} votes`}
+            outOf={10}
             onPress={imdbUrl ? () => Linking.openURL(imdbUrl) : undefined}
           />
         )}
-        {data?.omdb?.rottenTomatoes && <Score theme={theme} label="Rotten Tomatoes" value={data.omdb.rottenTomatoes} />}
-        {data?.omdb?.metacritic && <Score theme={theme} label="Metacritic" value={data.omdb.metacritic.split('/')[0]} />}
+        {data?.omdb?.rottenTomatoes && <Score theme={theme} label="Rotten Tomatoes" value={data.omdb.rottenTomatoes} outOf={100} />}
+        {data?.omdb?.metacritic && <Score theme={theme} label="Metacritic" value={data.omdb.metacritic.split('/')[0]} outOf={100} />}
         {/* TMDB's own score whenever IMDb has none yet (new and regional titles), so there's always a score from viewers. */}
         {e.score !== null && !data?.omdb?.imdb && (
-          <Score theme={theme} label="TMDB" value={`${e.score}`} sub={`${compact(e.votes)} votes`} />
+          <Score theme={theme} label="TMDB" value={`${e.score}`} sub={`${compact(e.votes)} votes`} outOf={10} />
         )}
         {imdbUrl && !data?.omdb?.imdb && (
           <Pressable onPress={() => Linking.openURL(imdbUrl)} accessibilityRole="link" style={({ pressed }) => [styles.imdb, { opacity: pressed ? 0.8 : 1 }]}>
@@ -135,15 +136,19 @@ function Score({
   label,
   value,
   sub,
+  outOf,
   onPress,
 }: {
   theme: Theme;
   label: string;
   value: string;
   sub?: string;
+  /** The score's scale (10 or 100): shown beside it, and as the bar that runs the width of the card. */
+  outOf: number;
   onPress?: () => void;
 }) {
   // All scores alike, so none reads as the one to trust; one that opens its site says so with the arrow.
+  const share = Math.min(1, Math.max(0, parseFloat(value) / outOf)) || 0;
   return (
     <Pressable
       onPress={onPress}
@@ -159,7 +164,13 @@ function Score({
         </Text>
         {onPress && <Ionicons name="open-outline" size={12} color={theme.textMuted} />}
       </View>
-      <Text style={[styles.scoreValue, { color: theme.text }]}>{value}</Text>
+      <Text style={[styles.scoreValue, { color: theme.text }]}>
+        {value}
+        {!value.endsWith('%') && <Text style={[styles.scoreOutOf, { color: theme.textMuted }]}> /{outOf}</Text>}
+      </Text>
+      <View style={[styles.bar, { backgroundColor: theme.border }]}>
+        <View style={[styles.barFill, { width: `${share * 100}%`, backgroundColor: theme.textMuted }]} />
+      </View>
       {sub && <Text style={[styles.scoreSub, { color: theme.textMuted }]}>{sub}</Text>}
     </Pressable>
   );
@@ -192,6 +203,9 @@ const styles = StyleSheet.create({
   scoreHead: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   scoreLabel: { flexShrink: 1, fontFamily: fonts.uiSemibold, fontSize: 12 },
   scoreValue: { fontFamily: fonts.display, fontSize: 28, lineHeight: 32, includeFontPadding: false },
+  scoreOutOf: { fontFamily: fonts.ui, fontSize: 12 },
+  bar: { height: 4, borderRadius: 2, overflow: 'hidden', marginTop: 6, marginBottom: 6 },
+  barFill: { height: '100%', borderRadius: 2 },
   scoreSub: { fontFamily: fonts.ui, fontSize: 12 },
   imdb: {
     flexDirection: 'row',
