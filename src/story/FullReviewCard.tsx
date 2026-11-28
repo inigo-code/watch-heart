@@ -128,9 +128,10 @@ const styles = StyleSheet.create({
   meta: { fontFamily: fonts.ticketBold, fontSize: 8, letterSpacing: 1.5 },
   rating: { flexDirection: 'row', alignItems: 'center', marginTop: 2 },
   rule: { borderTopWidth: 1, borderStyle: 'dashed', marginVertical: 16 },
-  heading: { fontFamily: fonts.ticketBold, fontSize: 15, lineHeight: 20, marginBottom: 10 },
+  heading: { fontFamily: fonts.ticketBold, fontSize: 15, lineHeight: 20, marginBottom: 10, textAlign: 'center' },
   body: { flex: 1, overflow: 'hidden' },
-  words: { fontFamily: fonts.ticket },
+  // Justified: the spaces stretch, so where lines break (and so fitReview's count) is the same as left-aligned.
+  words: { fontFamily: fonts.ticket, textAlign: 'justify' },
   foot: { alignItems: 'center', paddingTop: 14 },
   stub: { flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderStyle: 'dashed', borderRadius: 6, paddingHorizontal: 12, height: 30, gap: 10 },
   stubText: { fontFamily: fonts.ticketBold, fontSize: 9, letterSpacing: 2 },
