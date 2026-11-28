@@ -118,10 +118,11 @@ const styles = StyleSheet.create({
   canvas: { width: STORY_W, height: STORY_H, overflow: 'hidden' },
   // Instagram covers the top and bottom of a story with its own buttons; the words stay clear of both.
   inner: { flex: 1, paddingTop: 58, paddingBottom: 30, paddingHorizontal: PAD },
-  head: { flexDirection: 'row', alignItems: 'center', gap: 14 },
+  // The poster and its title sit together in the middle of the card; a long title wraps rather than pushing it off.
+  head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 14 },
   poster: { width: 60, height: 90, borderRadius: 5, overflow: 'hidden', boxShadow: '0 8px 20px rgba(0,0,0,0.45)' },
   noPoster: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  headText: { flex: 1, gap: 3 },
+  headText: { flexShrink: 1, gap: 3 },
   kicker: { fontFamily: fonts.ticketBold, fontSize: 9, letterSpacing: 3 },
   title: { fontFamily: fonts.display, fontSize: 26, lineHeight: 27, letterSpacing: 0.5, includeFontPadding: false },
   meta: { fontFamily: fonts.ticketBold, fontSize: 8, letterSpacing: 1.5 },
