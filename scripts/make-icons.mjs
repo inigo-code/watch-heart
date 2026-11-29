@@ -1,5 +1,7 @@
 // Renders Watch Heart's icons (a film reel with a heart at the hub) to PNG with headless Chrome.
 // Usage (needs puppeteer-core and Chrome): node scripts/make-icons.mjs assets
+// The notification icon (assets/notification-icon.png) is made with the other Heart Apps' in
+// Heart Apps/Tools/expo/notification-icons.mjs, so they stay distinct.
 import puppeteer from 'puppeteer-core';
 
 const out = process.argv[2];
