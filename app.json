@@ -3,7 +3,7 @@
     "name": "Watch Heart",
     "slug": "watch-heart",
     "owner": "inigojo",
-    "version": "1.8.0",
+    "version": "1.9.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "scheme": "watchheart",
@@ -13,7 +13,7 @@
       "bundleIdentifier": "com.inigocode.watchheart"
     },
     "android": {
-      "versionCode": 18,
+      "versionCode": 19,
       "package": "com.inigocode.watchheart",
       "allowBackup": false,
       "adaptiveIcon": {

@@ -50,6 +50,13 @@ export const DATA_SOURCES = {
 type Note = string | { text: string; fromApp: string };
 const NOTES: { id: string; items: Note[] }[] = [
   {
+    id: '1.9.0',
+    items: [
+      'Reminders now show the Watch Heart reel in the status bar, so you can tell them from other apps',
+      'Built on the newest versions of the parts Watch Heart runs on, with their small fixes',
+    ],
+  },
+  {
     id: '1.8.16',
     items: ['Share a long review whole: pick Full review on the story card, and your words fill the card'],
   },
