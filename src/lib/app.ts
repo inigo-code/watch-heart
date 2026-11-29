@@ -391,6 +391,8 @@ function newer(a: string, b: string) {
 // published to a runtime carries it in expoConfig, so the runtime names the build. Without one (a launch of the
 // build's own bundle), expoConfig.version is the build's. The website has neither, so it reads '0'.
 const BUILD_OF_RUNTIME: Record<string, string> = {
+  'f6114489cdeb9c28e2eec5bd36adb07ad0f09e42': '1.9.0',
+  'a7da786d6a3a0d07472260033d08ff6c1e849e29': '1.9.0',
   '2479c13f94f80fb5842b425b01a7409af7d6b0a7': '1.7.3',
   '314b51ee52cfb71f4ac248f963f3cd29948609c1': '1.8.0',
 };
