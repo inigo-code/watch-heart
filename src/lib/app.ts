@@ -51,7 +51,7 @@ type Note = string | { text: string; fromApp: string };
 const NOTES: { id: string; items: Note[] }[] = [
   {
     id: '1.9.7',
-    items: ['The Trending chart is redrawn like the big streaming apps: each number stands exactly as tall as its poster, with the poster covering its edge, and stays in place whatever your text size'],
+    items: ['The Trending chart is redrawn like the big streaming apps: each number stands exactly as tall as its poster, every one tucks behind it the same way, and they stay in place whatever your text size'],
   },
   {
     id: '1.9.6',

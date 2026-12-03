@@ -83,30 +83,40 @@ const RING = Array.from({ length: 16 }, (_, k) => [Math.cos((k * Math.PI) / 8), 
 // The figures are the UI face's bold, narrowed a little, as the streaming charts' are. Its figures stand 0.73em tall
 // and start 0.24em below the top of the line; the phone reports its own measure once the text is laid out. They
 // never grow with the phone's text size, which would push them off their posters.
-const NARROW = 0.85;
+const NARROW = 0.8;
 const CAP = 0.73;
 const CAP_TOP = 0.24;
+// How far each figure runs on behind its poster, as a share of the poster's width.
+const TUCK = 0.2;
 
-function OutlinedNumeral({ n, height, width, stroke, theme }: { n: number; height: number; width: number; stroke: number; theme: Theme }) {
+function OutlinedNumeral({ n, height, width, lane, stroke, theme }: { n: number; height: number; width: number; lane: number; stroke: number; theme: Theme }) {
   const size = height / CAP;
   const [capTop, setCapTop] = useState(size * CAP_TOP);
-  const pad = Math.ceil(stroke * 2) + 2;
-  const glyph = [ranked.number, { fontSize: size, letterSpacing: n >= 10 ? -size * 0.04 : 0 }];
+  const [boxHeight, setBoxHeight] = useState(size * 1.22);
+  const ten = n >= 10;
+  const glyph = [ranked.number, { fontSize: size, letterSpacing: ten ? -size * 0.04 : 0 }];
   const onLayout = (e: TextLayoutEvent) => {
     const line = e.nativeEvent.lines[0];
     if (!line?.capHeight) return;
     const top = line.y + line.ascender - line.capHeight;
     if (Math.abs(top - capTop) > 0.5) setCapTop(top);
+    if (Math.abs(line.height - boxHeight) > 0.5) setBoxHeight(line.height);
   };
+  // Each figure is pinned by its right edge, a fixed way behind its poster, so a narrow 1 tucks in like the rest;
+  // "10" instead starts a touch left of its lane and slides its 0 behind the poster. The box only holds the text
+  // (wide enough that it never wraps); the figure is moved up so its top meets the poster's top.
+  const boxWidth = ten ? width * 2.6 : width * 1.5;
+  const left = ten ? -width * 0.1 : lane + width * TUCK - boxWidth;
+  const capStart = capTop / boxHeight;
+  const capEnd = (capTop + height) / boxHeight;
   return (
-    // Clipped to the poster's height (plus room for the outline), so the figure runs exactly top to foot.
     <View
-      style={[ranked.numeral, { top: -pad, height: height + pad * 2, left: width * (n >= 10 ? -0.1 : -0.02), width: width * 2.6 }]}
+      style={[ranked.numeral, { left, width: boxWidth, alignItems: ten ? 'flex-start' : 'flex-end' }]}
       importantForAccessibility="no-hide-descendants"
       accessibilityElementsHidden
       pointerEvents="none"
     >
-      <View style={[ranked.figure, { transform: [{ translateY: pad - capTop }, { scaleX: NARROW }] }]}>
+      <View style={[{ transformOrigin: ten ? 'left top' : 'right top', transform: [{ translateY: -capTop }, { scaleX: NARROW }] }]}>
         {RING.map(([x, y], k) => (
           <Text
             key={k}
@@ -120,8 +130,13 @@ function OutlinedNumeral({ n, height, width, stroke, theme }: { n: number; heigh
         <Text numberOfLines={1} allowFontScaling={false} onTextLayout={onLayout} style={[glyph, { color: theme.numeralFill }]}>
           {n}
         </Text>
+        <LinearGradient
+          colors={[`${theme.numeralFill}00`, `${theme.numeralFill}00`, `${theme.numeralFill}80`]}
+          locations={[0, Math.max(0, capStart), Math.min(1, capEnd)]}
+          style={StyleSheet.absoluteFill}
+          pointerEvents="none"
+        />
       </View>
-      <LinearGradient colors={[`${theme.numeralFill}00`, `${theme.numeralFill}80`]} style={StyleSheet.absoluteFill} pointerEvents="none" />
     </View>
   );
 }
@@ -130,17 +145,17 @@ export function RankedRow({ titles, theme, seen, width = 112 }: { titles: Title[
   const height = width * 1.5;
   // Every item takes the same room: a lane before the poster where about three quarters of the figure shows, the
   // poster over the rest, then a gap. "10" starts a touch further left and slides its 0 behind the poster.
-  const lane = Math.round(width * 0.72);
+  const lane = Math.round(width * 0.8);
   const gap = Math.round(width * 0.28);
   const stroke = Math.max(1.25, width * 0.012);
   return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={rail.edge} contentContainerStyle={[styles.row, { gap }]}>
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={rail.edge} contentContainerStyle={[styles.row, { gap, paddingTop: 3 }]}>
       {titles
         .filter((t) => t.posterUrl)
         .slice(0, 10)
         .map((t, i) => (
           <View key={`${t.source}:${t.sourceId}`} style={ranked.item}>
-            <OutlinedNumeral n={i + 1} height={height} width={width} stroke={stroke} theme={theme} />
+            <OutlinedNumeral n={i + 1} height={height} width={width} lane={lane} stroke={stroke} theme={theme} />
             <Tap
               onPressIn={() => warmTitle(t)}
               onPress={() => openTitle(t)}
@@ -171,8 +186,7 @@ export function RankedRow({ titles, theme, seen, width = 112 }: { titles: Title[
 const ranked = StyleSheet.create({
   item: { flexDirection: 'row', alignItems: 'flex-start' },
   // Behind the poster, which comes later and so is drawn on top.
-  numeral: { position: 'absolute', overflow: 'hidden' },
-  figure: { alignSelf: 'flex-start', transformOrigin: 'left top' },
+  numeral: { position: 'absolute', top: 0 },
   number: { fontFamily: fonts.uiBold, includeFontPadding: false },
   ring: { position: 'absolute', left: 0, right: 0, top: 0 },
 });
