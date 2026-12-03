@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text } from '@/components/AppText';
 import { HeaderDisc } from '@/components/BackDisc';
 import { Stars } from '@/components/Film';
-import { Hero } from '@/components/Hero';
+import { Hero, heroHeight } from '@/components/Hero';
 import { trackable } from '@/api/episodes';
 import { DangerButton } from '@/components/DangerButton';
 import { AddToList } from '@/components/lists/AddToList';
@@ -296,7 +296,7 @@ export default function EntryScreen() {
           <DangerButton theme={theme} label="Move to trash" onPress={() => setTrashing(true)} />
         </View>
       </Animated.ScrollView>
-      <TopScrim scrollY={scrollY} theme={theme} topInset={insets.top} from={Math.round(width * 0.56) - 56} />
+      <TopScrim scrollY={scrollY} theme={theme} topInset={insets.top} from={heroHeight(width) - 56} />
       <AddToList item={listing ? entry : null} theme={theme} onClose={() => setListing(false)} />
       <ConfirmTrash title={trashing ? entry.title : null} onConfirm={remove} onClose={() => setTrashing(false)} />
     </View>

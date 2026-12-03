@@ -13,7 +13,7 @@ import { EASE, Tap, useReducedMotion } from '@/components/Motion';
 import { trackable } from '@/api/episodes';
 import { browseGenre } from '@/api/tmdb';
 import { Stars } from '@/components/Film';
-import { Hero } from '@/components/Hero';
+import { Hero, heroHeight } from '@/components/Hero';
 import { AddToList } from '@/components/lists/AddToList';
 import { MovieNightCard, MovieNightSheet, useMovieNights } from '@/components/MovieNight';
 import { SectionLabel } from '@/components/SectionLabel';
@@ -211,8 +211,8 @@ export default function TitleScreen() {
         </Animated.View>
         )}
       </Animated.ScrollView>
-      {/* The backdrop is the width × 0.56; the bar fills in as its bottom passes under it. */}
-      <TopScrim scrollY={scrollY} theme={theme} topInset={insets.top} from={Math.round(width * 0.56) - 56} />
+      {/* The bar fills in as the backdrop's bottom passes under it. */}
+      <TopScrim scrollY={scrollY} theme={theme} topInset={insets.top} from={heroHeight(width) - 56} />
       <AddToList item={listing ? t : null} theme={theme} onClose={() => setListing(false)} />
       {days.sheet}
       <MovieNightSheet t={t} visible={planning} theme={theme} onClose={() => setPlanning(false)} />

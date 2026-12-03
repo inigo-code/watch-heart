@@ -50,6 +50,14 @@ export const DATA_SOURCES = {
 type Note = string | { text: string; fromApp: string };
 const NOTES: { id: string; items: Note[] }[] = [
   {
+    id: '1.9.2',
+    items: [
+      'Trending this week is a top ten chart, each poster standing on its place number',
+      'Continue watching shows each show as a wide card over its own picture, with the next episode and how far you are',
+      'A title’s page opens on a taller, clearer picture of the film before it fades into the page',
+    ],
+  },
+  {
     id: '1.9.1',
     items: [
       'Continue watching on Home shows how far you are through each show, and how many episodes are left',

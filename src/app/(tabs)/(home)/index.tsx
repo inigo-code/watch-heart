@@ -1,7 +1,9 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { Image } from 'expo-image';
+import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Text } from '@/components/AppText';
@@ -12,7 +14,6 @@ import { watchRegion } from '@/api/omdb';
 import { refreshAnswers } from '@/api/cache';
 import { inCinemasQuery, nowPlayingTmdb, trendingAllTmdb } from '@/api/tmdb';
 import { AppHeader } from '@/components/AppHeader';
-import { Poster } from '@/components/Film';
 import { FriendsRow } from '@/components/home/FriendsRow';
 import { Greeting } from '@/components/home/Greeting';
 import { PeopleRow } from '@/components/home/PeopleRow';
@@ -22,7 +23,7 @@ import { WeekStrip } from '@/components/home/WeekStrip';
 import { RegionalRows } from '@/components/home/RegionalRows';
 import { browse } from '@/components/discover/browse';
 import { MovieNightCard, useMovieNights } from '@/components/MovieNight';
-import { RowHead, TitleRow } from '@/components/title/Rows';
+import { RankedRow, RowHead, TitleRow, rail } from '@/components/title/Rows';
 import { today } from '@/lib/dates';
 import { inCountry } from '@/lib/discover';
 import { isOffline } from '@/lib/errors';
@@ -36,7 +37,7 @@ import { useSettings } from '@/settings/SettingsProvider';
 import { useDiary } from '@/store/DiaryStore';
 import { useSync } from '@/sync/SyncProvider';
 import { useFriends } from '@/friends/FriendsProvider';
-import type { Title } from '@/store/types';
+import type { Title, WatchItem } from '@/store/types';
 
 /**
  * Home: your diary first (this week, what you're watching, friends), then ways to something new: what the
@@ -141,45 +142,10 @@ export default function HomeScreen() {
       {continuing.length > 0 && (
         <View style={styles.block}>
           <RowHead title="Continue watching" theme={theme} more="All" onMore={() => router.navigate({ pathname: '/watchlist', params: { view: 'watching' } })} />
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row}>
-            {continuing.map((w) => {
-              const next = nextUp(w.track!);
-              const c = counts(w.track!);
-              const done = c.aired ? c.seen / c.aired : 0;
-              return (
-                <Tap
-                  key={w.id}
-                  onPress={() => router.push({ pathname: '/track', params: { id: w.id } })}
-                  accessibilityRole="button"
-                  accessibilityLabel={`${w.title}${next ? `, next: season ${next.season} episode ${next.number}` : ''}${c.left ? `, ${c.left} to go` : ''}`}
-                  style={{ width: 104 }}
-                >
-                  {/* The badge sits on the poster's corner, clear of the name below. */}
-                  <View>
-                    <Poster uri={w.posterUrl} title={w.title} width={104} theme={theme} radius={6} />
-                    {next && (
-                      <View style={[styles.episode, { backgroundColor: theme.accent }]}>
-                        <Text style={[styles.episodeText, { color: theme.accentText }]}>
-                          S{next.season} E{next.number}
-                        </Text>
-                      </View>
-                    )}
-                  </View>
-                  {/* How far through what has aired, as on a player's resume bar. */}
-                  <View style={[styles.track, { backgroundColor: theme.border }]}>
-                    <View style={[styles.trackFill, { width: `${Math.round(done * 100)}%`, backgroundColor: theme.accent }]} />
-                  </View>
-                  <Text style={[styles.name, { color: theme.text }]} numberOfLines={1}>
-                    {w.title}
-                  </Text>
-                  {c.left > 0 && (
-                    <Text style={[styles.left, { color: theme.textMuted }]} numberOfLines={1}>
-                      {c.left === 1 ? '1 episode to go' : `${c.left} episodes to go`}
-                    </Text>
-                  )}
-                </Tap>
-              );
-            })}
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={rail.edge} contentContainerStyle={styles.resumeRow}>
+            {continuing.map((w) => (
+              <ResumeCard key={w.id} item={w} theme={theme} wide={continuing.length === 1} />
+            ))}
           </ScrollView>
         </View>
       )}
@@ -191,7 +157,7 @@ export default function HomeScreen() {
       {(trendingTitles === null || trendingTitles.length > 0) && (
         <View style={styles.block}>
           <RowHead title="Trending this week" theme={theme} more="See all" onMore={() => router.navigate('/search')} />
-          {trendingTitles ? <TitleRow titles={trendingTitles} theme={theme} seen={seen} /> : <Skeleton theme={theme} />}
+          {trendingTitles ? <RankedRow titles={trendingTitles} theme={theme} seen={seen} /> : <Skeleton theme={theme} width={112} />}
         </View>
       )}
 
@@ -229,6 +195,54 @@ export default function HomeScreen() {
   );
 }
 
+/**
+ * A show you're part-way through, as a player's resume card: the backdrop (the poster when there is none), the
+ * next episode on a badge, the name over a dark fade at the foot, and how far through what has aired along the
+ * bottom edge. One show alone takes the page's width.
+ */
+function ResumeCard({ item: w, theme, wide }: { item: WatchItem; theme: Theme; wide: boolean }) {
+  const { width: screen } = useWindowDimensions();
+  const width = wide ? screen - 32 : Math.min(280, screen * 0.72);
+  const next = nextUp(w.track!);
+  const c = counts(w.track!);
+  const done = c.aired ? c.seen / c.aired : 0;
+  const picture = w.backdropUrl ?? w.posterUrl;
+  return (
+    <Tap
+      onPress={() => router.push({ pathname: '/track', params: { id: w.id } })}
+      accessibilityRole="button"
+      accessibilityLabel={`${w.title}${next ? `, next: season ${next.season} episode ${next.number}` : ''}${c.left ? `, ${c.left} to go` : ''}`}
+      style={{ width }}
+    >
+      <View style={[styles.resume, { height: Math.round(width * 9 / 16), backgroundColor: theme.card }]}>
+        {picture ? <Image source={picture} style={StyleSheet.absoluteFill} contentFit="cover" transition={200} recyclingKey={w.id} /> : null}
+        <LinearGradient colors={['transparent', 'rgba(0,0,0,0.82)']} locations={[0.35, 1]} style={StyleSheet.absoluteFill} />
+        {next && (
+          <View style={[styles.episodeTop, { backgroundColor: theme.accentOnDark }]}>
+            <Text style={[styles.episodeText, { color: '#120F08' }]}>
+              S{next.season} E{next.number}
+            </Text>
+          </View>
+        )}
+        <View style={styles.resumeFoot}>
+          <Text style={styles.resumeTitle} numberOfLines={1}>
+            {w.title}
+          </Text>
+          {c.left > 0 && (
+            <Text style={styles.resumeSub} numberOfLines={1}>
+              {c.left === 1 ? '1 episode to go' : `${c.left} episodes to go`}
+            </Text>
+          )}
+        </View>
+        {/* How far through what has aired, as on a player's resume bar. */}
+        <View style={styles.resumeTrack}>
+          <View style={[styles.trackFill, { width: `${Math.round(done * 100)}%`, backgroundColor: theme.accentOnDark }]} />
+        </View>
+      </View>
+    </Tap>
+  );
+}
+
 /** Grey poster shapes while a row loads, so the page keeps its shape. */
 function Skeleton({ theme, width = 104 }: { theme: Theme; width?: number }) {
   return (
@@ -244,13 +258,17 @@ const styles = StyleSheet.create({
   content: { paddingHorizontal: 16, gap: 32 },
   block: { gap: 10 },
   row: { flexDirection: 'row', gap: 12, paddingRight: 16 },
-  name: { fontSize: font.footnote, fontWeight: '600', marginTop: 8, lineHeight: 18 },
   headGroup: { gap: 4 },
   because: { fontFamily: fonts.ui, fontSize: font.caption, lineHeight: 17 },
   episode: { position: 'absolute', left: 6, bottom: 6, borderRadius: 4, paddingHorizontal: 6, paddingVertical: 2 },
-  track: { height: 3, borderRadius: 2, marginTop: 6, overflow: 'hidden' },
+  episodeTop: { position: 'absolute', left: 10, top: 10, borderRadius: 4, paddingHorizontal: 6, paddingVertical: 2 },
   trackFill: { height: 3, borderRadius: 2 },
-  left: { fontFamily: fonts.ui, fontSize: font.caption, marginTop: 2 },
+  resumeRow: { flexDirection: 'row', gap: 12, paddingHorizontal: 16 },
+  resume: { borderRadius: 10, overflow: 'hidden', justifyContent: 'flex-end' },
+  resumeFoot: { paddingHorizontal: 12, paddingBottom: 14, gap: 1 },
+  resumeTitle: { fontFamily: fonts.uiSemibold, fontSize: font.headline, color: '#F4EFE6' },
+  resumeSub: { fontFamily: fonts.ui, fontSize: font.caption, color: 'rgba(244,239,230,0.78)' },
+  resumeTrack: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 3, backgroundColor: 'rgba(255,255,255,0.22)' },
   episodeText: { fontFamily: fonts.uiSemibold, fontSize: 12 },
   discover: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 48, paddingVertical: 10, borderRadius: 24 },
   discoverText: { fontFamily: fonts.uiSemibold, fontSize: font.footnote },

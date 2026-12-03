@@ -69,6 +69,55 @@ export function TitleRow({ titles, theme, seen, width = 104 }: { titles: Title[]
   );
 }
 
+/**
+ * A chart: the top ten, each poster stepping off its place number in the marquee face, as streaming apps
+ * show their top tens. The number sits behind the poster's left edge, in a quiet ink, so the posters lead.
+ */
+export function RankedRow({ titles, theme, seen, width = 112 }: { titles: Title[]; theme: Theme; seen?: (t: Title) => boolean; width?: number }) {
+  const height = width * 1.5;
+  return (
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={rail.edge} contentContainerStyle={[styles.row, { gap: 10 }]}>
+      {titles
+        .filter((t) => t.posterUrl)
+        .slice(0, 10)
+        .map((t, i) => (
+          <View key={`${t.source}:${t.sourceId}`} style={ranked.item}>
+            <View style={[ranked.numberBox, { height }]} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+              <Text style={[ranked.number, { color: theme.numeral, fontSize: height * 0.92, lineHeight: height * 0.92 }]}>{i + 1}</Text>
+            </View>
+            <Tap
+              onPressIn={() => warmTitle(t)}
+              onPress={() => openTitle(t)}
+              accessibilityRole="button"
+              accessibilityLabel={`Number ${i + 1}: ${t.title}${t.year ? `, ${t.year}` : ''}`}
+              style={{ width, marginLeft: -12 }}
+            >
+              <View>
+                <Poster uri={t.posterUrl} title={t.title} width={width} theme={theme} radius={6} style={seen?.(t) && styles.watched} />
+                {seen?.(t) && (
+                  <View style={[styles.seen, { backgroundColor: theme.accent }]}>
+                    <Ionicons name="checkmark" size={13} color={theme.accentText} />
+                  </View>
+                )}
+              </View>
+              <Text style={[styles.name, { color: theme.text }]} numberOfLines={2}>
+                {t.title}
+              </Text>
+              {!!t.year && <Text style={[styles.sub, { color: theme.textMuted }]}>{t.year}</Text>}
+            </Tap>
+          </View>
+        ))}
+    </ScrollView>
+  );
+}
+
+const ranked = StyleSheet.create({
+  item: { flexDirection: 'row', alignItems: 'flex-start' },
+  numberBox: { justifyContent: 'flex-end' },
+  // Bebas Neue's figures sit high in their line: nudged down so they stand on the poster's foot.
+  number: { fontFamily: fonts.display, includeFontPadding: false, marginBottom: -10, letterSpacing: -2 },
+});
+
 /** A sideways row of people: photo, name, and their role (the character, or the job). */
 export function PeopleRow({ people, theme }: { people: Person[]; theme: Theme }) {
   return (

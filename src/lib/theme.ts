@@ -29,6 +29,12 @@ const dark = {
   overlay: 'rgba(0,0,0,0.65)',
   /** Perforations and sprocket holes: cut out of the card, so they show the screen behind. */
   hole: '#0B0A0D',
+  /** The big chart numbers behind ranked posters: there, but quieter than any text. */
+  numeral: '#3A3442',
+  /** Premium (planned, not shown yet): foil gold, the ink on it, and a soft ground. Its own colour, so it reads beside any accent. */
+  premium: '#E9C97C',
+  premiumInk: '#1A1206',
+  premiumSoft: '#2A2213',
 };
 
 const light: typeof dark = {
@@ -53,6 +59,10 @@ const light: typeof dark = {
   toastText: '#F3EDE1',
   overlay: 'rgba(20,16,12,0.45)',
   hole: '#F3EDE1',
+  numeral: '#DCD0BC',
+  premium: '#8F6A12',
+  premiumInk: '#FFFFFF',
+  premiumSoft: '#F2E6C6',
 };
 
 export type Theme = typeof dark;
@@ -86,6 +96,9 @@ export const font = {
   largeTitle: 30,
   marquee: 44,
 } as const;
+
+/** Premium's foil, top to bottom, for its badge and card edges (planned, not shown yet). */
+export const PREMIUM_FOIL = ['#F7E6B0', '#D7A84A', '#A8781E'] as const;
 
 export const shadow = {
   subtle: '0 1px 3px rgba(0, 0, 0, 0.18)',

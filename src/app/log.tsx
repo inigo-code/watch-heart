@@ -17,7 +17,7 @@ import { CompanionField } from '@/components/CompanionField';
 import { DangerButton } from '@/components/DangerButton';
 import { ConfirmTrash } from '@/components/ConfirmTrash';
 import { Chip, StarInput } from '@/components/Film';
-import { Hero } from '@/components/Hero';
+import { Hero, heroHeight } from '@/components/Hero';
 import { LoggedStamp } from '@/components/LoggedStamp';
 import { Pop, Tap, useReducedMotion } from '@/components/Motion';
 import { SectionLabel } from '@/components/SectionLabel';
@@ -620,7 +620,7 @@ function LogForm() {
         </Pressable>
       </View>
       {/* Over the backdrop the bar is clear; once the backdrop has scrolled away it fills in, so the form never runs under Back and Save. */}
-      {!manual && <TopScrim scrollY={scrollY} theme={theme} topInset={insets.top} from={Math.round(width * 0.56) - 56} />}
+      {!manual && <TopScrim scrollY={scrollY} theme={theme} topInset={insets.top} from={heroHeight(width) - 56} />}
       <ActionSheet
         visible={askDiscard}
         title="Discard your changes?"

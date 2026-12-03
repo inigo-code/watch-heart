@@ -23,6 +23,13 @@ type HeroTitle = {
   credit?: string | null;
 };
 
+/**
+ * The backdrop's height below the status bar: taller than the picture's own 16:9, so more of the film shows
+ * before it fades into the page, as on the big streaming apps. Pages that fill their top bar in as the backdrop
+ * passes under it read this too.
+ */
+export const heroHeight = (width: number) => Math.round(width * 0.72);
+
 const CREDIT_LABEL: Record<MediaKind, string> = { movie: 'Directed by', tv: 'On', anime: 'Studio' };
 
 /**
@@ -41,7 +48,7 @@ export function Hero({ t, theme, topInset = 0, onPoster, scrollY, pending, child
 }) {
   const { width } = useWindowDimensions();
   const backdrop = t.backdropUrl ?? t.posterUrl;
-  const height = Math.round(width * 0.56) + topInset;
+  const height = heroHeight(width) + topInset;
   // A series' running time is per episode. Anime films (Spirited Away) are logged as anime but run
   // longer than any episode, so they read as a plain running time.
   const perEpisode = t.kind !== 'movie' && !!t.runtime && t.runtime < 70;
@@ -53,7 +60,8 @@ export function Hero({ t, theme, topInset = 0, onPoster, scrollY, pending, child
         <Animated.View style={[StyleSheet.absoluteFill, scrollY && { transform: [{ translateY: scrollY.interpolate({ inputRange: [0, height], outputRange: [0, height * 0.35], extrapolate: 'clamp' }) }] }]}>
           {backdrop && <Image source={backdrop} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="memory-disk" transition={250} blurRadius={t.backdropUrl ? 0 : 18} />}
         </Animated.View>
-        <LinearGradient colors={['rgba(0,0,0,0.45)', 'transparent', theme.bg]} locations={[0, 0.35, 1]} style={StyleSheet.absoluteFill} />
+        {/* A light shade at the top for the back button, the picture clear through the middle, then the lights go down. */}
+        <LinearGradient colors={['rgba(0,0,0,0.4)', 'transparent', 'transparent', theme.bg]} locations={[0, 0.22, 0.5, 1]} style={StyleSheet.absoluteFill} />
       </View>
       <View style={styles.row}>
         {onPoster ? (
@@ -107,7 +115,7 @@ function Ghost({ theme, width }: { theme: Theme; width: `${number}%` }) {
 
 const styles = StyleSheet.create({
   ghost: { position: 'absolute', left: 0, top: '22%', bottom: '22%', borderRadius: 4 },
-  row: { flexDirection: 'row', gap: 14, paddingHorizontal: 16, marginTop: -70, alignItems: 'flex-end' },
+  row: { flexDirection: 'row', gap: 14, paddingHorizontal: 16, marginTop: -84, alignItems: 'flex-end' },
   poster: { borderWidth: StyleSheet.hairlineWidth, boxShadow: '0 8px 24px rgba(0,0,0,0.5)' },
   posterBadge: { position: 'absolute', right: 6, bottom: 6, width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   info: { flex: 1, gap: 4, paddingBottom: 2 },
