@@ -107,12 +107,15 @@ function OutlinedNumeral({ n, size, stroke, theme }: { n: number; size: number; 
 
 export function RankedRow({ titles, theme, seen, width = 112 }: { titles: Title[]; theme: Theme; seen?: (t: Title) => boolean; width?: number }) {
   const height = width * 1.5;
-  // Each rank stands in a fixed lane and runs on under its poster, as on the big streaming apps, so the posters keep
-  // an even rhythm. "10" gets a wider lane with its figures closed up a little, so both outlines stay whole.
+  // Each rank has a fixed lane before its poster, so the posters keep an even rhythm. "10" gets a wider lane with its
+  // figures closed up a little, so both outlines stay whole.
   const lane = Math.round(width * 0.46);
   const wideLane = Math.round(width * 0.98);
   const size = height * 0.92;
   const stroke = Math.max(1.5, width * 0.016);
+  // Every number is pinned by its right edge, a fixed bit behind its poster, so each one tucks under the same way
+  // whatever the figure's width, as on the streaming charts. The box runs wide to the left so a figure never clips.
+  const tuck = Math.round(width * 0.16);
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} style={rail.edge} contentContainerStyle={[styles.row, { gap: 8 }]}>
       {titles
@@ -120,7 +123,11 @@ export function RankedRow({ titles, theme, seen, width = 112 }: { titles: Title[
         .slice(0, 10)
         .map((t, i) => (
           <View key={`${t.source}:${t.sourceId}`} style={ranked.item}>
-            <View style={[ranked.numberBox, { height }]} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+            <View
+              style={[ranked.numberBox, { height, left: -width, width: width + (i + 1 >= 10 ? wideLane : lane) + tuck }]}
+              importantForAccessibility="no-hide-descendants"
+              accessibilityElementsHidden
+            >
               <OutlinedNumeral n={i + 1} size={size} stroke={stroke} theme={theme} />
             </View>
             <Tap
@@ -152,7 +159,7 @@ export function RankedRow({ titles, theme, seen, width = 112 }: { titles: Title[
 const ranked = StyleSheet.create({
   item: { flexDirection: 'row', alignItems: 'flex-start' },
   // Behind the poster (which comes later, so it is drawn on top), from the lane's left edge.
-  numberBox: { position: 'absolute', left: -2, top: 0, justifyContent: 'flex-end' },
+  numberBox: { position: 'absolute', top: 0, justifyContent: 'flex-end', alignItems: 'flex-end' },
   // Bebas Neue's figures sit high in their line: nudged down so they stand on the poster's foot.
   numeral: { marginBottom: -10 },
   number: { fontFamily: fonts.display, includeFontPadding: false, letterSpacing: -2 },
