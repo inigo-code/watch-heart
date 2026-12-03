@@ -75,22 +75,32 @@ export function TitleRow({ titles, theme, seen, width = 104 }: { titles: Title[]
  */
 export function RankedRow({ titles, theme, seen, width = 112 }: { titles: Title[]; theme: Theme; seen?: (t: Title) => boolean; width?: number }) {
   const height = width * 1.5;
+  // Each rank stands in a fixed lane and runs on under its poster, as on the big streaming apps, so the posters keep
+  // an even rhythm. "10" gets a slightly wider lane with its figures closed up, so both stay readable.
+  const lane = Math.round(width * 0.46);
+  const wideLane = Math.round(width * 0.8);
+  const size = height * 0.92;
   return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={rail.edge} contentContainerStyle={[styles.row, { gap: 10 }]}>
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={rail.edge} contentContainerStyle={[styles.row, { gap: 8 }]}>
       {titles
         .filter((t) => t.posterUrl)
         .slice(0, 10)
         .map((t, i) => (
           <View key={`${t.source}:${t.sourceId}`} style={ranked.item}>
             <View style={[ranked.numberBox, { height }]} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
-              <Text style={[ranked.number, { color: theme.numeral, fontSize: height * 0.92, lineHeight: height * 0.92 }]}>{i + 1}</Text>
+              <Text
+                numberOfLines={1}
+                style={[ranked.number, { color: theme.numeral, fontSize: size, lineHeight: size, letterSpacing: i + 1 >= 10 ? -size * 0.1 : -2 }]}
+              >
+                {i + 1}
+              </Text>
             </View>
             <Tap
               onPressIn={() => warmTitle(t)}
               onPress={() => openTitle(t)}
               accessibilityRole="button"
               accessibilityLabel={`Number ${i + 1}: ${t.title}${t.year ? `, ${t.year}` : ''}`}
-              style={{ width, marginLeft: -12 }}
+              style={{ width, marginLeft: i + 1 >= 10 ? wideLane : lane }}
             >
               <View>
                 <Poster uri={t.posterUrl} title={t.title} width={width} theme={theme} radius={6} style={seen?.(t) && styles.watched} />
@@ -113,7 +123,8 @@ export function RankedRow({ titles, theme, seen, width = 112 }: { titles: Title[
 
 const ranked = StyleSheet.create({
   item: { flexDirection: 'row', alignItems: 'flex-start' },
-  numberBox: { justifyContent: 'flex-end' },
+  // Behind the poster (which comes later, so it is drawn on top), from the lane's left edge.
+  numberBox: { position: 'absolute', left: -2, top: 0, justifyContent: 'flex-end' },
   // Bebas Neue's figures sit high in their line: nudged down so they stand on the poster's foot.
   number: { fontFamily: fonts.display, includeFontPadding: false, marginBottom: -10, letterSpacing: -2 },
 });
