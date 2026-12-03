@@ -27,7 +27,7 @@ import { showInfo, trackable } from '@/api/episodes';
 import type { ShowInfo } from '@/api/episodes';
 import { TitlePicker } from '@/components/TitlePicker';
 import { useToast } from '@/components/Toast';
-import { daysAgo, friendlyDate, isoDate, parseIso, today } from '@/lib/dates';
+import { daysAgo, friendlyDate, isoDate, onDate, parseIso, today } from '@/lib/dates';
 import { blankDraft } from '@/lib/entryDraft';
 import { easeNextLayout } from '@/lib/motion';
 import { useDraftPoster } from '@/lib/posterDraft';
@@ -458,7 +458,7 @@ function LogForm() {
               </ScrollView>
               {!!draft.season && (!editing || editing.season !== draft.season) && (
                 <Text style={[styles.hint, { color: theme.textMuted }]}>
-                  Logging it ticks off Season {draft.season}’s episodes on the Episodes page, {quickDate === 'unknown' ? 'with the date unknown' : `seen ${friendlyDate(draft.watchedOn).toLowerCase()}`}.
+                  Logging it ticks off Season {draft.season}’s episodes on the Episodes page, {quickDate === 'unknown' ? 'with the date unknown' : `seen ${onDate(draft.watchedOn)}`}.
                 </Text>
               )}
             </Field>

@@ -9,7 +9,7 @@ import { BottomSheet } from '@/components/BottomSheet';
 import { StarInput } from '@/components/Film';
 import { Tap } from '@/components/Motion';
 import { SectionLabel } from '@/components/SectionLabel';
-import { friendlyDate, today } from '@/lib/dates';
+import { friendlyDate, onDate, today } from '@/lib/dates';
 import { UNKNOWN_DAY } from '@/lib/tracking';
 import { font, fonts } from '@/lib/theme';
 import type { Theme } from '@/lib/theme';
@@ -73,7 +73,7 @@ export function EpisodeSheet({ episode, theme, seen, seenOn, rating, onRate, onT
                 <Ionicons name="calendar-outline" size={16} color={theme.accent} />
                 <Text style={[styles.dayText, { color: theme.text }]}>
                   {seen && seenOn
-                    ? `${seenOn === UNKNOWN_DAY ? 'Seen, date unknown' : `Seen ${friendlyDate(seenOn).toLowerCase()}`}. Change the day`
+                    ? `${seenOn === UNKNOWN_DAY ? 'Seen, date unknown' : `Seen ${onDate(seenOn)}`}. Change the day`
                     : 'Watched it another day? Choose the day'}
                 </Text>
               </Tap>

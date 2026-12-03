@@ -6,6 +6,7 @@ import { releaseDay } from '@/api/tmdb';
 import { startBackgroundCheck } from '@/lib/backgroundCheck';
 import { applyNudges } from '@/lib/nudgeSchedule';
 import { planNudges, releaseDue } from '@/lib/nudges';
+import { wantsCheck } from '@/lib/tracking';
 import { useTracker } from '@/lib/useTracker';
 import { useSettings } from '@/settings/SettingsProvider';
 import { useDiary } from '@/store/DiaryStore';
@@ -37,7 +38,7 @@ export function useNudges(fresh: { title: string; sourceId: string } | null) {
   const refreshing = useRef(false);
   useEffect(() => {
     if (!ready || refreshing.current) return;
-    const stale = watchlist.filter((w) => w.track && w.track.status !== 'dropped' && Date.now() - w.track.checkedAt > SHOW_STALE_MS).slice(0, SHOW_BATCH);
+    const stale = watchlist.filter((w) => w.track && w.track.status !== 'dropped' && wantsCheck(w.track, Date.now(), SHOW_STALE_MS)).slice(0, SHOW_BATCH);
     if (!stale.length) return;
     refreshing.current = true;
     const check = (w: (typeof stale)[number]) =>

@@ -8,7 +8,7 @@ import { DangerButton } from '@/components/DangerButton';
 import { ActionSheet } from '@/components/ActionSheet';
 import { Poster } from '@/components/Film';
 import { useToast } from '@/components/Toast';
-import { friendlyDate } from '@/lib/dates';
+import { onDate } from '@/lib/dates';
 import { font, fonts, useTheme } from '@/lib/theme';
 import { TRASH_DAYS, useDiary } from '@/store/DiaryStore';
 import type { Entry } from '@/store/types';
@@ -46,7 +46,7 @@ export default function TrashScreen() {
               <Text style={[styles.title, { color: theme.text }]} numberOfLines={1}>
                 {item.title}
               </Text>
-              <Text style={[styles.meta, { color: theme.textMuted }]}>Watched {friendlyDate(item.watchedOn)}</Text>
+              <Text style={[styles.meta, { color: theme.textMuted }]}>Watched {onDate(item.watchedOn)}</Text>
               <Text style={[styles.meta, { color: theme.textMuted }]}>{daysLeft(item)} days left</Text>
             </View>
             <Pressable

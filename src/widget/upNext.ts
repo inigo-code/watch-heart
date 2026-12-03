@@ -1,8 +1,8 @@
-import { friendlyDate } from '@/lib/dates';
+import { dayWord } from '@/lib/dates';
 import { KIND_LABEL } from '@/lib/stats';
 import { buildTheme } from '@/lib/theme';
 import type { AccentKey, Settings } from '@/settings/SettingsProvider';
-import { continueWatching, counts, nextUp } from '@/lib/tracking';
+import { continueWatching, counts, nextUp, nextAiring } from '@/lib/tracking';
 import type { WatchItem } from '@/store/types';
 
 // What the "Up next" home-screen widget shows, worked out in the app and saved, so the widget can draw it
@@ -59,11 +59,11 @@ export function upNextSnapshot(watchlist: WatchItem[], todayIso: string, accent:
     });
   }
   for (const w of groups.comingBack) {
-    const next = w.track!.nextAir;
+    const next = nextAiring(w.track!, todayIso);
     items.push({
       title: w.title,
       line: next ? episode(next.season, next.number) : 'All caught up',
-      note: next ? `Out ${friendlyDate(next.date)}` : 'Waiting for more',
+      note: next ? `Out ${dayWord(next.date)}` : 'Waiting for more',
       poster: small(w.posterUrl),
       uri: `watchheart://track?id=${encodeURIComponent(w.id)}`,
     });

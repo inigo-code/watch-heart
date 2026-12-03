@@ -13,7 +13,7 @@ import { Face, openTitle } from '@/components/title/Rows';
 import { useFriends } from '@/friends/FriendsProvider';
 import { friendEntry, socialKey } from '@/friends/socialApi';
 import { friendEntryCache } from '@/friends/useSocial';
-import { friendlyDate } from '@/lib/dates';
+import { onDate } from '@/lib/dates';
 import { shownError } from '@/lib/errors';
 import { easeNextLayout } from '@/lib/motion';
 import { font, fonts, useTheme } from '@/lib/theme';
@@ -87,7 +87,7 @@ export default function FriendEntryScreen() {
         <View style={{ flex: 1 }}>
           <Text style={[styles.whoName, { color: theme.text }]}>{name}</Text>
           <Text style={[styles.meta, { color: theme.textMuted }]}>
-            {entry.rewatch ? 'Rewatched' : 'Watched'} {entry.undated ? 'on a day they don’t remember' : friendlyDate(entry.watchedOn)}
+            {entry.rewatch ? 'Rewatched' : 'Watched'} {entry.undated ? 'on a day they don’t remember' : onDate(entry.watchedOn)}
           </Text>
         </View>
       </Pressable>

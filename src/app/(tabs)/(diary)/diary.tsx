@@ -17,7 +17,7 @@ import { PosterTile, ReelHeader, TicketStub } from '@/components/Diary';
 import { Chip } from '@/components/Film';
 import { TipCard } from '@/components/TipCard';
 import { useToast } from '@/components/Toast';
-import { MONTHS, friendlyDate, monthKey, today } from '@/lib/dates';
+import { MONTHS, monthKey, onDate, today } from '@/lib/dates';
 import { plainText } from '@/lib/richText';
 import { hasReview } from '@/lib/review';
 import { useHaptic } from '@/lib/haptics';
@@ -83,7 +83,7 @@ export default function DiaryScreen() {
   // "Change the date" on an entry's menu: its episodes on the tracker move with it.
   const days = useDaySheet();
   const redate = (e: Entry) =>
-    days.ask({ title: `${e.title}\n${e.undated ? 'Date unknown' : `Watched ${friendlyDate(e.watchedOn)}`}` }, (d) => {
+    days.ask({ title: `${e.title}\n${e.undated ? 'Date unknown' : `Watched ${onDate(e.watchedOn)}`}` }, (d) => {
       tracker.redate(e, d);
       updateEntry(e.id, { watchedOn: d.undated ? e.watchedOn : d.watchedOn, undated: d.undated ? true : undefined });
       toast(`Moved to ${dayWords(d)}`);

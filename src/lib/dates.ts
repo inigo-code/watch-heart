@@ -41,13 +41,22 @@ export function dayParts(iso: string) {
   return { day: d.getDate(), weekday: WEEKDAYS[d.getDay()], month: MONTHS[d.getMonth()].slice(0, 3) };
 }
 
-/** "Today", "Yesterday", or e.g. "Sat 25 Oct 2026". */
+/** "Today", "Yesterday", "Tomorrow", or e.g. "Sat 25 Oct 2026". */
 export function friendlyDate(iso: string): string {
   if (iso === today()) return 'Today';
   if (iso === daysAgo(1)) return 'Yesterday';
+  if (iso === daysAgo(-1)) return 'Tomorrow';
   const d = parseIso(iso);
   return `${WEEKDAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`;
 }
+
+const near = (iso: string) => iso === today() || iso === daysAgo(1) || iso === daysAgo(-1);
+
+/** A day inside a sentence: "today", "yesterday", "tomorrow", or e.g. "Sat 25 Oct 2026". */
+export const dayWord = (iso: string) => (near(iso) ? friendlyDate(iso).toLowerCase() : friendlyDate(iso));
+
+/** A day after a verb: "today", "yesterday", "tomorrow", or e.g. "on Sat 25 Oct 2026". */
+export const onDate = (iso: string) => (near(iso) ? dayWord(iso) : `on ${friendlyDate(iso)}`);
 
 /** "1st", "2nd", "3rd", "4th", "11th", "21st". */
 export function ordinal(n: number): string {

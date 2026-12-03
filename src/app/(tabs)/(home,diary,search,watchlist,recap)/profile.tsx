@@ -22,7 +22,7 @@ import { FavouritePicker } from '@/components/profile/FavouritePicker';
 import { useConfirm } from '@/components/Confirm';
 import { useToast } from '@/components/Toast';
 import { UnreadNote } from '@/components/UnreadNote';
-import { MONTHS, friendlyDate, today } from '@/lib/dates';
+import { MONTHS, dayWord, onDate, today } from '@/lib/dates';
 import { needsShrinking, pickProfilePhoto, removePhotoFile, squareJpeg } from '@/lib/profilePhoto';
 import { profileStats } from '@/lib/profileStats';
 import { KIND_LABEL } from '@/lib/stats';
@@ -252,7 +252,7 @@ function ProfileBody() {
           <Fact theme={theme} icon="star-outline" text={s.avgStars ? `${s.avgStars} stars on average` : 'No ratings yet'} />
           <Fact theme={theme} icon="heart-outline" text={`${s.loved} loved, ${s.reviews} ${s.reviews === 1 ? 'review' : 'reviews'}`} />
           {s.binge && s.binge.episodes >= 3 && (
-            <Fact theme={theme} icon="flash-outline" text={`Longest binge: ${s.binge.episodes} on ${friendlyDate(s.binge.date)}`} />
+            <Fact theme={theme} icon="flash-outline" text={`Longest binge: ${s.binge.episodes} episodes ${onDate(s.binge.date)}`} />
           )}
           {s.busiestMonth && (
             <Fact
@@ -439,7 +439,7 @@ function ProfileBody() {
                       {[
                         `${b.count} ${b.count === 1 ? 'viewing' : 'viewings'}`,
                         b.topGenre ? `mostly ${b.topGenre.toLowerCase()}` : null,
-                        `last ${friendlyDate(b.lastOn).toLowerCase()}`,
+                        `last ${dayWord(b.lastOn)}`,
                       ]
                         .filter(Boolean)
                         .join(', ')}

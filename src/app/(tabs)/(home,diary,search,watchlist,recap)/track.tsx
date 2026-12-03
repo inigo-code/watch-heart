@@ -16,8 +16,8 @@ import { Chip, KindBadge, Poster } from '@/components/Film';
 import { SectionLabel } from '@/components/SectionLabel';
 import { useConfirm, watchlistAsk } from '@/components/Confirm';
 import { useToast } from '@/components/Toast';
-import { daysAgo, friendlyDate, isoDate, parseIso, today } from '@/lib/dates';
-import { UNKNOWN_DAY, airedKeys, counts, epKey, nextUp, seasonAired, withInfo } from '@/lib/tracking';
+import { daysAgo, friendlyDate, isoDate, onDate, parseIso, today } from '@/lib/dates';
+import { UNKNOWN_DAY, airedKeys, counts, epKey, nextAiring, nextUp, seasonAired, withInfo } from '@/lib/tracking';
 import type { Day } from '@/lib/tracking';
 import { font, fonts, useTheme } from '@/lib/theme';
 import type { Theme } from '@/lib/theme';
@@ -108,6 +108,7 @@ export default function TrackScreen() {
   const [openedAt] = useState(() => Date.now());
   const track = item?.track && info ? withInfo(item.track, info, openedAt) : item?.track;
   const up = track ? nextUp(track) : null;
+  const coming = track ? nextAiring(track) : null;
   const current = season ?? up?.season ?? info?.seasons[0]?.n ?? null;
 
   useEffect(() => {
@@ -175,7 +176,7 @@ export default function TrackScreen() {
   const allAired = aired_ ? airedKeys(aired_) : [];
   const unseenAired = allAired.filter((k) => !track?.seen[k]);
   const seenKeys = Object.keys(track?.seen ?? {});
-  const seenLine = (d: string) => (d === UNKNOWN_DAY ? 'Seen, date unknown' : `Seen ${friendlyDate(d)}`);
+  const seenLine = (d: string) => (d === UNKNOWN_DAY ? 'Seen, date unknown' : `Seen ${onDate(d)}`);
 
   /** Long press on an episode: the day you watched it (or move it to another day), catch up to it, or untick it. */
   const episodeMenu = (e: Episode) => {
@@ -246,11 +247,11 @@ export default function TrackScreen() {
         </View>
       </View>
 
-      {(up || track?.nextAir) && (
+      {(up || coming) && (
         <View style={[styles.next, { backgroundColor: theme.card, borderColor: theme.border }]}>
           <Ionicons name={up ? 'play-circle' : 'calendar'} size={22} color={theme.accent} />
           <Text style={[styles.nextText, { color: theme.text }]}>
-            {up ? `Up next: S${up.season} E${up.number}` : `Caught up. S${track!.nextAir!.season} E${track!.nextAir!.number} airs ${friendlyDate(track!.nextAir!.date)}`}
+            {up ? `Up next: S${up.season} E${up.number}` : `Caught up. S${coming!.season} E${coming!.number} airs ${onDate(coming!.date)}`}
           </Text>
           {up && (
             <Pressable
@@ -386,7 +387,7 @@ export default function TrackScreen() {
                         {e.name || `Episode ${e.number}`}
                       </Text>
                       <Text style={[styles.epMeta, { color: theme.textMuted }]}>
-                        {[e.airDate ? (out ? friendlyDate(e.airDate) : `Airs ${friendlyDate(e.airDate)}`) : 'Date not announced', e.runtime ? `${e.runtime} min` : null, seen && track?.seen[epKey(e.season, e.number)] ? seenWords(track.seen[epKey(e.season, e.number)]) : null]
+                        {[e.airDate ? (out ? friendlyDate(e.airDate) : `Airs ${onDate(e.airDate)}`) : 'Date not announced', e.runtime ? `${e.runtime} min` : null, seen && track?.seen[epKey(e.season, e.number)] ? seenWords(track.seen[epKey(e.season, e.number)]) : null]
                           .filter(Boolean)
                           .join(', ')}
                       </Text>
@@ -489,7 +490,7 @@ export default function TrackScreen() {
 }
 
 /** "seen today", "seen mon 3 nov 2025", or just "seen" for a day you don't remember. */
-const seenWords = (d: string) => (d === UNKNOWN_DAY ? 'seen' : `seen ${friendlyDate(d).toLowerCase()}`);
+const seenWords = (d: string) => (d === UNKNOWN_DAY ? 'seen' : `seen ${onDate(d)}`);
 
 function SeasonChip({ theme, label, active, done, onPress, onLongPress }: { theme: Theme; label: string; active: boolean; done: boolean; onPress: () => void; onLongPress: () => void }) {
   return (

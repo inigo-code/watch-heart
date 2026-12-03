@@ -14,7 +14,7 @@ import { today } from '@/lib/dates';
 import { applyNudges, notifyNow } from '@/lib/nudgeSchedule';
 import { planNudges, releaseDue } from '@/lib/nudges';
 import { storage } from '@/lib/storage';
-import { withInfo } from '@/lib/tracking';
+import { withInfo, wantsCheck } from '@/lib/tracking';
 import { DEFAULT_SETTINGS, STORAGE_KEY } from '@/settings/SettingsProvider';
 import type { Settings } from '@/settings/SettingsProvider';
 import { openDiary } from '@/store/db';
@@ -65,7 +65,7 @@ async function check() {
   const list = await db.loadWatchlist();
   const fresh = new Map<string, WatchItem>();
 
-  const shows = list.filter((w) => w.track && w.track.status !== 'dropped' && Date.now() - w.track.checkedAt > STALE_MS).slice(0, MOST_SHOWS);
+  const shows = list.filter((w) => w.track && w.track.status !== 'dropped' && wantsCheck(w.track, Date.now(), STALE_MS)).slice(0, MOST_SHOWS);
   for (const w of shows) {
     try {
       const info = await showInfo(settings.tmdbKey, w.source, w.sourceId);

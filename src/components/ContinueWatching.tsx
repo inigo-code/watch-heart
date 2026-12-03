@@ -11,8 +11,8 @@ import { Rise, Tap } from '@/components/Motion';
 import { SectionLabel } from '@/components/SectionLabel';
 import { useConfirm, watchlistAsk } from '@/components/Confirm';
 import { useToast } from '@/components/Toast';
-import { friendlyDate, today } from '@/lib/dates';
-import { continueWatching, counts, epKey, nextUp, settle } from '@/lib/tracking';
+import { dayWord, today } from '@/lib/dates';
+import { continueWatching, counts, epKey, nextUp, settle, nextAiring } from '@/lib/tracking';
 import { font, fonts } from '@/lib/theme';
 import type { Theme } from '@/lib/theme';
 import { useTracker } from '@/lib/useTracker';
@@ -63,6 +63,7 @@ export function ContinueWatching({ items, theme, hidden }: { items: WatchItem[];
               const t = w.track!;
               const c = counts(t);
               const up = nextUp(t);
+              const coming = nextAiring(t);
               return (
                 <Rise key={w.id} order={n}>
                   <View style={[styles.card, { backgroundColor: theme.card, borderColor: theme.border }]}>
@@ -82,8 +83,8 @@ export function ContinueWatching({ items, theme, hidden }: { items: WatchItem[];
                         <Text style={[styles.meta, { color: theme.textMuted }]} numberOfLines={1}>
                           {up
                             ? `Next: S${up.season} E${up.number}`
-                            : t.nextAir
-                              ? `S${t.nextAir.season} E${t.nextAir.number}, ${friendlyDate(t.nextAir.date)}`
+                            : coming
+                              ? `S${coming.season} E${coming.number}, ${dayWord(coming.date)}`
                               : 'New episodes to come'}
                         </Text>
                         <View style={[styles.bar, { backgroundColor: theme.elevated }]}>

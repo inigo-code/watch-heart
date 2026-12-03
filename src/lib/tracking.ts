@@ -1,5 +1,5 @@
 import type { ShowInfo } from '@/api/episodes';
-import { isoDate } from '@/lib/dates';
+import { isoDate, parseIso, today } from '@/lib/dates';
 import type { Track, WatchItem } from '@/store/types';
 
 // The rules of the episode tracker. Pure, so they're easy to check.
@@ -21,19 +21,51 @@ export const parseKey = (key: string) => {
 
 const upTo = (a: { season: number; number: number }, b: { season: number; number: number }) => a.season < b.season || (a.season === b.season && a.number <= b.number);
 
+/** What's known of a show's episodes: seasons, the last one out at the last check, and the dated ones to come. */
+type Aired = Pick<Track, 'seasons' | 'lastAired'> & Partial<Pick<Track, 'nextAir' | 'upcoming'>>;
+
+/** The dated episodes to come, as of the last check, soonest first. */
+const dated = (t: Partial<Pick<Track, 'nextAir' | 'upcoming'>>) =>
+  [...(t.upcoming ?? []), ...(t.nextAir ? [t.nextAir] : [])].sort((a, b) => a.date.localeCompare(b.date) || a.season - b.season || a.number - b.number);
+
+/**
+ * The latest episode out by `todayIso`: the last one aired at the last check, or a dated one whose day has come
+ * since (TMDB can take a day or more to move an episode from "next" to "last").
+ */
+export function latestAired(t: Aired, todayIso = today()): { season: number; number: number } | null {
+  let last = t.lastAired;
+  for (const e of dated(t)) if (e.date <= todayIso && (!last || !upTo(e, last))) last = { season: e.season, number: e.number };
+  return last;
+}
+
+/** The next episode still to air after `todayIso`, with its day, if one is dated. */
+export function nextAiring(t: Partial<Pick<Track, 'nextAir' | 'upcoming'>>, todayIso = today()) {
+  return dated(t).find((e) => e.date > todayIso) ?? null;
+}
+
 /** Every regular episode that has aired, in order. */
-export function airedKeys(t: Pick<Track, 'seasons' | 'lastAired'>): string[] {
-  if (!t.lastAired) return [];
+export function airedKeys(t: Aired, todayIso = today()): string[] {
+  const last = latestAired(t, todayIso);
+  if (!last) return [];
   const out: string[] = [];
   for (const s of [...t.seasons].sort((a, b) => a.n - b.n)) {
-    for (let e = 1; e <= s.count; e++) if (upTo({ season: s.n, number: e }, t.lastAired)) out.push(epKey(s.n, e));
+    for (let e = 1; e <= s.count; e++) if (upTo({ season: s.n, number: e }, last)) out.push(epKey(s.n, e));
   }
   return out;
 }
 
 /** One season's aired episodes, in order. */
-export function seasonAired(t: Pick<Track, 'seasons' | 'lastAired'>, season: number): string[] {
-  return airedKeys(t).filter((k) => parseKey(k)?.season === season);
+export function seasonAired(t: Aired, season: number, todayIso = today()): string[] {
+  return airedKeys(t, todayIso).filter((k) => parseKey(k)?.season === season);
+}
+
+/**
+ * Whether a show's details want looking up again: not looked up for `staleMs`, or a dated episode's day has
+ * come since the last look.
+ */
+export function wantsCheck(t: Pick<Track, 'checkedAt' | 'nextAir'>, now: number, staleMs: number) {
+  if (now - t.checkedAt > staleMs) return true;
+  return !!t.nextAir && t.nextAir.date <= isoDate(new Date(now)) && parseIso(t.nextAir.date).getTime() > t.checkedAt;
 }
 
 /**
@@ -47,13 +79,13 @@ export function redated(seen: Track['seen'], keys: string[], from: string, to: s
 }
 
 /** The next aired episode not seen yet, in order. */
-export function nextUp(t: Track): { season: number; number: number } | null {
-  const key = airedKeys(t).find((k) => !t.seen[k]);
+export function nextUp(t: Track, todayIso = today()): { season: number; number: number } | null {
+  const key = airedKeys(t, todayIso).find((k) => !t.seen[k]);
   return key ? parseKey(key) : null;
 }
 
-export function counts(t: Track) {
-  const aired = airedKeys(t);
+export function counts(t: Track, todayIso = today()) {
+  const aired = airedKeys(t, todayIso);
   const seen = aired.filter((k) => t.seen[k]).length;
   const total = t.seasons.reduce((n, s) => n + s.count, 0);
   return { aired: aired.length, seen, total, left: aired.length - seen };
@@ -181,8 +213,8 @@ export function mergeTrack(mine: Track, theirs: Track): Track {
  * appear or the next one gets a date, so a show that returns comes back by itself, under Coming back, with
  * its reminders. Caught up with a next episode dated stays watching.
  */
-export function settle(t: Track): Track {
-  const c = counts(t);
+export function settle(t: Track, todayIso = today()): Track {
+  const c = counts(t, todayIso);
   const caughtUp = c.aired > 0 && c.left === 0;
   if ((t.ended || !t.nextAir) && caughtUp && (t.status === 'watching' || t.status === 'paused')) return { ...t, status: 'completed' };
   if (t.status === 'completed' && (c.left > 0 || (!t.ended && t.nextAir))) return { ...t, status: 'watching' };
@@ -208,14 +240,14 @@ export function continueWatching(items: WatchItem[], todayIso: string) {
   const today = Date.parse(todayIso);
   for (const w of items) {
     // Settled here too, for shows saved before the last check.
-    const t = w.track && settle(w.track);
+    const t = w.track && settle(w.track, todayIso);
     if (!t || t.status === 'dropped' || t.status === 'completed') continue;
-    const c = counts(t);
+    const c = counts(t, todayIso);
     const idle = (today - Date.parse(lastSeenDay(t))) / DAY;
     if (c.left > 0) (t.status === 'watching' && idle <= 30 ? ongoing : oldFriends).push(w);
     else if (!t.ended && t.nextAir) comingBack.push(w);
   }
   const recent = (a: WatchItem, b: WatchItem) => lastSeenDay(b.track!).localeCompare(lastSeenDay(a.track!));
-  const soonest = (a: WatchItem, b: WatchItem) => (a.track!.nextAir?.date ?? '9999').localeCompare(b.track!.nextAir?.date ?? '9999');
+  const soonest = (a: WatchItem, b: WatchItem) => (nextAiring(a.track!, todayIso)?.date ?? '9999').localeCompare(nextAiring(b.track!, todayIso)?.date ?? '9999');
   return { ongoing: ongoing.sort(recent), oldFriends: oldFriends.sort(recent), comingBack: comingBack.sort(soonest) };
 }

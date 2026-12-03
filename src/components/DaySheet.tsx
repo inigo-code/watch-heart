@@ -4,7 +4,7 @@ import { Platform } from 'react-native';
 
 import { ActionSheet } from '@/components/ActionSheet';
 import type { SheetAction } from '@/components/ActionSheet';
-import { daysAgo, friendlyDate, isoDate, today } from '@/lib/dates';
+import { dayWord, daysAgo, isoDate, onDate, today } from '@/lib/dates';
 import type { Day } from '@/lib/tracking';
 
 type Ask = {
@@ -17,11 +17,11 @@ type Ask = {
 
 /** "today", "yesterday", "Mon 3 Nov 2025", "date unknown": for toasts. */
 export const dayWords = (d: Day) =>
-  d.undated ? 'date unknown' : d.watchedOn === today() || d.watchedOn === daysAgo(1) ? friendlyDate(d.watchedOn).toLowerCase() : friendlyDate(d.watchedOn);
+  d.undated ? 'date unknown' : dayWord(d.watchedOn);
 
 /** "today", "yesterday", "on Mon 3 Nov 2025", "with no date": after "Logged", in toasts. */
 export const onDay = (d: Day) =>
-  d.undated ? 'with no date' : d.watchedOn === today() || d.watchedOn === daysAgo(1) ? friendlyDate(d.watchedOn).toLowerCase() : `on ${friendlyDate(d.watchedOn)}`;
+  d.undated ? 'with no date' : onDate(d.watchedOn);
 
 /**
  * Asks which day something was watched: today, yesterday, a date (Android's calendar), or "don't remember".

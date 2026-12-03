@@ -50,6 +50,14 @@ export const DATA_SOURCES = {
 type Note = string | { text: string; fromApp: string };
 const NOTES: { id: string; items: Note[] }[] = [
   {
+    id: '1.9.9',
+    items: [
+      'An episode counts as out on the day it airs, even when the show’s details are slow to catch up, so it’s up next straight away instead of “caught up”',
+      'Shows are looked up again on the day their next episode airs',
+      'Days read properly mid-sentence: “seen yesterday”, “airs tomorrow”, “watched on Sat 25 Oct 2026”',
+    ],
+  },
+  {
     id: '1.9.8',
     items: ['The Trending chart numbers now catch a warm light along their top edge and fade into the dark below'],
   },

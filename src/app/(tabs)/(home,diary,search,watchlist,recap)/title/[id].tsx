@@ -23,7 +23,7 @@ import { FriendsOnTitle } from '@/components/title/FriendsOnTitle';
 import { useConfirm, watchlistAsk } from '@/components/Confirm';
 import { useToast } from '@/components/Toast';
 import { TopScrim } from '@/components/TopScrim';
-import { friendlyDate } from '@/lib/dates';
+import { dayWord, friendlyDate } from '@/lib/dates';
 import { useQuickLog } from '@/lib/useQuickLog';
 import { font, fonts, useTheme } from '@/lib/theme';
 import type { Theme } from '@/lib/theme';
@@ -193,7 +193,7 @@ export default function TitleScreen() {
                   {v.rating ? <Stars rating={v.rating} size={13} color={theme.star} /> : null}
                   {v.liked && <Ionicons name="heart" size={14} color={theme.like} />}
                   </Pressable>
-                  <Pressable onPress={() => setTrashing(v)} hitSlop={8} accessibilityRole="button" accessibilityLabel={`Delete the viewing from ${v.undated ? 'an unknown date' : friendlyDate(v.watchedOn)}`} style={styles.viewingDelete}>
+                  <Pressable onPress={() => setTrashing(v)} hitSlop={8} accessibilityRole="button" accessibilityLabel={`Delete the viewing from ${v.undated ? 'an unknown date' : dayWord(v.watchedOn)}`} style={styles.viewingDelete}>
                     <Ionicons name="trash-outline" size={18} color={theme.textMuted} />
                   </Pressable>
                 </View>
