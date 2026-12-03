@@ -2,7 +2,9 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
+import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import type { TextLayoutEvent } from 'react-native';
 
 import { Text } from '@/components/AppText';
 import { Tap } from '@/components/Motion';
@@ -76,66 +78,75 @@ export function TitleRow({ titles, theme, seen, width = 104 }: { titles: Title[]
  */
 // Sixteen nudges around a circle: the rank drawn in the outline colour at each, then once in the page colour on top,
 // leaves a clean hollow figure like the streaming charts' without any extra drawing library. A wash of the page colour
-// over it lets the outline glow at the top and fade away toward the poster's foot.
+// over it lets the outline dim a little toward the poster's foot.
 const RING = Array.from({ length: 16 }, (_, k) => [Math.cos((k * Math.PI) / 8), Math.sin((k * Math.PI) / 8)] as const);
+// The figures are the UI face's bold, narrowed a little, as the streaming charts' are. Its figures stand 0.73em tall
+// and start 0.24em below the top of the line; the phone reports its own measure once the text is laid out. They
+// never grow with the phone's text size, which would push them off their posters.
+const NARROW = 0.85;
+const CAP = 0.73;
+const CAP_TOP = 0.24;
 
-function OutlinedNumeral({ n, size, stroke, theme }: { n: number; size: number; stroke: number; theme: Theme }) {
-  const glyph = [ranked.number, { fontSize: size, lineHeight: size, letterSpacing: n >= 10 ? -size * 0.05 : -2 }];
+function OutlinedNumeral({ n, height, width, stroke, theme }: { n: number; height: number; width: number; stroke: number; theme: Theme }) {
+  const size = height / CAP;
+  const [capTop, setCapTop] = useState(size * CAP_TOP);
+  const pad = Math.ceil(stroke * 2) + 2;
+  const glyph = [ranked.number, { fontSize: size, letterSpacing: n >= 10 ? -size * 0.04 : 0 }];
+  const onLayout = (e: TextLayoutEvent) => {
+    const line = e.nativeEvent.lines[0];
+    if (!line?.capHeight) return;
+    const top = line.y + line.ascender - line.capHeight;
+    if (Math.abs(top - capTop) > 0.5) setCapTop(top);
+  };
   return (
-    <View style={ranked.numeral}>
-      {RING.map(([x, y], k) => (
-        <Text
-          key={k}
-          numberOfLines={1}
-          style={[glyph, ranked.ring, { color: theme.numeral, transform: [{ translateX: x * stroke }, { translateY: y * stroke }] }]}
-        >
+    // Clipped to the poster's height (plus room for the outline), so the figure runs exactly top to foot.
+    <View
+      style={[ranked.numeral, { top: -pad, height: height + pad * 2, left: width * (n >= 10 ? -0.1 : -0.02), width: width * 2.6 }]}
+      importantForAccessibility="no-hide-descendants"
+      accessibilityElementsHidden
+      pointerEvents="none"
+    >
+      <View style={[ranked.figure, { transform: [{ translateY: pad - capTop }, { scaleX: NARROW }] }]}>
+        {RING.map(([x, y], k) => (
+          <Text
+            key={k}
+            numberOfLines={1}
+            allowFontScaling={false}
+            style={[glyph, ranked.ring, { color: theme.numeral, transform: [{ translateX: x * stroke }, { translateY: y * stroke }] }]}
+          >
+            {n}
+          </Text>
+        ))}
+        <Text numberOfLines={1} allowFontScaling={false} onTextLayout={onLayout} style={[glyph, { color: theme.numeralFill }]}>
           {n}
         </Text>
-      ))}
-      <Text numberOfLines={1} style={[glyph, { color: theme.numeralFill }]}>
-        {n}
-      </Text>
-      <LinearGradient
-        colors={[`${theme.numeralFill}00`, `${theme.numeralFill}D0`]}
-        locations={[0.2, 0.85]}
-        style={StyleSheet.absoluteFill}
-        pointerEvents="none"
-      />
+      </View>
+      <LinearGradient colors={[`${theme.numeralFill}00`, `${theme.numeralFill}80`]} style={StyleSheet.absoluteFill} pointerEvents="none" />
     </View>
   );
 }
 
 export function RankedRow({ titles, theme, seen, width = 112 }: { titles: Title[]; theme: Theme; seen?: (t: Title) => boolean; width?: number }) {
   const height = width * 1.5;
-  // Each rank has a fixed lane before its poster, so the posters keep an even rhythm. "10" gets a wider lane with its
-  // figures closed up a little, so both outlines stay whole.
-  const lane = Math.round(width * 0.46);
-  const wideLane = Math.round(width * 0.9);
-  const size = height * 0.92;
-  const stroke = Math.max(1.5, width * 0.016);
-  // Every number is pinned by its right edge, a fixed bit behind its poster, so each one tucks under the same way
-  // whatever the figure's width, as on the streaming charts. The box runs wide to the left so a figure never clips.
-  const tuck = Math.round(width * 0.16);
+  // Every item takes the same room: a lane before the poster where about three quarters of the figure shows, the
+  // poster over the rest, then a gap. "10" starts a touch further left and slides its 0 behind the poster.
+  const lane = Math.round(width * 0.72);
+  const gap = Math.round(width * 0.28);
+  const stroke = Math.max(1.25, width * 0.012);
   return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={rail.edge} contentContainerStyle={[styles.row, { gap: 8 }]}>
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={rail.edge} contentContainerStyle={[styles.row, { gap }]}>
       {titles
         .filter((t) => t.posterUrl)
         .slice(0, 10)
         .map((t, i) => (
           <View key={`${t.source}:${t.sourceId}`} style={ranked.item}>
-            <View
-              style={[ranked.numberBox, { height, left: -width, width: width + (i + 1 >= 10 ? wideLane : lane) + tuck }]}
-              importantForAccessibility="no-hide-descendants"
-              accessibilityElementsHidden
-            >
-              <OutlinedNumeral n={i + 1} size={size} stroke={stroke} theme={theme} />
-            </View>
+            <OutlinedNumeral n={i + 1} height={height} width={width} stroke={stroke} theme={theme} />
             <Tap
               onPressIn={() => warmTitle(t)}
               onPress={() => openTitle(t)}
               accessibilityRole="button"
               accessibilityLabel={`Number ${i + 1}: ${t.title}${t.year ? `, ${t.year}` : ''}`}
-              style={{ width, marginLeft: i + 1 >= 10 ? wideLane : lane }}
+              style={{ width, marginLeft: lane }}
             >
               {/* A watched poster is faded, so it stands on a solid page-coloured card: the number behind stays hidden. */}
               <View style={{ backgroundColor: theme.bg, borderRadius: 6 }}>
@@ -159,11 +170,10 @@ export function RankedRow({ titles, theme, seen, width = 112 }: { titles: Title[
 
 const ranked = StyleSheet.create({
   item: { flexDirection: 'row', alignItems: 'flex-start' },
-  // Behind the poster (which comes later, so it is drawn on top), from the lane's left edge.
-  numberBox: { position: 'absolute', top: 0, justifyContent: 'flex-end', alignItems: 'flex-end' },
-  // Bebas Neue's figures sit high in their line: nudged down so they stand on the poster's foot.
-  numeral: { marginBottom: -10 },
-  number: { fontFamily: fonts.display, includeFontPadding: false, letterSpacing: -2 },
+  // Behind the poster, which comes later and so is drawn on top.
+  numeral: { position: 'absolute', overflow: 'hidden' },
+  figure: { alignSelf: 'flex-start', transformOrigin: 'left top' },
+  number: { fontFamily: fonts.uiBold, includeFontPadding: false },
   ring: { position: 'absolute', left: 0, right: 0, top: 0 },
 });
 
