@@ -141,7 +141,7 @@ export default function HomeScreen() {
 
       {continuing.length > 0 && (
         <View style={styles.block}>
-          <RowHead title="Continue watching" theme={theme} more="All" onMore={() => router.navigate({ pathname: '/watchlist', params: { view: 'watching' } })} />
+          <RowHead title="Watching" theme={theme} more="All" onMore={() => router.navigate({ pathname: '/watchlist', params: { view: 'watching' } })} />
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={rail.edge} contentContainerStyle={styles.resumeRow}>
             {continuing.map((w) => (
               <ResumeCard key={w.id} item={w} theme={theme} wide={continuing.length === 1} />

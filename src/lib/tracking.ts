@@ -230,7 +230,7 @@ export function lastSeenDay(t: Track): string {
 }
 
 /**
- * Continue watching, grouped the way you'd think about it: ONGOING (watched in the last month, episodes
+ * Watching (on Home and the Watchlist), grouped the way you'd think about it: ONGOING (watched in the last month, episodes
  * waiting), OLD FRIENDS (episodes waiting, untouched for a month), COMING BACK (all caught up, more to come).
  */
 export function continueWatching(items: WatchItem[], todayIso: string) {

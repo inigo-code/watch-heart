@@ -11,7 +11,7 @@ import { titleOf, useDiary } from '@/store/DiaryStore';
 import type { Entry, Title, Track, TrackStatus, WatchItem } from '@/store/types';
 
 // What the tracker does to the diary:
-// - Tracking a show keeps it on the watchlist (it shows under Continue watching, not Up next).
+// - Tracking a show keeps it on the watchlist (it shows under Watching, not Up next).
 // - Ticking one episode logs it on the day you chose (today unless you pick another, or "don't remember"):
 //   that day's diary entry for the show gains it ("S1 Ep 3–4"), or a new one is made. Unticking takes it
 //   out again (an entry left with nothing in it goes).
@@ -295,7 +295,7 @@ export function useTracker() {
 
   /**
    * A diary entry's date was changed (or set to "don't remember"): its episodes move to the new day on the
-   * tracker, so Continue watching and the Episodes page show when you really saw them.
+   * tracker, so Watching and the Episodes page show when you really saw them.
    */
   const redate = useCallback(
     (before: Pick<Entry, 'source' | 'sourceId' | 'title' | 'year' | 'episodes' | 'watchedOn' | 'undated'>, after: Day) => {

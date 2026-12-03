@@ -132,7 +132,7 @@ export type WatchItem = {
   releaseDate?: string | null;
   /** When the release date was last looked up. */
   releaseCheckedAt?: number | null;
-  /** Set when you track a series or anime episode by episode; it then shows under Continue watching. */
+  /** Set when you track a series or anime episode by episode; it then shows under Watching. */
   track?: Track;
 };
 

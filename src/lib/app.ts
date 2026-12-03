@@ -50,6 +50,10 @@ export const DATA_SOURCES = {
 type Note = string | { text: string; fromApp: string };
 const NOTES: { id: string; items: Note[] }[] = [
   {
+    id: '1.9.10',
+    items: ['Continue watching on Home is now called Watching, like its tab on the Watchlist'],
+  },
+  {
     id: '1.9.9',
     items: [
       'An episode counts as out on the day it airs, even when the show’s details are slow to catch up, so it’s up next straight away instead of “caught up”',

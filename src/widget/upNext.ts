@@ -43,7 +43,7 @@ const page = (w: WatchItem) => (w.source === 'tmdb' && w.sourceId ? `watchheart:
 /** Whether App lock hides the widget's titles. Everything that redraws the widget goes by this. */
 export const widgetLocked = (s: Pick<Settings, 'appLock' | 'widgetWhileLocked'>) => s.appLock && !s.widgetWhileLocked;
 
-/** Shows with an episode waiting first (as Continue watching orders them), then the watchlist, newest first. */
+/** Shows with an episode waiting first (as Watching orders them), then the watchlist, newest first. */
 export function upNextSnapshot(watchlist: WatchItem[], todayIso: string, accent: AccentKey, mode: WidgetMode = 'dark', locked = false): UpNextSnapshot {
   const items: UpNextItem[] = [];
   const groups = continueWatching(watchlist, todayIso);
