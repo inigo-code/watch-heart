@@ -106,7 +106,8 @@ function OutlinedNumeral({ n, height, width, lane, stroke, theme }: { n: number;
   // "10" instead starts a touch left of its lane and slides its 0 behind the poster. The box only holds the text
   // (wide enough that it never wraps); the figure is moved up so its top meets the poster's top.
   const boxWidth = ten ? width * 2.6 : width * 1.5;
-  const left = ten ? -width * 0.1 : lane + width * TUCK - boxWidth;
+  // The 1 is slim, so it only just slips under the poster's edge and reads as fully as the wider figures.
+  const left = ten ? -width * 0.1 : lane + width * (n === 1 ? TUCK / 2 : TUCK) - boxWidth;
   const capStart = capTop / boxHeight;
   const capEnd = (capTop + height) / boxHeight;
   return (
