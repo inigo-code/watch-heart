@@ -1,5 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image } from 'expo-image';
+import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
@@ -73,13 +74,45 @@ export function TitleRow({ titles, theme, seen, width = 104 }: { titles: Title[]
  * A chart: the top ten, each poster stepping off its place number in the marquee face, as streaming apps
  * show their top tens. The number sits behind the poster's left edge, in a quiet ink, so the posters lead.
  */
+// Sixteen nudges around a circle: the rank drawn in the outline colour at each, then once in the page colour on top,
+// leaves a clean hollow figure like the streaming charts' without any extra drawing library. A wash of the page colour
+// over it lets the outline glow at the top and fade away toward the poster's foot.
+const RING = Array.from({ length: 16 }, (_, k) => [Math.cos((k * Math.PI) / 8), Math.sin((k * Math.PI) / 8)] as const);
+
+function OutlinedNumeral({ n, size, stroke, theme }: { n: number; size: number; stroke: number; theme: Theme }) {
+  const glyph = [ranked.number, { fontSize: size, lineHeight: size, letterSpacing: n >= 10 ? -size * 0.05 : -2 }];
+  return (
+    <View style={ranked.numeral}>
+      {RING.map(([x, y], k) => (
+        <Text
+          key={k}
+          numberOfLines={1}
+          style={[glyph, ranked.ring, { color: theme.numeral, transform: [{ translateX: x * stroke }, { translateY: y * stroke }] }]}
+        >
+          {n}
+        </Text>
+      ))}
+      <Text numberOfLines={1} style={[glyph, { color: theme.numeralFill }]}>
+        {n}
+      </Text>
+      <LinearGradient
+        colors={[`${theme.numeralFill}00`, `${theme.numeralFill}D0`]}
+        locations={[0.2, 0.85]}
+        style={StyleSheet.absoluteFill}
+        pointerEvents="none"
+      />
+    </View>
+  );
+}
+
 export function RankedRow({ titles, theme, seen, width = 112 }: { titles: Title[]; theme: Theme; seen?: (t: Title) => boolean; width?: number }) {
   const height = width * 1.5;
   // Each rank stands in a fixed lane and runs on under its poster, as on the big streaming apps, so the posters keep
-  // an even rhythm. "10" gets a slightly wider lane with its figures closed up, so both stay readable.
+  // an even rhythm. "10" gets a wider lane with its figures closed up a little, so both outlines stay whole.
   const lane = Math.round(width * 0.46);
-  const wideLane = Math.round(width * 0.8);
+  const wideLane = Math.round(width * 0.98);
   const size = height * 0.92;
+  const stroke = Math.max(1.5, width * 0.016);
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} style={rail.edge} contentContainerStyle={[styles.row, { gap: 8 }]}>
       {titles
@@ -88,12 +121,7 @@ export function RankedRow({ titles, theme, seen, width = 112 }: { titles: Title[
         .map((t, i) => (
           <View key={`${t.source}:${t.sourceId}`} style={ranked.item}>
             <View style={[ranked.numberBox, { height }]} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
-              <Text
-                numberOfLines={1}
-                style={[ranked.number, { color: theme.numeral, fontSize: size, lineHeight: size, letterSpacing: i + 1 >= 10 ? -size * 0.1 : -2 }]}
-              >
-                {i + 1}
-              </Text>
+              <OutlinedNumeral n={i + 1} size={size} stroke={stroke} theme={theme} />
             </View>
             <Tap
               onPressIn={() => warmTitle(t)}
@@ -126,7 +154,9 @@ const ranked = StyleSheet.create({
   // Behind the poster (which comes later, so it is drawn on top), from the lane's left edge.
   numberBox: { position: 'absolute', left: -2, top: 0, justifyContent: 'flex-end' },
   // Bebas Neue's figures sit high in their line: nudged down so they stand on the poster's foot.
-  number: { fontFamily: fonts.display, includeFontPadding: false, marginBottom: -10, letterSpacing: -2 },
+  numeral: { marginBottom: -10 },
+  number: { fontFamily: fonts.display, includeFontPadding: false, letterSpacing: -2 },
+  ring: { position: 'absolute', left: 0, right: 0, top: 0 },
 });
 
 /** A sideways row of people: photo, name, and their role (the character, or the job). */

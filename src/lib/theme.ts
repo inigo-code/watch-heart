@@ -30,7 +30,8 @@ const dark = {
   /** Perforations and sprocket holes: cut out of the card, so they show the screen behind. */
   hole: '#0B0A0D',
   /** The big chart numbers behind ranked posters: there, but quieter than any text. */
-  numeral: '#3A3442',
+  numeral: '#9A90A8',
+  numeralFill: '#0B0A0D',
   /** Premium (planned, not shown yet): foil gold, the ink on it, and a soft ground. Its own colour, so it reads beside any accent. */
   premium: '#E9C97C',
   premiumInk: '#1A1206',
@@ -59,7 +60,8 @@ const light: typeof dark = {
   toastText: '#F3EDE1',
   overlay: 'rgba(20,16,12,0.45)',
   hole: '#F3EDE1',
-  numeral: '#DCD0BC',
+  numeral: '#A08C6C',
+  numeralFill: '#F3EDE1',
   premium: '#8F6A12',
   premiumInk: '#FFFFFF',
   premiumSoft: '#F2E6C6',
