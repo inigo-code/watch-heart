@@ -50,6 +50,10 @@ export const DATA_SOURCES = {
 type Note = string | { text: string; fromApp: string };
 const NOTES: { id: string; items: Note[] }[] = [
   {
+    id: '1.9.8',
+    items: ['The Trending chart numbers now catch a warm light along their top edge and fade into the dark below'],
+  },
+  {
     id: '1.9.7',
     items: ['The Trending chart is redrawn like the big streaming apps: each number stands exactly as tall as its poster, every one tucks behind it the same way, and they stay in place whatever your text size'],
   },

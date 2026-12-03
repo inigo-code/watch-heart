@@ -77,8 +77,9 @@ export function TitleRow({ titles, theme, seen, width = 104 }: { titles: Title[]
  * show their top tens. The number sits behind the poster's left edge, in a quiet ink, so the posters lead.
  */
 // Sixteen nudges around a circle: the rank drawn in the outline colour at each, then once in the page colour on top,
-// leaves a clean hollow figure like the streaming charts' without any extra drawing library. A wash of the page colour
-// over it lets the outline dim a little toward the poster's foot.
+// leaves a clean hollow figure like the streaming charts' without any extra drawing library. The outline is a warm
+// light and the inside a faint sheen; a wash of the page colour over both lets them fade into the dark toward the
+// poster's foot, so each figure looks lit from above, like a marquee.
 const RING = Array.from({ length: 16 }, (_, k) => [Math.cos((k * Math.PI) / 8), Math.sin((k * Math.PI) / 8)] as const);
 // The figures are the UI face's bold, narrowed a little, as the streaming charts' are. Its figures stand 0.73em tall
 // and start 0.24em below the top of the line; the phone reports its own measure once the text is laid out. They
@@ -132,7 +133,7 @@ function OutlinedNumeral({ n, height, width, lane, stroke, theme }: { n: number;
           {n}
         </Text>
         <LinearGradient
-          colors={[`${theme.numeralFill}00`, `${theme.numeralFill}00`, `${theme.numeralFill}80`]}
+          colors={[`${theme.bg}00`, `${theme.bg}00`, `${theme.bg}C7`]}
           locations={[0, Math.max(0, capStart), Math.min(1, capEnd)]}
           style={StyleSheet.absoluteFill}
           pointerEvents="none"
