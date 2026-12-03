@@ -31,7 +31,7 @@ import { homeLanguage } from '@/lib/regional';
 import { favouriteSeeds, forYou } from '@/lib/home';
 import { font, fonts, useTheme } from '@/lib/theme';
 import type { Theme } from '@/lib/theme';
-import { continueWatching, nextUp } from '@/lib/tracking';
+import { continueWatching, counts, nextUp } from '@/lib/tracking';
 import { useSettings } from '@/settings/SettingsProvider';
 import { useDiary } from '@/store/DiaryStore';
 import { useSync } from '@/sync/SyncProvider';
@@ -144,12 +144,14 @@ export default function HomeScreen() {
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row}>
             {continuing.map((w) => {
               const next = nextUp(w.track!);
+              const c = counts(w.track!);
+              const done = c.aired ? c.seen / c.aired : 0;
               return (
                 <Tap
                   key={w.id}
                   onPress={() => router.push({ pathname: '/track', params: { id: w.id } })}
                   accessibilityRole="button"
-                  accessibilityLabel={`${w.title}${next ? `, next: season ${next.season} episode ${next.number}` : ''}`}
+                  accessibilityLabel={`${w.title}${next ? `, next: season ${next.season} episode ${next.number}` : ''}${c.left ? `, ${c.left} to go` : ''}`}
                   style={{ width: 104 }}
                 >
                   {/* The badge sits on the poster's corner, clear of the name below. */}
@@ -163,9 +165,18 @@ export default function HomeScreen() {
                       </View>
                     )}
                   </View>
+                  {/* How far through what has aired, as on a player's resume bar. */}
+                  <View style={[styles.track, { backgroundColor: theme.border }]}>
+                    <View style={[styles.trackFill, { width: `${Math.round(done * 100)}%`, backgroundColor: theme.accent }]} />
+                  </View>
                   <Text style={[styles.name, { color: theme.text }]} numberOfLines={1}>
                     {w.title}
                   </Text>
+                  {c.left > 0 && (
+                    <Text style={[styles.left, { color: theme.textMuted }]} numberOfLines={1}>
+                      {c.left === 1 ? '1 episode to go' : `${c.left} episodes to go`}
+                    </Text>
+                  )}
                 </Tap>
               );
             })}
@@ -237,6 +248,9 @@ const styles = StyleSheet.create({
   headGroup: { gap: 4 },
   because: { fontFamily: fonts.ui, fontSize: font.caption, lineHeight: 17 },
   episode: { position: 'absolute', left: 6, bottom: 6, borderRadius: 4, paddingHorizontal: 6, paddingVertical: 2 },
+  track: { height: 3, borderRadius: 2, marginTop: 6, overflow: 'hidden' },
+  trackFill: { height: 3, borderRadius: 2 },
+  left: { fontFamily: fonts.ui, fontSize: font.caption, marginTop: 2 },
   episodeText: { fontFamily: fonts.uiSemibold, fontSize: 12 },
   discover: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 48, paddingVertical: 10, borderRadius: 24 },
   discoverText: { fontFamily: fonts.uiSemibold, fontSize: font.footnote },

@@ -4,7 +4,7 @@ import * as Haptics from 'expo-haptics';
 import { Stack, router, useLocalSearchParams, usePreventRemove } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
+import { Animated, Platform, Pressable, ScrollView, StyleSheet, Switch, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ActionSheet } from '@/components/ActionSheet';
@@ -21,6 +21,7 @@ import { Hero } from '@/components/Hero';
 import { LoggedStamp } from '@/components/LoggedStamp';
 import { Pop, Tap, useReducedMotion } from '@/components/Motion';
 import { SectionLabel } from '@/components/SectionLabel';
+import { TopScrim } from '@/components/TopScrim';
 import { ViewingDetails } from '@/components/ViewingDetails';
 import { showInfo, trackable } from '@/api/episodes';
 import type { ShowInfo } from '@/api/episodes';
@@ -71,6 +72,8 @@ export default function LogScreen() {
 function LogForm() {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
+  const [scrollY] = useState(() => new Animated.Value(0));
   const toast = useToast();
   const params = useLocalSearchParams<Params>();
   const { settings } = useSettings();
@@ -332,7 +335,12 @@ function LogForm() {
           ),
         }}
       />
-      <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 40 }} keyboardShouldPersistTaps="handled">
+      <Animated.ScrollView
+        contentContainerStyle={{ paddingBottom: 24 }}
+        keyboardShouldPersistTaps="handled"
+        scrollEventThrottle={16}
+        onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], { useNativeDriver: true })}
+      >
         {manual ? (
           <View style={styles.manual}>
             <Field theme={theme} label="Kind">
@@ -585,18 +593,6 @@ function LogForm() {
             </>
           )}
 
-          <Pressable
-            onPress={save}
-            disabled={!canSave}
-            accessibilityRole="button"
-            accessibilityState={{ disabled: !canSave }}
-            // Until there's a title it waits in grey, plainly not ready, rather than as a faded gold.
-            style={({ pressed }) => [styles.logIt, { backgroundColor: canSave ? theme.accent : theme.chip, opacity: pressed ? 0.85 : 1 }]}
-          >
-            <CineIcon name="log" size={22} color={canSave ? theme.accentText : theme.textMuted} />
-            <Text style={[styles.logItText, { color: canSave ? theme.accentText : theme.textMuted }]}>{editing ? 'Save changes' : 'Log it'}</Text>
-          </Pressable>
-
           {!editing && !queued && (
             <Pressable onPress={saveForLater} accessibilityRole="button" style={({ pressed }) => [styles.later, { borderColor: theme.border, opacity: pressed ? 0.7 : 1 }]}>
               <Ionicons name="bookmark-outline" size={18} color={theme.text} />
@@ -608,7 +604,23 @@ function LogForm() {
             <DangerButton theme={theme} label="Move to trash" onPress={() => setTrashing(true)} />
           )}
         </View>
-      </ScrollView>
+      </Animated.ScrollView>
+      {/* The page's one action stays in reach under the thumb, however long the review gets. */}
+      <View style={[styles.dock, { paddingBottom: insets.bottom + 12, backgroundColor: theme.bg, borderTopColor: theme.border }]}>
+        <Pressable
+          onPress={save}
+          disabled={!canSave}
+          accessibilityRole="button"
+          accessibilityState={{ disabled: !canSave }}
+          // Until there's a title it waits in grey, plainly not ready, rather than as a faded gold.
+          style={({ pressed }) => [styles.logIt, { backgroundColor: canSave ? theme.accent : theme.chip, opacity: pressed ? 0.85 : 1 }]}
+        >
+          <CineIcon name="log" size={22} color={canSave ? theme.accentText : theme.textMuted} />
+          <Text style={[styles.logItText, { color: canSave ? theme.accentText : theme.textMuted }]}>{editing ? 'Save changes' : 'Log it'}</Text>
+        </Pressable>
+      </View>
+      {/* Over the backdrop the bar is clear; once the backdrop has scrolled away it fills in, so the form never runs under Back and Save. */}
+      {!manual && <TopScrim scrollY={scrollY} theme={theme} topInset={insets.top} from={Math.round(width * 0.56) - 56} />}
       <ActionSheet
         visible={askDiscard}
         title="Discard your changes?"
@@ -675,7 +687,8 @@ const styles = StyleSheet.create({
   hint: { fontFamily: fonts.ui, fontSize: font.caption, lineHeight: 16 },
   toggle: { flexDirection: 'row', alignItems: 'center', gap: 10, borderWidth: 1, borderRadius: 10, paddingHorizontal: 12, minHeight: 50 },
   toggleText: { flex: 1, fontSize: font.body, fontWeight: '600' },
-  logIt: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, height: 54, borderRadius: 27, marginTop: 4 },
+  dock: { paddingHorizontal: 16, paddingTop: 10, borderTopWidth: StyleSheet.hairlineWidth },
+  logIt: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, height: 54, borderRadius: 27 },
   logItText: { fontFamily: fonts.uiSemibold, fontSize: font.headline },
   queued: { flexDirection: 'row', alignItems: 'center', gap: 8, borderWidth: 1, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 10 },
   queuedText: { fontFamily: fonts.ui, fontSize: font.footnote, flex: 1 },

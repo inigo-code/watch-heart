@@ -50,10 +50,18 @@ export const DATA_SOURCES = {
 type Note = string | { text: string; fromApp: string };
 const NOTES: { id: string; items: Note[] }[] = [
   {
-    id: '1.9.0',
+    id: '1.9.1',
     items: [
-      'Reminders now show the Watch Heart reel in the status bar, so you can tell them from other apps',
-      'Built on the newest versions of the parts Watch Heart runs on, with their small fixes',
+      'Continue watching on Home shows how far you are through each show, and how many episodes are left',
+      'Log it now stays at the bottom of the screen while you rate and write, and the top bar no longer runs over the form',
+    ],
+  },
+  {
+    id: '1.9.0',
+    // Both arrive with the 1.9.0 build; phones still on an older build get the next update without them.
+    items: [
+      { text: 'Reminders now show the Watch Heart reel in the status bar, so you can tell them from other apps', fromApp: '1.9.0' },
+      { text: 'Built on the newest versions of the parts Watch Heart runs on, with their small fixes', fromApp: '1.9.0' },
     ],
   },
   {

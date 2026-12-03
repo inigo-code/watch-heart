@@ -342,7 +342,7 @@ export default function TrackScreen() {
               style={({ pressed }) => [styles.seasonAll, { backgroundColor: theme.chip, opacity: pressed ? 0.7 : 1 }]}
             >
               <Ionicons name={seasonDone ? 'close-circle-outline' : 'checkmark-done'} size={18} color={theme.text} />
-              <Text numberOfLines={2} style={[styles.seasonAllText, { color: theme.text }]}>{seasonDone ? 'Unmark season' : 'Mark season seen'}</Text>
+              <Text numberOfLines={1} style={[styles.seasonAllText, { color: theme.text }]}>{seasonDone ? 'Unmark season' : 'Mark season seen'}</Text>
             </Pressable>
           )}
 
@@ -357,7 +357,7 @@ export default function TrackScreen() {
               style={({ pressed }) => [styles.seasonAll, { backgroundColor: theme.chip, opacity: pressed ? 0.7 : 1 }]}
             >
               <Ionicons name="star-outline" size={18} color={theme.text} />
-              <Text numberOfLines={2} style={[styles.seasonAllText, { color: theme.text }]}>Rate season</Text>
+              <Text numberOfLines={1} style={[styles.seasonAllText, { color: theme.text }]}>Rate season</Text>
             </Pressable>
           )}
           </View>
@@ -523,7 +523,8 @@ const styles = StyleSheet.create({
   seasonChip: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 34, paddingHorizontal: 14, borderRadius: 17, borderWidth: 1 },
   seasonChipText: { fontFamily: fonts.uiSemibold, fontSize: font.footnote },
   seasonActions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  seasonAll: { flexGrow: 1, flexBasis: 150, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 48, borderRadius: 24, paddingHorizontal: 16, paddingVertical: 6 },
+  // Each button is as wide as its words, then both share what's left; on a narrow phone they stack rather than wrap their words.
+  seasonAll: { flexGrow: 1, flexBasis: 'auto', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 48, borderRadius: 24, paddingHorizontal: 16, paddingVertical: 6 },
   seasonAllText: { flexShrink: 1, textAlign: 'center', fontFamily: fonts.uiSemibold, fontSize: font.footnote },
   episodes: { borderWidth: StyleSheet.hairlineWidth, borderRadius: 14, overflow: 'hidden' },
   episode: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 64, paddingVertical: 10, paddingHorizontal: 12 },
