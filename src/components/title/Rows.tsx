@@ -110,7 +110,7 @@ export function RankedRow({ titles, theme, seen, width = 112 }: { titles: Title[
   // Each rank has a fixed lane before its poster, so the posters keep an even rhythm. "10" gets a wider lane with its
   // figures closed up a little, so both outlines stay whole.
   const lane = Math.round(width * 0.46);
-  const wideLane = Math.round(width * 0.98);
+  const wideLane = Math.round(width * 0.9);
   const size = height * 0.92;
   const stroke = Math.max(1.5, width * 0.016);
   // Every number is pinned by its right edge, a fixed bit behind its poster, so each one tucks under the same way
@@ -137,7 +137,8 @@ export function RankedRow({ titles, theme, seen, width = 112 }: { titles: Title[
               accessibilityLabel={`Number ${i + 1}: ${t.title}${t.year ? `, ${t.year}` : ''}`}
               style={{ width, marginLeft: i + 1 >= 10 ? wideLane : lane }}
             >
-              <View>
+              {/* A watched poster is faded, so it stands on a solid page-coloured card: the number behind stays hidden. */}
+              <View style={{ backgroundColor: theme.bg, borderRadius: 6 }}>
                 <Poster uri={t.posterUrl} title={t.title} width={width} theme={theme} radius={6} style={seen?.(t) && styles.watched} />
                 {seen?.(t) && (
                   <View style={[styles.seen, { backgroundColor: theme.accent }]}>
