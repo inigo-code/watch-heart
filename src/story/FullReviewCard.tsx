@@ -14,6 +14,7 @@ import { fonts } from '@/lib/theme';
 import { plainProgress } from '@/lib/tracking';
 import type { Entry } from '@/store/types';
 
+import { CARD_TYPE, CardKicker, CardStub } from './cardType';
 import { sharp } from './export';
 import { PALETTES } from './palettes';
 import type { PaletteKey } from './palettes';
@@ -66,7 +67,7 @@ export const FullReviewCard = forwardRef<StoryHandle, Props>(function FullReview
             )}
           </View>
           <View style={styles.headText}>
-            <Text allowFontScaling={false} style={[styles.kicker, { color: p.accent }]}>{entry.rewatch ? 'REWATCHED' : 'JUST WATCHED'}</Text>
+            <CardKicker p={p} style={styles.kicker}>{entry.rewatch ? 'REWATCHED' : 'JUST WATCHED'}</CardKicker>
             <Text allowFontScaling={false} style={[styles.title, { color: p.text }]} numberOfLines={2}>
               {entry.title.toUpperCase()}
             </Text>
@@ -102,11 +103,7 @@ export const FullReviewCard = forwardRef<StoryHandle, Props>(function FullReview
         </View>
 
         <View style={styles.foot}>
-          <View style={[styles.stub, { borderColor: p.muted + '66' }]}>
-            <Text allowFontScaling={false} style={[styles.stubText, { color: p.muted }]}>{admit(entry.companions?.length ?? 0)}</Text>
-            <View style={[styles.stubTear, { borderColor: p.muted + '66' }]} />
-            <Text allowFontScaling={false} style={[styles.stubText, { color: p.text }]}>{friendlyDate(entry.watchedOn).toUpperCase()}</Text>
-          </View>
+          <CardStub p={p} left={admit(entry.companions?.length ?? 0)} right={friendlyDate(entry.watchedOn).toUpperCase()} />
           <CardBrand color={p.muted} style={styles.brand} />
         </View>
       </View>
@@ -123,9 +120,9 @@ const styles = StyleSheet.create({
   poster: { width: 60, height: 90, borderRadius: 5, overflow: 'hidden', boxShadow: '0 8px 20px rgba(0,0,0,0.45)' },
   noPoster: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   headText: { flexShrink: 1, gap: 3 },
-  kicker: { fontFamily: fonts.ticketBold, fontSize: 9, letterSpacing: 3 },
+  kicker: { alignSelf: 'flex-start', paddingHorizontal: 10, marginBottom: 2 },
   title: { fontFamily: fonts.display, fontSize: 26, lineHeight: 27, letterSpacing: 0.5, includeFontPadding: false },
-  meta: { fontFamily: fonts.ticketBold, fontSize: 8, letterSpacing: 1.5 },
+  meta: { ...CARD_TYPE.label, letterSpacing: 0.6 },
   rating: { flexDirection: 'row', alignItems: 'center', marginTop: 2 },
   rule: { borderTopWidth: 1, borderStyle: 'dashed', marginVertical: 16 },
   heading: { fontFamily: fonts.ticketBold, fontSize: 15, lineHeight: 20, marginBottom: 10, textAlign: 'center' },
@@ -133,8 +130,5 @@ const styles = StyleSheet.create({
   // Justified: the spaces stretch, so where lines break (and so fitReview's count) is the same as left-aligned.
   words: { fontFamily: fonts.ticket, textAlign: 'justify' },
   foot: { alignItems: 'center', paddingTop: 14 },
-  stub: { flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderStyle: 'dashed', borderRadius: 6, paddingHorizontal: 12, height: 30, gap: 10 },
-  stubText: { fontFamily: fonts.ticketBold, fontSize: 9, letterSpacing: 2 },
-  stubTear: { alignSelf: 'stretch', borderLeftWidth: 1, borderStyle: 'dashed' },
   brand: { marginTop: 10 },
 });

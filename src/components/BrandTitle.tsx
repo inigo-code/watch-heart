@@ -26,7 +26,7 @@ export function CardMark({ size = 14 }: { size?: number }) {
 export function CardBrand({ color, style }: { color: string; style?: StyleProp<ViewStyle> }) {
   return (
     <View style={[styles.cardBrand, style]}>
-      <CardMark size={16} />
+      <CardMark size={18} />
       <Text allowFontScaling={false} style={[styles.cardWord, { color }]}>
         WATCH HEART
       </Text>
@@ -51,5 +51,5 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 10, flexShrink: 1 },
   word: { fontFamily: fonts.display, letterSpacing: 1.2, includeFontPadding: false },
   cardBrand: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, height: 16 },
-  cardWord: { fontFamily: fonts.display, fontSize: 14, lineHeight: 16, letterSpacing: 2, includeFontPadding: false, textAlignVertical: 'center', transform: [{ translateY: 1 }] },
+  cardWord: { fontFamily: fonts.display, fontSize: 16, lineHeight: 18, letterSpacing: 2, includeFontPadding: false, textAlignVertical: 'center', transform: [{ translateY: 1 }] },
 });

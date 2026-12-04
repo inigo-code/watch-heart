@@ -15,6 +15,7 @@ import { fonts } from '@/lib/theme';
 import type { Entry } from '@/store/types';
 import { plainProgress } from '@/lib/tracking';
 
+import { CARD_TYPE, CardKicker, CardStub, overPhoto } from './cardType';
 import { sharp } from './export';
 import { PALETTES, photoFade } from './palettes';
 import type { PaletteKey } from './palettes';
@@ -39,7 +40,7 @@ export const ReviewCard = forwardRef<StoryHandle, Props>(function ReviewCard({ e
   const review = showReview && !entry.spoilers ? plainText(entry.review).replace(/\s+/g, ' ').trim() : '';
   // The heading is shown whole; with one, the review gives it room.
   const heading = showReview && !entry.spoilers ? headingOf(entry) : '';
-  const room = heading ? 150 : 240;
+  const room = heading ? 130 : 200;
   const stars = [];
   for (let i = 1; i <= 5; i++) {
     if (entry.rating >= i * 2) stars.push(<Ionicons key={i} name="star" size={22} color={p.star} />);
@@ -61,7 +62,7 @@ export const ReviewCard = forwardRef<StoryHandle, Props>(function ReviewCard({ e
       )}
 
       <View style={styles.inner}>
-        <Text allowFontScaling={false} style={[styles.kicker, { color: p.accent }]}>{entry.rewatch ? 'REWATCHED' : 'JUST WATCHED'}</Text>
+        <CardKicker p={p} style={styles.kicker}>{entry.rewatch ? 'REWATCHED' : 'JUST WATCHED'}</CardKicker>
         <View style={styles.posterWrap}>
           <View style={[styles.poster, { backgroundColor: p.card }]}>
             {entry.posterUrl ? (
@@ -81,19 +82,19 @@ export const ReviewCard = forwardRef<StoryHandle, Props>(function ReviewCard({ e
           </View>
         </View>
 
-        <Text allowFontScaling={false} style={[styles.title, { color: p.text }]} numberOfLines={3}>
+        <Text allowFontScaling={false} style={[styles.title, { color: p.text }, overPhoto(p)]} numberOfLines={3}>
           {entry.title.toUpperCase()}
         </Text>
-        <Text allowFontScaling={false} style={[styles.meta, { color: p.muted }]} numberOfLines={1}>
+        <Text allowFontScaling={false} style={[styles.meta, { color: p.muted }, overPhoto(p)]} numberOfLines={1}>
           {[KIND_LABEL[entry.kind].toUpperCase(), entry.year, entry.progress ? plainProgress(entry.progress) : null].filter(Boolean).join(', ')}
         </Text>
         {!!entry.credit && (
-          <Text allowFontScaling={false} style={[styles.meta, { color: p.muted }]} numberOfLines={1}>
+          <Text allowFontScaling={false} style={[styles.meta, { color: p.muted }, overPhoto(p)]} numberOfLines={1}>
             {CREDIT[entry.kind]} <Text allowFontScaling={false} style={{ color: p.text }}>{entry.credit.toUpperCase()}</Text>
           </Text>
         )}
         {!!entry.companions?.length && (
-          <Text allowFontScaling={false} style={[styles.meta, { color: p.muted }]} numberOfLines={1}>
+          <Text allowFontScaling={false} style={[styles.meta, { color: p.muted }, overPhoto(p)]} numberOfLines={1}>
             WITH <Text allowFontScaling={false} style={{ color: p.text }}>{namesLine(entry.companions).toUpperCase()}</Text>
           </Text>
         )}
@@ -115,11 +116,7 @@ export const ReviewCard = forwardRef<StoryHandle, Props>(function ReviewCard({ e
         )}
 
         <View style={styles.spacer} />
-        <View style={[styles.stub, { borderColor: p.muted + '66' }]}>
-          <Text allowFontScaling={false} style={[styles.stubText, { color: p.muted }]}>{admit(entry.companions?.length ?? 0)}</Text>
-          <View style={[styles.stubTear, { borderColor: p.muted + '66' }]} />
-          <Text allowFontScaling={false} style={[styles.stubText, { color: p.text }]}>{friendlyDate(entry.watchedOn).toUpperCase()}</Text>
-        </View>
+        <CardStub p={p} left={admit(entry.companions?.length ?? 0)} right={friendlyDate(entry.watchedOn).toUpperCase()} />
         <CardBrand color={p.muted} style={styles.brand} />
       </View>
     </View>
@@ -131,21 +128,18 @@ const styles = StyleSheet.create({
   backdrop: { position: 'absolute', left: 0, right: 0, top: 0, height: STORY_H * BACKDROP },
   photo: { position: 'absolute', left: 0, right: 0, top: 0, height: STORY_H * BACKDROP * PHOTO },
   inner: { flex: 1, paddingTop: 56, paddingBottom: 32, paddingHorizontal: 28, alignItems: 'center', gap: 6 },
-  kicker: { fontFamily: fonts.ticketBold, fontSize: 11, letterSpacing: 4, marginBottom: 6 },
+  kicker: { marginBottom: 8 },
   // The poster gives up height first, so a long title, credits and review never push the stub and the
   // Watch Heart mark off the bottom of the card.
   posterWrap: { flexBasis: 252, flexShrink: 1, minHeight: 120, aspectRatio: 2 / 3, boxShadow: '0 14px 36px rgba(0,0,0,0.65)', borderRadius: 8, marginBottom: 10 },
   poster: { width: '100%', height: '100%', borderRadius: 8, overflow: 'hidden' },
   noPoster: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   title: { fontFamily: fonts.display, fontSize: 38, lineHeight: 38, textAlign: 'center', letterSpacing: 1, includeFontPadding: false },
-  meta: { fontFamily: fonts.ticketBold, fontSize: 9, letterSpacing: 1.5, textAlign: 'center' },
+  meta: { ...CARD_TYPE.label, textAlign: 'center' },
   rating: { flexDirection: 'row', alignItems: 'center', marginTop: 8 },
   heading: { fontFamily: fonts.ticketBold, fontSize: 15, lineHeight: 20, textAlign: 'center', marginTop: 12, paddingHorizontal: 6 },
-  review: { fontFamily: fonts.ticket, fontSize: 11.5, lineHeight: 17, textAlign: 'center', fontStyle: 'italic', marginTop: 10 },
+  review: { ...CARD_TYPE.body, textAlign: 'center', fontStyle: 'italic', marginTop: 10 },
   reviewUnder: { marginTop: 4, opacity: 0.85 },
   spacer: { flexGrow: 1 },
-  stub: { flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderStyle: 'dashed', borderRadius: 6, paddingHorizontal: 12, height: 30, gap: 10 },
-  stubText: { fontFamily: fonts.ticketBold, fontSize: 9, letterSpacing: 2 },
-  stubTear: { alignSelf: 'stretch', borderLeftWidth: 1, borderStyle: 'dashed' },
   brand: { marginTop: 10 },
 });

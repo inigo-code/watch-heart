@@ -12,6 +12,7 @@ import { DEVICES } from '@/lib/viewing';
 import { fonts } from '@/lib/theme';
 import type { Entry } from '@/store/types';
 
+import { CARD_TYPE, CardKicker, CardStub } from './cardType';
 import { sharp } from './export';
 import { PALETTES } from './palettes';
 import type { PaletteKey } from './palettes';
@@ -142,9 +143,7 @@ export const MemoryCard = forwardRef<StoryHandle, Props>(function MemoryCard({ e
     <View ref={ref} collapsable={false} style={styles.canvas}>
       <LinearGradient colors={p.bg} style={StyleSheet.absoluteFill} />
       <View style={styles.inner}>
-        <Text allowFontScaling={false} style={[styles.kicker, { color: p.accent }]}>
-          ★ {kicker} ★
-        </Text>
+        <CardKicker p={p} style={styles.kicker}>★ {kicker} ★</CardKicker>
 
         <View style={[styles.frame, { backgroundColor: p.strip, borderColor: p.muted + '55' }]}>
           <Sprockets color={p.bg[0]} />
@@ -199,11 +198,7 @@ export const MemoryCard = forwardRef<StoryHandle, Props>(function MemoryCard({ e
         )}
 
         <View style={styles.spacer} />
-        <View style={[styles.stub, { borderColor: p.muted + '66' }]}>
-          <Text allowFontScaling={false} style={[styles.stubText, { color: p.muted }]}>{admit(entry.companions?.length ?? 0)}</Text>
-          <View style={[styles.stubTear, { borderColor: p.muted + '66' }]} />
-          <Text allowFontScaling={false} style={[styles.stubText, { color: p.text }]}>{friendlyDate(entry.watchedOn).toUpperCase()}</Text>
-        </View>
+        <CardStub p={p} left={admit(entry.companions?.length ?? 0)} right={friendlyDate(entry.watchedOn).toUpperCase()} />
         <CardBrand color={p.muted} style={styles.brand} />
       </View>
     </View>
@@ -212,23 +207,20 @@ export const MemoryCard = forwardRef<StoryHandle, Props>(function MemoryCard({ e
 
 const styles = StyleSheet.create({
   canvas: { width: STORY_W, height: STORY_H, overflow: 'hidden' },
-  inner: { flex: 1, paddingTop: 48, paddingBottom: 32, paddingHorizontal: 24, alignItems: 'center', gap: 8 },
-  kicker: { fontFamily: fonts.ticketBold, fontSize: 10, letterSpacing: 3, marginBottom: 4 },
+  inner: { flex: 1, paddingTop: 54, paddingBottom: 32, paddingHorizontal: 24, alignItems: 'center', gap: 8 },
+  kicker: { marginBottom: 4 },
   // The frame gives up height first, so a long title or many names never push the stub off the card.
   frame: { alignSelf: 'stretch', flexShrink: 1, borderRadius: 6, borderWidth: 1, paddingHorizontal: 10, paddingVertical: 6, gap: 6, transform: [{ rotate: '-1.5deg' }], boxShadow: '0 16px 36px rgba(0,0,0,0.6)' },
   sprockets: { flexDirection: 'row', justifyContent: 'space-between' },
   hole: { width: 12, height: 8, borderRadius: 2 },
   photo: { flexBasis: 360, flexShrink: 1, minHeight: 200, borderRadius: 3, overflow: 'hidden' },
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 8 },
-  emptyText: { fontFamily: fonts.ticketBold, fontSize: 10, letterSpacing: 2 },
+  emptyText: { ...CARD_TYPE.label, letterSpacing: 2 },
   poster: { position: 'absolute', width: 56, height: 84, borderRadius: 4, borderWidth: 2, overflow: 'hidden' },
-  caption: { fontFamily: fonts.ticket, fontSize: 11.5, lineHeight: 16, textAlign: 'center', fontStyle: 'italic' },
+  caption: { ...CARD_TYPE.body, textAlign: 'center', fontStyle: 'italic' },
   title: { fontFamily: fonts.display, fontSize: 32, lineHeight: 33, textAlign: 'center', letterSpacing: 1, includeFontPadding: false, marginTop: 10 },
-  meta: { fontFamily: fonts.ticketBold, fontSize: 9, letterSpacing: 1.5, textAlign: 'center' },
+  meta: { ...CARD_TYPE.label, textAlign: 'center' },
   rating: { flexDirection: 'row', alignItems: 'center', gap: 1 },
   spacer: { flexGrow: 1 },
-  stub: { flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderStyle: 'dashed', borderRadius: 6, paddingHorizontal: 12, height: 30, gap: 10 },
-  stubText: { fontFamily: fonts.ticketBold, fontSize: 9, letterSpacing: 2 },
-  stubTear: { alignSelf: 'stretch', borderLeftWidth: 1, borderStyle: 'dashed' },
   brand: { marginTop: 6 },
 });

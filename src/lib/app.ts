@@ -50,6 +50,12 @@ export const DATA_SOURCES = {
 type Note = string | { text: string; fromApp: string };
 const NOTES: { id: string; items: Note[] }[] = [
   {
+    id: '1.9.14',
+    items: [
+      'Story cards are easier to read: the top line sits on its own label over the poster, and the small print, your review and the ticket stub are all bigger',
+    ],
+  },
+  {
     id: '1.9.13',
     items: [
       'Your monthly story now reads “Watched in October”, and your profile card says it’s on Watch Heart',

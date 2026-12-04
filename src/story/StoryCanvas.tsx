@@ -15,6 +15,7 @@ import { fonts } from '@/lib/theme';
 import type { Entry } from '@/store/types';
 import { plainProgress } from '@/lib/tracking';
 
+import { CARD_TYPE, CardKicker } from './cardType';
 import { sharp } from './export';
 import { PALETTES } from './palettes';
 import type { Palette, PaletteKey, StoryLayout } from './palettes';
@@ -106,12 +107,12 @@ const STRIP_W = STORY_W - PAD * 2 - 20;
 // The strip's own height around the posters: two rows of holes, padding and gaps.
 const STRIP_CHROME = 6 * 2 + 6 * 2 + 8 * 2;
 // Stars under a poster are only drawn while they're big enough to read.
-const STARS_MIN_W = 40;
-const STARS_H = 12;
+const STARS_MIN_W = 48;
+const STARS_H = 14;
 const MAX_COLS = 10;
-const TICKET_H = 40;
+const TICKET_H = 44;
 const TICKET_GAP = 5;
-const MORE_H = 18;
+const MORE_H = 22;
 // One row of small posters under the favourite.
 const SPOTLIGHT_REST = 8;
 
@@ -147,7 +148,7 @@ function Masthead({ p, title, subtitle, count, compact }: { p: Palette; title: s
   const size = Math.min(compact ? 60 : 104, (STORY_W - PAD * 2) / (title.length * 0.43));
   return (
     <View style={styles.masthead}>
-      <Text allowFontScaling={false} style={[styles.kicker, { color: p.accent }]}>WATCHED IN</Text>
+      <CardKicker p={p} style={styles.kicker}>WATCHED IN</CardKicker>
       {/* Story text ignores the phone's font size (it's a picture, the same for everyone); the title also
           shrinks to fit rather than cut off, should a face ever measure wider. */}
       <Text
@@ -159,7 +160,7 @@ function Masthead({ p, title, subtitle, count, compact }: { p: Palette; title: s
       >
         {title}
       </Text>
-      <Text allowFontScaling={false} style={[styles.subtitle, { color: p.muted }]}>
+      <Text allowFontScaling={false} style={[styles.subtitle, { color: p.muted }]} numberOfLines={1} adjustsFontSizeToFit>
         {`${subtitle}   ${count} ${count === 1 ? 'TITLE' : 'TITLES'}`}
       </Text>
     </View>
@@ -233,8 +234,8 @@ function Strip({ p, entries, total, options, area, settled }: LayoutProps) {
             {label > 0 && (
               <View style={styles.stripMeta}>
                 {options.ranked && <Text allowFontScaling={false} style={[styles.rank, { color: p.accent }]}>{i + 1}</Text>}
-                <StoryStars rating={e.rating} size={Math.min(9, w / 6.5)} color={p.star} />
-                {e.liked && <Ionicons name="heart" size={Math.min(9, w / 6.5)} color={p.like} />}
+                <StoryStars rating={e.rating} size={Math.min(12, w / 5)} color={p.star} />
+                {e.liked && <Ionicons name="heart" size={Math.min(12, w / 5)} color={p.like} />}
               </View>
             )}
           </View>
@@ -272,9 +273,9 @@ function Tickets({ p, entries, total, options, settled }: LayoutProps) {
                 {e.title}
               </Text>
               <View style={styles.ticketMeta}>
-                {options.ratings && <StoryStars rating={e.rating} size={10} color={p.star} />}
-                {e.liked && <Ionicons name="heart" size={10} color={p.like} />}
-                {e.rewatch && <Ionicons name="repeat" size={10} color={p.muted} />}
+                {options.ratings && <StoryStars rating={e.rating} size={12} color={p.star} />}
+                {e.liked && <Ionicons name="heart" size={12} color={p.like} />}
+                {e.rewatch && <Ionicons name="repeat" size={12} color={p.muted} />}
                 {!!e.progress && (
                   <Text allowFontScaling={false} style={[styles.ticketProgress, { color: p.muted }]} numberOfLines={1}>
                     {plainProgress(e.progress)}
@@ -296,9 +297,9 @@ function Spotlight({ p, favourite, rest, total, options, settled }: Omit<LayoutP
   const quote = favourite.review && !favourite.spoilers ? plainText(favourite.review).replace(/\s+/g, ' ').trim() : '';
   return (
     <View style={{ alignItems: 'center', gap: 7 }}>
-      <Text allowFontScaling={false} style={[styles.kicker, { color: p.accent }]}>★ FAVOURITE ★</Text>
+      <CardKicker p={p}>★ FAVOURITE ★</CardKicker>
       <View style={{ boxShadow: '0 10px 30px rgba(0,0,0,0.6)' }}>
-        <StoryPoster e={favourite} w={96} p={p} settled={settled} radius={6} />
+        <StoryPoster e={favourite} w={80} p={p} settled={settled} radius={6} />
       </View>
       <Text allowFontScaling={false} style={[styles.favTitle, { color: p.text }]} numberOfLines={1} adjustsFontSizeToFit>
         {favourite.title.toUpperCase()}
@@ -354,15 +355,15 @@ const styles = StyleSheet.create({
   // Clips anything too tall; spans the full width so the film strip can run edge to edge.
   middle: { flex: 1, justifyContent: 'center', overflow: 'hidden', marginHorizontal: -PAD, paddingHorizontal: PAD },
   masthead: { alignItems: 'center' },
-  kicker: { fontFamily: fonts.ticketBold, fontSize: 10, letterSpacing: 3 },
+  kicker: { marginBottom: 6 },
   title: { fontFamily: fonts.display, letterSpacing: 2, includeFontPadding: false, marginTop: 2 },
-  subtitle: { fontFamily: fonts.ticketBold, fontSize: 10, letterSpacing: 2 },
+  subtitle: { ...CARD_TYPE.kicker, letterSpacing: 1.6 },
   holes: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 6 },
   hole: { width: 9, height: 6, borderRadius: 1.5 },
   strip: { marginHorizontal: -PAD, paddingVertical: 6, gap: 8 },
   stripGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', paddingHorizontal: PAD + 10 },
-  stripMeta: { flexDirection: 'row', alignItems: 'center', gap: 2, height: 12 },
-  rank: { fontFamily: fonts.ticketBold, fontSize: 8, marginRight: 1 },
+  stripMeta: { flexDirection: 'row', alignItems: 'center', gap: 2, height: STARS_H },
+  rank: { ...CARD_TYPE.small, letterSpacing: 0, marginRight: 2 },
   noPoster: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 3 },
   noPosterText: { fontFamily: fonts.display, textAlign: 'center' },
   more: { borderWidth: 1, borderStyle: 'dashed', borderRadius: 3, alignItems: 'center', justifyContent: 'center' },
@@ -370,19 +371,19 @@ const styles = StyleSheet.create({
   ticket: { flexDirection: 'row', alignItems: 'center', gap: 8, height: TICKET_H, borderWidth: 1, borderRadius: 6, paddingRight: 8, overflow: 'hidden' },
   ticketStub: { width: 34, alignItems: 'center' },
   ticketDay: { fontFamily: fonts.display, fontSize: 22, lineHeight: 22, includeFontPadding: false },
-  ticketMonth: { fontFamily: fonts.ticketBold, fontSize: 7, letterSpacing: 1 },
+  ticketMonth: { ...CARD_TYPE.small },
   ticketTear: { alignSelf: 'stretch', borderLeftWidth: 1, borderStyle: 'dashed', marginLeft: -4 },
-  ticketTitle: { fontSize: 12, fontWeight: '800' },
+  ticketTitle: { fontSize: 14, fontWeight: '800' },
   ticketMeta: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  ticketProgress: { fontFamily: fonts.ticket, fontSize: 8, flexShrink: 1 },
-  andMore: { fontFamily: fonts.ticketBold, fontSize: 9, lineHeight: MORE_H - TICKET_GAP, letterSpacing: 1.5, textAlign: 'center' },
+  ticketProgress: { ...CARD_TYPE.small, flexShrink: 1 },
+  andMore: { ...CARD_TYPE.label, lineHeight: MORE_H - TICKET_GAP, letterSpacing: 1.5, textAlign: 'center' },
   favTitle: { fontFamily: fonts.display, fontSize: 28, lineHeight: 30, textAlign: 'center', letterSpacing: 1, includeFontPadding: false },
-  quote: { fontFamily: fonts.ticket, fontSize: 10, lineHeight: 14, textAlign: 'center', fontStyle: 'italic', paddingHorizontal: 10 },
+  quote: { ...CARD_TYPE.body, textAlign: 'center', fontStyle: 'italic', paddingHorizontal: 10 },
   restRow: { flexDirection: 'row', justifyContent: 'center', gap: 5, marginTop: 2 },
   statsWrap: { gap: 6 },
   statsRow: { flexDirection: 'row', borderTopWidth: 1, borderBottomWidth: 1, paddingVertical: 6 },
   statCell: { flex: 1, alignItems: 'center', paddingHorizontal: 4 },
   statValue: { fontFamily: fonts.display, fontSize: 24, lineHeight: 26, includeFontPadding: false },
-  statLabel: { fontFamily: fonts.ticketBold, fontSize: 7, letterSpacing: 1.5 },
-  kinds: { fontFamily: fonts.ticketBold, fontSize: 8, letterSpacing: 1.5, textAlign: 'center' },
+  statLabel: { ...CARD_TYPE.small, letterSpacing: 1 },
+  kinds: { ...CARD_TYPE.label, textAlign: 'center' },
 });

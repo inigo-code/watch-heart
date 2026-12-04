@@ -58,7 +58,7 @@ export type ReviewFit = { size: number; lineHeight: number; paragraphs: string[]
  * The size for a review in a `width` × `height` box: the largest from `max` down to `min` (in half points) that it
  * fits at. If it doesn't fit even at `min`, as many words as fit, ending in "…", with `cut` set.
  */
-export function fitReview(review: string, width: number, height: number, max = 15, min = 11): ReviewFit {
+export function fitReview(review: string, width: number, height: number, max = 16, min = 12): ReviewFit {
   const paragraphs = paragraphsOf(review);
   const at = (size: number) => {
     const lineHeight = Math.round(size * 1.45);
