@@ -1,6 +1,6 @@
 # Store graphics
 
-How the Google Play pictures in `store/graphics` are made: real screens of the app with a made-up demo diary, put into frames with captions. Made 2026-11-21 from What's new 1.7.0.
+How the Google Play pictures in `store/graphics` are made: real screens of the app with a made-up demo diary, put into frames with captions. Made 2026-12-05 from What's new 1.9.14.
 
 | File | What it shows | Screens |
 |---|---|---|
@@ -31,7 +31,7 @@ The Play Store launch post (`store/social`: a 1080 × 1350 feed post, a 1080 × 
 
 The screens come from the web build (`watch-heart-web` in `..\.claude\launch.json`, port 8084), driven by `cdp.mjs` in a headless Edge with its own profile. The phone is 432 × 960 at 2.5×, so each screen is 1080 × 2400. The Play APK can't be used on the x86_64 emulator, because it is ARM-only.
 
-1. Write the demo data: `node store/make/demo.mjs 2026-11-21` (the day you take the screens).
+1. Write the demo data: `node store/make/demo.mjs 2026-12-05` (the day you take the screens).
 2. Get the keys into a scratch file, never into the repo, and never print them: `npx eas-cli@latest env:pull --environment production --non-interactive --path <scratch>\keys.env`.
 3. Start the web build, then (in Git Bash, set `MSYS_NO_PATHCONV=1` so routes like `/search` aren't turned into paths):
    ```bash
@@ -40,7 +40,7 @@ The screens come from the web build (`watch-heart-web` in `..\.claude\launch.jso
    node store/make/cdp.mjs seed     # demo diary, watchlist, demo-settings.json, keys in this browser only
    ```
    Wait about 30 s while the app finds the posters on TMDB.
-4. Frieren's entries come from ticking episodes. Open `/title/tv:209867`, then click Episodes. Choose Don’t remember and tick 1–3, Yesterday and tick 4–6, Today and tick 7–8. Then, in the diary, delete the Ep 4–6 entry and give the Ep 7–8 one 5 stars and a heart. Shot `episodes` is the top of the page; `episodes-list` is scrolled 330.
+4. Frieren's entries come from ticking episodes. Open `/title/tv:209867`, then click Episodes. Choose Don’t remember and tick 1–3, Yesterday and tick 4–6, Today and tick 7–8. Then delete the Ep 4–6 entry (open it, then Move to trash in its editor) and give the Ep 7–8 one 5 stars and a heart. Deleting that entry un-ticks 4–6, so tick them again as Don’t remember before the episode shots. Shot `episodes` is the top of the page; `episodes-list` is scrolled 330.
 5. The other shots, each with `node store/make/cdp.mjs shot <name>`. `click` takes the exact text on screen (sentence case, curly apostrophes) or an accessibility label; `tap x y` works when it can't find it:
    - `diary`: `/diary`.
    - `home`: `/`.
