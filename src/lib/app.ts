@@ -50,6 +50,10 @@ export const DATA_SOURCES = {
 type Note = string | { text: string; fromApp: string };
 const NOTES: { id: string; items: Note[] }[] = [
   {
+    id: '1.9.11',
+    items: ['On the About page, Prompt Heart has its new mint-green logo'],
+  },
+  {
     id: '1.9.10',
     items: ['Continue watching on Home is now called Watching, like its tab on the Watchlist'],
   },
