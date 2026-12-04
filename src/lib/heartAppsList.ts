@@ -5,8 +5,8 @@ export type HeartApp = { name: string; tagline: string; ta?: string; url: string
 
 /** The other Heart Apps, for the About card, in the same order as the website. */
 export const OTHER_HEART_APPS: HeartApp[] = [
-  { name: 'Prompt Heart', tagline: 'For the AI prompts that work', ta: 'பயன்தரும் AI கட்டளைகளுக்கு', url: 'https://heartapps.github.io/prompt-heart/', icon: require('../../assets/prompt-heart.png') as number },
-  { name: 'Kural Heart', tagline: 'A private journal with Thiruvalluvar', url: 'https://heartapps.github.io/kural-heart/', icon: require('../../assets/kural-heart.png') as number },
+  { name: 'Prompt Heart', tagline: 'Your AI prompts, one tap away', ta: 'உங்கள் AI கட்டளைகள், ஒரே தட்டலில்', url: 'https://heartapps.github.io/prompt-heart/', icon: require('../../assets/prompt-heart.png') as number },
+  { name: 'Kural Heart', tagline: 'A private journal with Thiruvalluvar', url: 'https://kuralheart.inigo.co.in/', icon: require('../../assets/kural-heart.png') as number },
 ];
 
 export const HEART_APPS_HOME = 'https://heartapps.github.io/';
