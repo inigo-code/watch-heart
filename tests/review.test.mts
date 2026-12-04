@@ -31,17 +31,17 @@ test('lines are counted the way the words wrap', () => {
 });
 
 test('a short review gets the biggest size; a longer one a smaller size', () => {
-  assert.equal(fitReview('Loved it.', 304, 300).size, 15);
-  const long = 'word '.repeat(150);
+  assert.equal(fitReview('Loved it.', 304, 300).size, 16);
+  const long = 'word '.repeat(100);
   const fit = fitReview(long, 304, 300);
-  assert.ok(fit.size < 15 && fit.size >= 11 && !fit.cut);
+  assert.ok(fit.size < 16 && fit.size >= 12 && !fit.cut);
 });
 
 test('too long even at the smallest size: as many words as fit, ending in an ellipsis', () => {
   const fit = fitReview('word '.repeat(2000), 304, 300);
-  assert.equal(fit.size, 11);
+  assert.equal(fit.size, 12);
   assert.equal(fit.cut, true);
-  const cols = Math.floor((304 * 0.97) / (11 * 0.6));
-  assert.ok(linesFor(fit.paragraphs, cols) <= Math.floor(300 / Math.round(11 * 1.45)));
+  const cols = Math.floor((304 * 0.97) / (12 * 0.6));
+  assert.ok(linesFor(fit.paragraphs, cols) <= Math.floor(300 / Math.round(12 * 1.45)));
   assert.ok(fit.paragraphs.at(-1)?.endsWith('word…'));
 });
