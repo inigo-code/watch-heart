@@ -3,11 +3,12 @@
 </p>
 
 <p align="center">
+  <a href="https://play.google.com/store/apps/details?id=com.inigocode.watchheart"><img alt="Get it on Google Play" src="https://img.shields.io/badge/Get%20it%20on-Google%20Play-F2B84B?style=for-the-badge&logo=googleplay&logoColor=white&labelColor=0B0A0D"></a>
   <a href="../../releases/latest/download/watch-heart.apk"><img alt="Download APK" src="https://img.shields.io/badge/Download-Android%20APK-F2B84B?style=for-the-badge&logo=android&logoColor=white&labelColor=0B0A0D"></a>
   <a href="https://heartapps.github.io/watch-heart/fdroid.html"><img alt="Get it with F-Droid" src="https://img.shields.io/badge/Get%20it%20with-F--Droid-1976D2?style=for-the-badge&logo=f-droid&logoColor=white&labelColor=0B0A0D"></a>
   <a href="https://watchheart.in/"><img alt="Use it in your browser at watchheart.in" src="https://img.shields.io/badge/Use%20it%20in%20your%20browser-watchheart.in-F2B84B?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=0B0A0D"></a>
   <a href="https://heartapps.github.io/watch-heart/"><img alt="Website" src="https://img.shields.io/badge/Website-Watch%20Heart-FF4D6D?style=for-the-badge&logo=githubpages&logoColor=white&labelColor=0B0A0D"></a>
-  <img alt="Version" src="https://img.shields.io/badge/version-1.7.0-F2B84B?style=for-the-badge&labelColor=0B0A0D">
+  <img alt="Version" src="https://img.shields.io/badge/version-1.9.0-F2B84B?style=for-the-badge&labelColor=0B0A0D">
   <img alt="Expo SDK 58" src="https://img.shields.io/badge/Expo-SDK%2058-000020?style=for-the-badge&logo=expo&logoColor=white">
   <img alt="React Native" src="https://img.shields.io/badge/React%20Native-0.88-61DAFB?style=for-the-badge&logo=react&logoColor=black">
   <img alt="Supabase" src="https://img.shields.io/badge/Sync-Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white">
@@ -144,7 +145,11 @@ On a computer, the same diary is at <a href="https://watchheart.in/"><b>watchhea
 
 ## ⬇️ Install
 
-### With F-Droid (recommended, updates automatically)
+### From Google Play
+
+Install **[Watch Heart from Google Play](https://play.google.com/store/apps/details?id=com.inigocode.watchheart)**. Updates arrive through the Play Store.
+
+### With F-Droid (updates automatically)
 
 1. Install [F-Droid](https://f-droid.org) (or Neo Store / Droid-ify) on your phone.
 2. Open the **[Watch Heart F-Droid page](https://heartapps.github.io/watch-heart/fdroid.html)** on your phone and tap **Add to F-Droid**, or scan its QR code from another screen.
@@ -169,7 +174,7 @@ F-Droid checks the repository against this fingerprint, so you only ever get APK
 2. Open the file. If Android asks, allow your browser to install apps. If Play Protect warns, choose **Install anyway**.
 3. That's it. New versions install over the old one and keep your diary.
 
-Both ways install the same signed APK, so you can switch between them without losing anything. Smaller updates also arrive inside the app by themselves.
+F-Droid and the direct download install the same signed APK, so you can switch between those two without losing anything. Smaller updates also arrive inside the app by themselves.
 
 > Watch Heart asks for very little: **Internet**, for search, posters, sync and updates; **Biometric**, only if you turn on App lock; and permission to **save** stories to Photos. It can't read your gallery.
 
