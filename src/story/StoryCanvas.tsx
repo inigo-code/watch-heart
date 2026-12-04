@@ -147,7 +147,7 @@ function Masthead({ p, title, subtitle, count, compact }: { p: Palette; title: s
   const size = Math.min(compact ? 60 : 104, (STORY_W - PAD * 2) / (title.length * 0.43));
   return (
     <View style={styles.masthead}>
-      <Text allowFontScaling={false} style={[styles.kicker, { color: p.accent }]}>MY WATCH DIARY</Text>
+      <Text allowFontScaling={false} style={[styles.kicker, { color: p.accent }]}>WATCHED IN</Text>
       {/* Story text ignores the phone's font size (it's a picture, the same for everyone); the title also
           shrinks to fit rather than cut off, should a face ever measure wider. */}
       <Text

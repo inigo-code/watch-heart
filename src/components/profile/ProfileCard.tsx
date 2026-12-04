@@ -28,7 +28,7 @@ export const ProfileCard = forwardRef<StoryHandle, Props>(function ProfileCard({
   return (
     <View ref={ref} collapsable={false} style={styles.card}>
       <LinearGradient colors={p.bg} style={StyleSheet.absoluteFill} />
-      <Text allowFontScaling={false} style={[styles.kicker, { color: p.accent }]}>★ MY WATCH DIARY ★</Text>
+      <Text allowFontScaling={false} style={[styles.kicker, { color: p.accent }]}>★ ON WATCH HEART ★</Text>
       <View style={[styles.photoRing, { borderColor: p.accent }, tight && styles.photoTight]}>
         {photo ? <Image source={{ uri: photo }} style={styles.photo} fadeDuration={0} resizeMethod="scale" /> : <Text allowFontScaling={false} style={[styles.initial, { color: p.text }]}>{(name.trim()[0] ?? '♥').toUpperCase()}</Text>}
       </View>

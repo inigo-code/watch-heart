@@ -50,6 +50,13 @@ export const DATA_SOURCES = {
 type Note = string | { text: string; fromApp: string };
 const NOTES: { id: string; items: Note[] }[] = [
   {
+    id: '1.9.13',
+    items: [
+      'Your monthly story now reads “Watched in October”, and your profile card says it’s on Watch Heart',
+      'On the About page, Kural Heart opens its own website, and Prompt Heart has its new line',
+    ],
+  },
+  {
     id: '1.9.12',
     items: ['A cleaner opening: the reel no longer leaves a faint copy of itself behind as it spins and fades away'],
   },
