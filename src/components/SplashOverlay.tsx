@@ -1,3 +1,4 @@
+import { Image } from 'expo-image';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { AccessibilityInfo, Animated, Easing, StyleSheet, View } from 'react-native';
@@ -5,9 +6,12 @@ import { AccessibilityInfo, Animated, Easing, StyleSheet, View } from 'react-nat
 import { Text } from '@/components/AppText';
 import { fonts } from '@/lib/theme';
 
-// The native splash: assets/splash-icon.png at 160 points on the projector black (app.json). The reel below is
-// that icon redrawn from plain shapes, measured from the 1024 px file, so it's on screen in the very first
-// frame: an image loads a moment later, and closing the native splash before it did showed plain black.
+// The native splash: assets/splash-icon.png at 160 points on the projector black (app.json). The opening shows the
+// same picture, cut in two (assets/splash/reel.png and heart.png, by scripts/splash-parts.py) so the reel can turn
+// while the heart stays upright. The native splash stays up until both are on screen; `Reel`, the icon redrawn
+// from plain shapes, only fills in should they be slow (its heart is close, not exact).
+const REEL_ART = require('../../assets/splash/reel.png');
+const HEART_ART = require('../../assets/splash/heart.png');
 export const SPLASH_BG = '#0B0A0D';
 const BG = SPLASH_BG;
 const GOLD = '#F2B84B';
@@ -35,6 +39,12 @@ const SETTLE = 250;
 const NET_FADE = 450;
 // The longest to wait for this one to reach the screen before letting the native splash go anyway.
 const UNCOVER_AT_MOST = 1500;
+// One hole's spacing: the six holes land where the next ones were, so it ends looking as it began. A whole turn in
+// the same time ran six times faster, and every frame the phone dropped while the app loaded showed as a jump.
+const TURN = 60;
+const TURN_MS = 750;
+// The heart in the picture: 200 px square round the centre of the 1024 px icon.
+const HEART_BOX = 200 * K;
 // Leaving: the reel and name fade into the dark first, then the dark fades into the app, so the reel never
 // shows see-through over the app's screen.
 const LEAVE = 380;
@@ -100,8 +110,8 @@ export function Reel() {
 }
 
 /**
- * The opening: drawn exactly as the native splash looks, so the hand-over can't be seen; the reel spins one
- * turn (its six holes land where they started), the name fades in under it; then the reel and name fade into
+ * The opening: the native splash's own picture, so the hand-over can't be seen; the reel turns one hole's
+ * spacing while the heart stays upright and beats once, and the name fades in under it; then the reel and name fade into
  * the dark and the dark fades into the app. Waits for `ready` (settings and diary loaded), or 3 s at most; while `hold` (the
  * settings not read yet, so whether App lock is on isn't known) it stays up regardless, up to 10 s. With
  * reduced motion it only fades.
@@ -113,6 +123,9 @@ export function SplashOverlay({ ready, hold = false }: { ready: boolean; hold?: 
   const [probe] = useState(() => new Animated.Value(0));
   const [uncovered, setUncovered] = useState(false);
   const handedOver = useRef(false);
+  const laidOut = useRef(false);
+  const shown = useRef({ reel: false, heart: false });
+  const [art, setArt] = useState(false);
   const [introDone, setIntroDone] = useState(false);
   const [timedOut, setTimedOut] = useState(false);
   const [heldTooLong, setHeldTooLong] = useState(false);
@@ -131,8 +144,10 @@ export function SplashOverlay({ ready, hold = false }: { ready: boolean; hold?: 
   // native side on this view can only finish once the view is there, so the native splash goes after that.
   // The native splash goes in one frame (the two look the same, so a cut can't be seen), and the spin waits
   // until it's surely gone, so a still copy never sits over the turning reel.
-  const onLayout = () => {
-    if (handedOver.current) return;
+  // Waits for the view and both pictures, so the native splash never goes before the picture that replaces it.
+  const handOver = () => {
+    if (handedOver.current || !laidOut.current) return;
+    if (!(shown.current.reel && shown.current.heart)) return;
     handedOver.current = true;
     let released = false;
     const release = () => {
@@ -151,7 +166,21 @@ export function SplashOverlay({ ready, hold = false }: { ready: boolean; hold?: 
         );
     };
     Animated.timing(probe, { toValue: 1, duration: 16, useNativeDriver: true }).start(release);
-    setTimeout(release, UNCOVER_AT_MOST);
+  };
+  const onLayout = () => {
+    if (laidOut.current) return;
+    laidOut.current = true;
+    handOver();
+    // Pictures slow to show: let the native splash go anyway, over the redrawn reel.
+    setTimeout(() => {
+      shown.current = { reel: true, heart: true };
+      handOver();
+    }, UNCOVER_AT_MOST);
+  };
+  const onShown = (part: 'reel' | 'heart') => {
+    shown.current[part] = true;
+    if (shown.current.reel && shown.current.heart) setArt(true);
+    handOver();
   };
 
   useEffect(() => {
@@ -168,7 +197,7 @@ export function SplashOverlay({ ready, hold = false }: { ready: boolean; hold?: 
           return;
         }
         Animated.parallel([
-          Animated.timing(spin, { toValue: 1, duration: 900, delay: 60, easing: Easing.bezier(0.45, 0, 0.2, 1), useNativeDriver: true }),
+          Animated.timing(spin, { toValue: 1, duration: TURN_MS, delay: 60, easing: Easing.bezier(0.45, 0, 0.2, 1), useNativeDriver: true }),
           Animated.timing(word, { toValue: 1, duration: 420, delay: 300, easing: Easing.out(Easing.quad), useNativeDriver: true }),
         ]).start(() => live && setIntroDone(true));
       });
@@ -186,7 +215,7 @@ export function SplashOverlay({ ready, hold = false }: { ready: boolean; hold?: 
   }, [leaving, leave]);
 
   if (gone) return null;
-  const rotate = spin.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '360deg'] });
+  const rotate = spin.interpolate({ inputRange: [0, 1], outputRange: ['0deg', `${TURN}deg`] });
   // A small heartbeat as the spin settles.
   const beat = spin.interpolate({ inputRange: [0, 0.85, 0.93, 1], outputRange: [1, 1, 1.06, 1] });
   // The reel and name go first, into the dark; the dark goes after, uncovering the app.
@@ -201,13 +230,23 @@ export function SplashOverlay({ ready, hold = false }: { ready: boolean; hold?: 
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >
-      {/* Faded as one picture: Android otherwise fades each shape on its own, so the dark holes turned see-through
-          over the gold and the heart's parts over each other while the reel went. */}
+      {/* The reel and the heart don't overlap (the heart sits in the empty centre), so they can fade separately. */}
       <Animated.View
-        needsOffscreenAlphaCompositing
-        style={{ opacity: markOpacity, transform: [{ translateX: probe.interpolate({ inputRange: [0, 1], outputRange: [0, 0] }) }, { rotate }, { scale: beat }, { scale: grow }] }}
+        style={[styles.reelBox, { opacity: markOpacity, transform: [{ translateX: probe.interpolate({ inputRange: [0, 1], outputRange: [0, 0] }) }, { scale: grow }] }]}
       >
-        <Reel />
+        {!art && (
+          // Faded as one picture: Android otherwise fades each shape on its own.
+          <View needsOffscreenAlphaCompositing style={StyleSheet.absoluteFill}>
+            <Reel />
+          </View>
+        )}
+        {/* Each picture is kept on the graphics chip and only moved, so turning it redraws nothing. */}
+        <Animated.View renderToHardwareTextureAndroid style={[styles.art, { transform: [{ rotate }] }]}>
+          <Image source={REEL_ART} style={styles.reelArt} contentFit="contain" onDisplay={() => onShown('reel')} />
+        </Animated.View>
+        <Animated.View renderToHardwareTextureAndroid style={[styles.art, { transform: [{ scale: beat }] }]}>
+          <Image source={HEART_ART} style={styles.heartArt} contentFit="contain" onDisplay={() => onShown('heart')} />
+        </Animated.View>
       </Animated.View>
       <Animated.View style={[styles.wordWrap, { opacity: Animated.multiply(word, markOpacity), transform: [{ translateY: word.interpolate({ inputRange: [0, 1], outputRange: [8, 0] }) }] }]}>
         <Text style={styles.word} allowFontScaling={false}>
@@ -221,6 +260,9 @@ export function SplashOverlay({ ready, hold = false }: { ready: boolean; hold?: 
 const styles = StyleSheet.create({
   wrap: { ...StyleSheet.absoluteFill, backgroundColor: BG, alignItems: 'center', justifyContent: 'center', zIndex: 100 },
   reelBox: { width: SIZE, height: SIZE, alignItems: 'center', justifyContent: 'center' },
+  art: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
+  reelArt: { width: DISC, height: DISC },
+  heartArt: { width: HEART_BOX, height: HEART_BOX },
   disc: { width: DISC, height: DISC, borderRadius: DISC / 2, backgroundColor: GOLD },
   hole: { position: 'absolute', width: HOLE, height: HOLE, borderRadius: HOLE / 2, backgroundColor: BG },
   centre: { position: 'absolute', width: CENTRE, height: CENTRE, borderRadius: CENTRE / 2, left: (DISC - CENTRE) / 2, top: (DISC - CENTRE) / 2, backgroundColor: BG },
