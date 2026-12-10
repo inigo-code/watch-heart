@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch Heart: the numbered board</title>
+<style>
+:root { color-scheme: light; --ink:#16130f; --muted:#6b6358; --line:#ddd5c7; --bg:#f4f0e8; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 system-ui, "Segoe UI", sans-serif; }
+.top { padding:32px 40px 8px; max-width:1500px; margin:auto; }
+h1 { font-size:30px; margin:0 0 6px; letter-spacing:-0.01em; }
+.top p { margin:4px 0; color:var(--muted); max-width:900px; }
+.top .q { color:var(--ink); font-weight:600; margin-top:14px; font-size:17px; }
+section { max-width:1500px; margin:auto; padding:28px 40px 8px; }
+section header { border-top:2px solid var(--ink); padding-top:14px; margin-bottom:16px; }
+h2 { margin:0 0 4px; font-size:22px; }
+h2 span { font-variant-numeric: tabular-nums; color:var(--muted); font-weight:600; margin-right:8px; }
+header p { margin:2px 0; }
+.breaks { color:var(--muted); font-size:14px; }
+.grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; }
+@media (max-width: 900px) { .grid { grid-template-columns:repeat(2, 1fr); } }
+.card { margin:0; position:relative; background:#fff; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+.pic { display:flex; align-items:center; justify-content:center; height:460px; background:#e9e3d8; }
+.pic img { max-width:100%; max-height:100%; object-fit:contain; display:block; }
+.num { position:absolute; top:8px; left:8px; min-width:52px; height:52px; padding:0 10px; border-radius:26px; background:var(--ink); color:#fff;
+       font:700 30px/52px system-ui, sans-serif; text-align:center; font-variant-numeric: tabular-nums; }
+figcaption { padding:10px 12px 12px; font-size:13px; }
+figcaption b { display:block; font-weight:600; margin-bottom:2px; }
+figcaption a { color:var(--muted); text-decoration:none; }
+figcaption a:hover { text-decoration:underline; }
+.foot { max-width:1500px; margin:auto; padding:24px 40px 60px; color:var(--muted); font-size:13px; }
+</style></head><body>
+<div class="top">
+  <h1>Watch Heart: the numbered board</h1>
+  <p><b>The problem:</b> Watch Heart looks like the cinema itself (gold on black, marquee capitals, ticket stubs and film strips), which is what the whole film-app field already wears, so it reads as one more dark movie app rather than as a diary of your own.</p>
+  <p>36 designs, narrowed from 248 film, series, anime and streaming references (picked from about 450 Dribbble shots and 330 Play screenshots listed): 132 Dribbble shots, 112 Google Play screenshots from 28 shipped apps (Letterboxd, MUBI, Serializd, TV Time, Trakt, IMDb, Crunchyroll, JioHotstar and more), and 4 Uizze captures. Judge the phone screens, not the poster around them. Click a picture to open it full size.</p>
+  <p class="q">Which numbers do you like, and what is it about them: the colour, the type, the layout or the mood?</p>
+</div>
+<section>
+  <header><h2><span>1–9</span> Paper and print</h2><p>Cream paper, black ink, serif titles, magazine pages. A diary you could print.</p><p class="breaks">Breaks: Projector dark as the default look, Bebas Neue marquee titles, gold as the main colour.</p></header>
+  <div class="grid"><figure class="card" id="n1">
+  <a class="pic" href="references/img/d27210163.png" target="_blank"><img src="references/img/d27210163.png" alt=""></a>
+  <div class="num">1</div>
+  <figcaption><b>Watch Diary: Film review app with canvas</b><a href="https://dribbble.com/shots/27210163" target="_blank">Dribbble · Fireart Studio</a></figcaption>
+</figure><figure class="card" id="n2">
+  <a class="pic" href="references/img/p_com.mubi_1.png" target="_blank"><img src="references/img/p_com.mubi_1.png" alt=""></a>
+  <div class="num">2</div>
+  <figcaption><b>MUBI: Curated Cinema</b><a href="https://play.google.com/store/apps/details?id=com.mubi" target="_blank">Google Play</a></figcaption>
+</figure><figure class="card" id="n3">
+  <a class="pic" href="references/img/p_com.mubi_2.png" target="_blank"><img src="references/img/p_com.mubi_2.png" alt=""></a>
+  <div class="num">3</div>
+  <figcaption><b>MUBI: Curated Cinema</b><a href="https://play.google.com/store/apps/details?id=com.mubi" target="_blank">Google Play</a></figcaption>
+</figure><figure class="card" id="n4">
+  <a class="pic" href="references/img/d3847103.jpg" target="_blank"><img src="references/img/d3847103.jpg" alt=""></a>
+  <div class="num">4</div>
+  <figcaption><b>TV Show Tracker App</b><a href="https://dribbble.com/shots/3847103" target="_blank">Dribbble · Jeshua Sharkey</a></figcaption>
+</figure><figure class="card" id="n5">
+  <a class="pic" href="references/img/d4384863.png" target="_blank"><img src="references/img/d4384863.png" alt=""></a>
+  <div class="num">5</div>
+  <figcaption><b>Starstars Category Page</b><a href="https://dribbble.com/shots/4384863" target="_blank">Dribbble · Vlad Goncharov</a></figcaption>
+</figure><figure class="card" id="n6">
+  <a class="pic" href="references/img/p_com.heterochromia.storiesforletterboxd_1.png" target="_blank"><img src="references/img/p_com.heterochromia.storiesforletterboxd_1.png" alt=""></a>
+  <div class="num">6</div>
+  <figcaption><b>Stories For Letterboxd</b><a href="https://play.google.com/store/apps/details?id=com.heterochromia.storiesforletterboxd" target="_blank">Google Play</a></figcaption>
+</figure><figure class="card" id="n7">
+  <a class="pic" href="references/img/p_com.heterochromia.storiesforletterboxd_3.png" target="_blank"><img src="references/img/p_com.heterochromia.storiesforletterboxd_3.png" alt=""></a>
+  <div class="num">7</div>
+  <figcaption><b>Stories For Letterboxd</b><a href="https://play.google.com/store/apps/details?id=com.heterochromia.storiesforletterboxd" target="_blank">Google Play</a></figcaption>
+</figure><figure class="card" id="n8">
+  <a class="pic" href="references/img/d25477568.png" target="_blank"><img src="references/img/d25477568.png" alt=""></a>
+  <div class="num">8</div>
+  <figcaption><b>Cinematic: Movie Streaming Mobile App</b><a href="https://dribbble.com/shots/25477568" target="_blank">Dribbble · Lay</a></figcaption>
+</figure><figure class="card" id="n9">
+  <a class="pic" href="references/img/d6824623.png" target="_blank"><img src="references/img/d6824623.png" alt=""></a>
+  <div class="num">9</div>
+  <figcaption><b>Movie Journal: Starter concept</b><a href="https://dribbble.com/shots/6824623" target="_blank">Dribbble · Kevin Henriquez</a></figcaption>
+</figure></div>
+</section><section>
+  <header><h2><span>10–18</span> Quiet dark</h2><p>Calm near-black, small type, the posters and your own numbers carry the page. How the shipped trackers look.</p><p class="breaks">Breaks least: keeps the dark look; drops the ticket stubs, film strips and marquee capitals as decoration.</p></header>
+  <div class="grid"><figure class="card" id="n10">
+  <a class="pic" href="references/img/p_com.letterboxd.letterboxd_0.png" target="_blank"><img src="references/img/p_com.letterboxd.letterboxd_0.png" alt=""></a>
+  <div class="num">10</div>
+  <figcaption><b>Letterboxd</b><a href="https://play.google.com/store/apps/details?id=com.letterboxd.letterboxd" target="_blank">Google Play</a></figcaption>
+</figure><figure class="card" id="n11">
+  <a class="pic" href="references/img/p_com.letterboxd.letterboxd_1.png" target="_blank"><img src="references/img/p_com.letterboxd.letterboxd_1.png" alt=""></a>
+  <div class="num">11</div>
+  <figcaption><b>Letterboxd</b><a href="https://play.google.com/store/apps/details?id=com.letterboxd.letterboxd" target="_blank">Google Play</a></figcaption>
+</figure><figure class="card" id="n12">
+  <a class="pic" href="references/img/d2587620.jpg" target="_blank"><img src="references/img/d2587620.jpg" alt=""></a>
+  <div class="num">12</div>
+  <figcaption><b>Letterboxd App</b><a href="https://dribbble.com/shots/2587620" target="_blank">Dribbble · Matthew Buchanan</a></figcaption>
+</figure><figure class="card" id="n13">
+  <a class="pic" href="references/img/d2002001.png" target="_blank"><img src="references/img/d2002001.png" alt=""></a>
+  <div class="num">13</div>
+  <figcaption><b>Letterboxd App</b><a href="https://dribbble.com/shots/2002001" target="_blank">Dribbble · Matthew Buchanan</a></figcaption>
+</figure><figure class="card" id="n14">
+  <a class="pic" href="references/img/p_com.serializdmobile_1.png" target="_blank"><img src="references/img/p_com.serializdmobile_1.png" alt=""></a>
+  <div class="num">14</div>
+  <figcaption><b>Serializd - Track TV Shows</b><a href="https://play.google.com/store/apps/details?id=com.serializdmobile" target="_blank">Google Play</a></figcaption>
+</figure><figure class="card" id="n15">
+  <a class="pic" href="references/img/d5952333.jpg" target="_blank"><img src="references/img/d5952333.jpg" alt=""></a>
+  <div class="num">15</div>
+  <figcaption><b>TV Show Tracker</b><a href="https://dribbble.com/shots/5952333" target="_blank">Dribbble · Casandra Sandu</a></figcaption>
+</figure><figure class="card" id="n16">
+  <a class="pic" href="references/img/d27064476.png" target="_blank"><img src="references/img/d27064476.png" alt=""></a>
+  <div class="num">16</div>
+  <figcaption><b>Anime progress tracker</b><a href="https://dribbble.com/shots/27064476" target="_blank">Dribbble · Mark Alp</a></figcaption>
+</figure><figure class="card" id="n17">
+  <a class="pic" href="references/img/d26639951.png" target="_blank"><img src="references/img/d26639951.png" alt=""></a>
+  <div class="num">17</div>
+  <figcaption><b>Overcast: Smart Watchlist for Movie Lovers</b><a href="https://dribbble.com/shots/26639951" target="_blank">Dribbble · Polina Bieliaieva</a></figcaption>
+</figure><figure class="card" id="n18">
+  <a class="pic" href="references/img/d24322125.png" target="_blank"><img src="references/img/d24322125.png" alt=""></a>
+  <div class="num">18</div>
+  <figcaption><b>Cinema App</b><a href="https://dribbble.com/shots/24322125" target="_blank">Dribbble · Purrweb UI/UX Agency</a></figcaption>
+</figure></div>
+</section><section>
+  <header><h2><span>19–27</span> Loud colour blocks</h2><p>Flat bright colour behind dark or white screens, heavy sans titles, one colour per job.</p><p class="breaks">Breaks: gold on black, the restrained accent rule (one accent for the main action), Courier on tickets.</p></header>
+  <div class="grid"><figure class="card" id="n19">
+  <a class="pic" href="references/img/d21083441.png" target="_blank"><img src="references/img/d21083441.png" alt=""></a>
+  <div class="num">19</div>
+  <figcaption><b>Movie ticket app</b><a href="https://dribbble.com/shots/21083441" target="_blank">Dribbble · Purrweb UI/UX Agency</a></figcaption>
+</figure><figure class="card" id="n20">
+  <a class="pic" href="references/img/d25679641.png" target="_blank"><img src="references/img/d25679641.png" alt=""></a>
+  <div class="num">20</div>
+  <figcaption><b>Cinema App UI</b><a href="https://dribbble.com/shots/25679641" target="_blank">Dribbble · Nixtio</a></figcaption>
+</figure><figure class="card" id="n21">
+  <a class="pic" href="references/img/d27350293.png" target="_blank"><img src="references/img/d27350293.png" alt=""></a>
+  <div class="num">21</div>
+  <figcaption><b>Moovies: Movie app</b><a href="https://dribbble.com/shots/27350293" target="_blank">Dribbble · Habibur Rahman</a></figcaption>
+</figure><figure class="card" id="n22">
+  <a class="pic" href="references/img/p_com.imdb.mobile_1.png" target="_blank"><img src="references/img/p_com.imdb.mobile_1.png" alt=""></a>
+  <div class="num">22</div>
+  <figcaption><b>IMDb: Movie &amp; TV Show Ratings</b><a href="https://play.google.com/store/apps/details?id=com.imdb.mobile" target="_blank">Google Play</a></figcaption>
+</figure><figure class="card" id="n23">
+  <a class="pic" href="references/img/p_com.tozelabs.tvshowtime_0.png" target="_blank"><img src="references/img/p_com.tozelabs.tvshowtime_0.png" alt=""></a>
+  <div class="num">23</div>
+  <figcaption><b>TV Time - Track Shows &amp; Movies</b><a href="https://play.google.com/store/apps/details?id=com.tozelabs.tvshowtime" target="_blank">Google Play</a></figcaption>
+</figure><figure class="card" id="n24">
+  <a class="pic" href="references/img/p_com.anime.dotcom_0.png" target="_blank"><img src="references/img/p_com.anime.dotcom_0.png" alt=""></a>
+  <div class="num">24</div>
+  <figcaption><b>Anime.com: Anime List Tracker</b><a href="https://play.google.com/store/apps/details?id=com.anime.dotcom" target="_blank">Google Play</a></figcaption>
+</figure><figure class="card" id="n25">
+  <a class="pic" href="references/img/d25485234.png" target="_blank"><img src="references/img/d25485234.png" alt=""></a>
+  <div class="num">25</div>
+  <figcaption><b>Online Movie App - Mobile UI/UX</b><a href="https://dribbble.com/shots/25485234" target="_blank">Dribbble · Erik Padamans</a></figcaption>
+</figure><figure class="card" id="n26">
+  <a class="pic" href="references/img/p_com.moviebase_3.png" target="_blank"><img src="references/img/p_com.moviebase_3.png" alt=""></a>
+  <div class="num">26</div>
+  <figcaption><b>Moviebase: TV &amp; Movie Tracker</b><a href="https://play.google.com/store/apps/details?id=com.moviebase" target="_blank">Google Play</a></figcaption>
+</figure><figure class="card" id="n27">
+  <a class="pic" href="references/img/d26854387.png" target="_blank"><img src="references/img/d26854387.png" alt=""></a>
+  <div class="num">27</div>
+  <figcaption><b>Digital Personality Journal Mobile App</b><a href="https://dribbble.com/shots/26854387" target="_blank">Dribbble · Victoria Grinevich</a></figcaption>
+</figure></div>
+</section><section>
+  <header><h2><span>28–36</span> Light and soft</h2><p>White or pastel pages, rounded cards, posters as the only strong colour. Friendly, airy.</p><p class="breaks">Breaks: Projector dark as the default, the cinema metaphors, Bebas Neue. Paper (light) would lead instead.</p></header>
+  <div class="grid"><figure class="card" id="n28">
+  <a class="pic" href="references/img/d14830135.png" target="_blank"><img src="references/img/d14830135.png" alt=""></a>
+  <div class="num">28</div>
+  <figcaption><b>Letterboxd App Redesign</b><a href="https://dribbble.com/shots/14830135" target="_blank">Dribbble · The Reyz</a></figcaption>
+</figure><figure class="card" id="n29">
+  <a class="pic" href="references/img/d20791257.png" target="_blank"><img src="references/img/d20791257.png" alt=""></a>
+  <div class="num">29</div>
+  <figcaption><b>Anime Tracking App</b><a href="https://dribbble.com/shots/20791257" target="_blank">Dribbble · Saber Shahsavand</a></figcaption>
+</figure><figure class="card" id="n30">
+  <a class="pic" href="references/img/d25512918.png" target="_blank"><img src="references/img/d25512918.png" alt=""></a>
+  <div class="num">30</div>
+  <figcaption><b>Anime Mobile App</b><a href="https://dribbble.com/shots/25512918" target="_blank">Dribbble · Ronas IT</a></figcaption>
+</figure><figure class="card" id="n31">
+  <a class="pic" href="references/img/d26636492.png" target="_blank"><img src="references/img/d26636492.png" alt=""></a>
+  <div class="num">31</div>
+  <figcaption><b>MangaVerse: Anime &amp; Manga Reading App UI</b><a href="https://dribbble.com/shots/26636492" target="_blank">Dribbble · Habibur Rahman</a></figcaption>
+</figure><figure class="card" id="n32">
+  <a class="pic" href="references/img/d26894339.jpg" target="_blank"><img src="references/img/d26894339.jpg" alt=""></a>
+  <div class="num">32</div>
+  <figcaption><b>Movie discovery app (concept)</b><a href="https://dribbble.com/shots/26894339" target="_blank">Dribbble · Yaroslav H.</a></figcaption>
+</figure><figure class="card" id="n33">
+  <a class="pic" href="references/img/d27220008.png" target="_blank"><img src="references/img/d27220008.png" alt=""></a>
+  <div class="num">33</div>
+  <figcaption><b>Movie Mobile App Concept</b><a href="https://dribbble.com/shots/27220008" target="_blank">Dribbble · Fikri Ruslandi</a></figcaption>
+</figure><figure class="card" id="n34">
+  <a class="pic" href="references/img/d26081828.png" target="_blank"><img src="references/img/d26081828.png" alt=""></a>
+  <div class="num">34</div>
+  <figcaption><b>Review Movie Exploration</b><a href="https://dribbble.com/shots/26081828" target="_blank">Dribbble · Cintya Dewi</a></figcaption>
+</figure><figure class="card" id="n35">
+  <a class="pic" href="references/img/p_com.flickfocus.flickfocus_2.png" target="_blank"><img src="references/img/p_com.flickfocus.flickfocus_2.png" alt=""></a>
+  <div class="num">35</div>
+  <figcaption><b>Movie Tracker - FlickFocus</b><a href="https://play.google.com/store/apps/details?id=com.flickfocus.flickfocus" target="_blank">Google Play</a></figcaption>
+</figure><figure class="card" id="n36">
+  <a class="pic" href="references/img/p_com.crunchyroll.crunchyroid_0.png" target="_blank"><img src="references/img/p_com.crunchyroll.crunchyroid_0.png" alt=""></a>
+  <div class="num">36</div>
+  <figcaption><b>Crunchyroll: Anime Streaming</b><a href="https://play.google.com/store/apps/details?id=com.crunchyroll.crunchyroid" target="_blank">Google Play</a></figcaption>
+</figure></div>
+</section>
+<div class="foot">Reference only: these are other designers' and companies' work. Watch Heart's own screens get drawn new from what the picks share. Everything gathered, with sources: <code>design/references/references.json</code>. Rebuild this page with <code>python -I design/make_board.py</code>.</div>
+</body></html>

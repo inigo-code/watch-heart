@@ -1,0 +1,466 @@
+{
+ "com.amazon.avod.thirdpartyclient": {
+  "title": "Prime Video",
+  "shots": [
+   "https://play-lh.googleusercontent.com/DeIM-8IsE44GtmfYFGnVgFCDfu0dG4AAQHN5BLoPsrcGfsTRTBdH7Cx-mc1_RrFb1eLK3tMI0_L2vAPKnXfv4A",
+   "https://play-lh.googleusercontent.com/vYIROhWlrAtOYCt9kOF5K6Tt8otgbQ9tj1yGkNMoRnP7CjOlHw1IKoZ1a-AHNXLC9XcM0q4kEXyMFDlh3n09Vik",
+   "https://play-lh.googleusercontent.com/P_WitdaufjfUGKs0ARfbdHB9x9rBqKJUwREqSQhRnXPrIJDHmGKMA9r1ERFak41lQJKYD6V8bjyGBITlPgB1Kw",
+   "https://play-lh.googleusercontent.com/5oEhPi68SAikZ0XQWovT9KGvQ0dZbywwIiV4UGQUj7OjTEZIzEtQyxAvkaW8RziBZsV99LHx3yfwfQ1KcwUeyA",
+   "https://play-lh.googleusercontent.com/JFTOZIDSm4OQ24WyABtdjIvNS1qlXjg7GpFj2Pkl6OgAi17i6FWsz8796RmQewbZX4ltOUyfCN-PaJaWQUnaGLY",
+   "https://play-lh.googleusercontent.com/e_F9XmZdUXsWfgNSJ1msIOyVgsTE_RM_Dpm76Q6O_v1MbIw0EjLK7wm-KzbIh0Yqg1SCCI6Aq4XWptfIvuyJY00",
+   "https://play-lh.googleusercontent.com/TkwqIlhP-SI1Q5MNrmTaq8gcTDtGT1RaSI0Hrksz-WpYRkN3EZWcbpdHL-svm6AxP7aICDH5w9vvbkux2B_5",
+   "https://play-lh.googleusercontent.com/pUh-C3V9iN8D9mNO6aj8oJsgwRjwoDEPTDJlVLsRAla9UFRcpVGYqhebmT6y4p36qFxa5TwnL-c-_IBR38C69J8",
+   "https://play-lh.googleusercontent.com/JMiHqBB1JV7YS0Uw4QRaRFPIVk-HbaU2HFqlUNfnlwI_czzuABWH8YnLIz32uEg1MZRDAtdTAuwE4yI2O3w-",
+   "https://play-lh.googleusercontent.com/tzAkVUwDujovnt-8peUyttCYCEUp0rEcnTv7ULTGoal1Wz1MdZoOqMcT3PPgB6I6qkaOeooTh5CvM9wQ6mOIaHo",
+   "https://play-lh.googleusercontent.com/jRcFoLEQ9fbkLwmW228QQZfxm2Qp824GiknLn_g0g4OBRzl_9ywbnwldGiRhztmXW9FxZe0HfAMaD2Nu_96K",
+   "https://play-lh.googleusercontent.com/zEs22TGxSgVYjzvoXomgzzRwIxrhLV5hUD9gj2P25O3gK6ZFvbwkwwGWsBCznr5pPAerstUH6PwpzaoZD-IKmQ",
+   "https://play-lh.googleusercontent.com/sXEtNyc75VvHVItjtn7g7z3ITLL4p2c4ELhzMzb_ll0oCuphMfDOO2lgZA1kFGcGEptpDytYQ1WIePYXoCsKug",
+   "https://play-lh.googleusercontent.com/86g3g632Rs2LgyxYiuGSYydzFTNGB3Orcy0p9cgaPF9UQRbWya27UW_X81G7YpnwWoE6IKCjG-tAMW0RKkbQmg",
+   "https://play-lh.googleusercontent.com/P-q6GCov0Ew6iE0dIwymBzZtCkZ6bP_nEegMj5nGLxaFsKou5L4lD_SW2q6xRTAi8nILcw3FFLt7vPxcIpluCiY",
+   "https://play-lh.googleusercontent.com/2GJGHHmZBDPcxh0Xwoyo5CDx5aSPlTGRNvqd1APAngHFTwbk-V19HsbWPQ5SBWmlUmVvXqm7R3yuxNbPr5YH"
+  ]
+ },
+ "com.anime.dotcom": {
+  "title": "Anime.com: Anime List Tracker",
+  "shots": [
+   "https://play-lh.googleusercontent.com/pcsb/AEecphYQ3j2aC2DC8y6eB_pwFzTC6XJU1N6aLSF0PBuCXQ4RZTrWLqSRJTsUG2qYVx67mqw5v0Rvh9lHOdKelq-ypjm6tim3Bg",
+   "https://play-lh.googleusercontent.com/pcsb/AEecphbTc3koFoFLTLIBZxo1CcEV9opb2TxzuUpeI0wkSBanZaciV7F8RvZM4a6Fp63Pcdrs5uEjuRWKDejcTS_I8bRTEPUJGFO-",
+   "https://play-lh.googleusercontent.com/pcsb/AEecphZfUFPBr_eVzwhWHUPjUNVKsbC2CWDSqEPdeXN-Uykn9K1dWvnnwaMNtOwhmvnGIH4nLQn6XsbrIVkxI5Hcy3tlt1fAebQ1",
+   "https://play-lh.googleusercontent.com/pcsb/AEecphaagFJjNreJ12EJjBdt-kaT4Fwsz0fJKxdECGI9vyHS0ednpgBjhfo0O8Vq47B-JVOQuUXBFzA8fJOUB0QTPb-gxOJx3qE",
+   "https://play-lh.googleusercontent.com/pcsb/AEecphYb1N_DpjyOpb0V2IAa-xsUCEZ0IJcsVJKNA08jekJmRQ-bxIUM27hplaOlo5sCAxIzby9TxzsUUjOe9YFOdmImaqM5-kw",
+   "https://play-lh.googleusercontent.com/pcsb/AEecphZlMi-8CxT7RZ_Tqud74jv8VxWFGLKyuQJqevIYTJ7EjfCCi_NaFP7hzuMElRDdVxdM4CI3tke8lSd-ADVmL0Pb6dJt5Sg",
+   "https://play-lh.googleusercontent.com/pcsb/AEecphYlC3_5Iy-OrNCryrTXBUZ5Gh2ikZa6Lz-34kEAYO7HQ-ZursXnl21n1U-wirobpEzC4wd77oYp7XwoQLRyCd37QwzzQ9E",
+   "https://play-lh.googleusercontent.com/pcsb/AEecphZ0OkP6ka_FMn1QdxfW7DWEEXdAFQ3QZ3_XM3mSa0QKs_6Pshq9nXicdq66iMwQ4JvPudKYfhM6scTlczomtrNAQLOc7w"
+  ]
+ },
+ "com.axiel7.moelist": {
+  "title": "MoeList - MyAnimeList Client",
+  "shots": [
+   "https://play-lh.googleusercontent.com/fpuaMjO8vT_n6ntMl80aRTuF3CIempJ6MLumOAJbogmCgcSMyHMT77siv1NVNlWc7_9bOy2GW1wPjKG9cs8lNg",
+   "https://play-lh.googleusercontent.com/pjhPnBx_bKfTb3dcXLxl5C3f8wo_RzhZGcbqMTSUDSQNgwTQoe6CB7kCcVFKYuhH3Pz8drcvEy3SOHOIpTcacA",
+   "https://play-lh.googleusercontent.com/qAm12acwdSn_7Hay-nVWyw4zQDbBfl7DtYiW-9Q0HYTxRDF_A7x2VOBK4DC3R-lU8zmbnJjkPuc8F9BSs-twaA",
+   "https://play-lh.googleusercontent.com/BS8LUxFs1-pJi6uluL7y6gm9MpoIS-Ic8hRsZG6rYfWweCUfaN0l2E14pNo0xZZ19Ga5NnsGY1IKhdx2H4yFPGg",
+   "https://play-lh.googleusercontent.com/AqsXheQ9eYCmBXXPqEzMq6MOQfhfDA7i6GHDi1tHMeuan044BYH_688XIza6DqlKeU1dFi7vqsaWTo5DXdoUNA",
+   "https://play-lh.googleusercontent.com/qo4FFiB6evXzFwVZakIOyLxwb0HolbnFfCXE74qjtn71vmpRJ0o02xLow4vT9klGNuBJBc8Q-tDA-Ud3lz8G",
+   "https://play-lh.googleusercontent.com/Z-st7yBzCdkAG87NlHYJomLuIryxkklI10uuIuIxvNrnUZ5-N1N67gNRuzhv9Jm8daV83wazhetFwnJRQqQ1Iw",
+   "https://play-lh.googleusercontent.com/j4QN4qNBFdtMfAVpMMNgWaPiCW-waXLRZwks7_186PFikRBr5JB9DXdlULJ7EBCdu_JAKtT-uF6_a9ylMAlzWw"
+  ]
+ },
+ "com.breineng.moviepick": {
+  "title": "MoviePick - your film diary",
+  "shots": [
+   "https://play-lh.googleusercontent.com/Fa4om0WsKiXkVYxVDUhqw0RHiZFwwq0cAeaB-do1IEcf1ZouUlfl5eaKQc-FDXJaT6_UOzNJ2GErX8OYptKIQw",
+   "https://play-lh.googleusercontent.com/t94FNmnuCxlyD-RWJ77sqrIjkRFAkPCr2bGb8tMUXWK_sDe-taSgI34ekBSICgeyFQDo0d4skHWSAHqiCnds4g",
+   "https://play-lh.googleusercontent.com/C8xrBY4UApHF4jEUCycelHtJewmvZxpn9fPV7WJHx4xv7h2B40QeNoGJKQ7NbTWb7LOxzifpytvtuoS-Tq5i",
+   "https://play-lh.googleusercontent.com/AAeEP_5RZRnDPHtByzvr78Df9X3jhCZ_QGMheZ-CW8jbAjejvW8f1u9Wil10te3hDvPYHL9pLVfx2Hj2A_uo",
+   "https://play-lh.googleusercontent.com/oihGqE6uhTayV8mAFgfbLGOFc7fRSFsyNmw6ep1w6XXhIifV0mjAOneB1w8wrVO2mWbLD8d47bBCJQVQDE4bHEQ",
+   "https://play-lh.googleusercontent.com/T1EP9raIOB_dWyFoJpVAwXwKMNYFgArHo6guJZ3FnlJ4pp0kML2eEbY_VdmbDYceKINtIaRgHbPckGDwNB77OjY",
+   "https://play-lh.googleusercontent.com/p6DUO53hj4G8bhD-OlGQiNy05U-hllqcu_WwqoBaXSl79r8yHNXp74y47YKDepmF7f8df-YasnFl9Ppn0RnB",
+   "https://play-lh.googleusercontent.com/MQ8f9XAtikN1Yl3BwqjBq_mLihJtuV7KEQdVJUodCBWEEQnZgML4-1OTSg1ncWVEqe-ESs4IVbkBwP5hauSqnQ",
+   "https://play-lh.googleusercontent.com/AlqnxEEnLxX6n1ksFw7menec60V0yzXVSgznEM7Sit01tPok-_h0OhmNj3gpxZWUa8V0bz96O_sR1WMznLhwBNo",
+   "https://play-lh.googleusercontent.com/wPFM4Rirf248fkCtx7CQGKYQ4bR_HtSm7kbtHrdzAFLD5-gdOpGpV0GzUfmUz4UQHiMa580uxznNkosmpFNKyw",
+   "https://play-lh.googleusercontent.com/uM6FkO13-vkxWUKOB7zGQcmjRc5G5kmCfLhd4RnXVOuH-Qyb1q6I1yp_3APHF7nVUsAM7uuIuA5A8ISw6bgI",
+   "https://play-lh.googleusercontent.com/Z5W7xlFV2PdZ9SHKEG5UaEkuye22ry4Q7EXd_vM9WMcG6GMg1LKe72zTqwhlO2Nhl873_S8_mpJzWnJvF-Zifnc",
+   "https://play-lh.googleusercontent.com/syVfnz5UKa74bu7ayqtvZxnQ_5T-T0hvbQ8IUrcekAAWgluG6-wjTid8K_pNMCyEOmTjTiXae7aprumviHjMmA",
+   "https://play-lh.googleusercontent.com/4wOyjkxPFisGk2ZSmWsYKQQu9O4igedl7FcSe6-K9ICS_wXF7Tq1wwn5hx9bOudJdVevqoEOyIHBADZEXU0_",
+   "https://play-lh.googleusercontent.com/kk4SvEv-Bki7SM9mG-iF-vC6aENlbVnV5Ni2S50991vTs2_5Rr-gLgtiH2dVGQKa9Y-hfv__Jz3fnOPfz01v",
+   "https://play-lh.googleusercontent.com/r2umrTpRhmQR7a38cW71AhJ_R9_rJdWvCEszLc3dtsbXSTMPTk1OgWCGq_wl4TyahahMr3Tzejy0JeeBLx9T"
+  ]
+ },
+ "com.crunchyroll.crunchyroid": {
+  "title": "Crunchyroll: Anime Streaming",
+  "shots": [
+   "https://play-lh.googleusercontent.com/EU5FRWMB5E8TaCra7tyCCRwjK3-QwZ5QeunqbsZKQzyFcdyt22zDCGqKnWtH5_RTQtAkmCxZb_hDToLMbKBs",
+   "https://play-lh.googleusercontent.com/a6oHebrPl1pFFyBz08rIVrHNFTXb4bhXrhFdTWlovYq3oeavWDv7l1y5XMKe4HAwr68GnsW5Ftc_eM7KKMviMQ",
+   "https://play-lh.googleusercontent.com/Rmugojb1a7HOUoLytxAKBwI7MP4fIX3QsemHbY8w2ZQYiINNcvwOOMVNxy8DJRK0pAEMt-iUtVXUxSwDOMYu1A",
+   "https://play-lh.googleusercontent.com/Hf77IrGX-o3P8R78-XEYwU8_5k8vdilZKNgRczv3nFjcYIx3e07NpaCV5OQlb5yRf8k6NDig44vohoci8vW7UBU",
+   "https://play-lh.googleusercontent.com/4qaiWVZQZWrjpIbJ4H2QgdpAXWixVkVEohgefM9Ew22FzlKKuODvpu8PSdNy41EXDdIVOwBjyH7hqucq288wSQ",
+   "https://play-lh.googleusercontent.com/Z2VN5PNqltG-Bktdbb8L4NjSOJGwFJg2dGDLyvXbnv9-zDj5DL6rUDQqFQ6WvZDecGHZZ7F_MhnsTcLMmW4A-Q",
+   "https://play-lh.googleusercontent.com/P5ZzjhQokx5G1CHM-jXbrMNmDbgHMsNMCjK9IwM0AHWjElI7tz1e6Amko5xPAKqJeHoKirCbB0SH4UPG_V6_",
+   "https://play-lh.googleusercontent.com/pHhXKuKd4IQl8g36fcFxxa5U8jh1hD0kZGkecGqh_VThWLGOJrXlL4FNSss_A1POy9OAYgW06JOVhOPAQf2Z2g",
+   "https://play-lh.googleusercontent.com/cPolkj7jo2UkIilPmNTPA0JFOKYHdChaolqGKw1rVyQ8TF7Ag5TCzfJnzUYoxkjdJUWLiTCHD44jE5osu1jtUQ",
+   "https://play-lh.googleusercontent.com/YDolxIpOVXEGGO6lRBXKVVqbedhaula_CJ643-xcLkfxwLXk6RQWdMgaGie7pLzAymg7kb08eXv-9Vdhy4pc",
+   "https://play-lh.googleusercontent.com/nlSVXLRBXE1WXQSmPqUaWoCQL_iIDcUuiBwAWX6ZzU8bkb8eG28LsuDtY4v-Nz14ojntTUQ0Wjyj9-BDQJdo7w",
+   "https://play-lh.googleusercontent.com/W46ZnYQaelN3Aj6tRV0domkqhSV0nr1mq-joDjG0MWGfZUGkCq3hXFGyjVflEM_VygRbilopXj2m8OtmWCPUpQ",
+   "https://play-lh.googleusercontent.com/eNT9zC_qIR3bQ3r25TeJIgot1xMru1O6KlnUcjSyAsWEUCjfWxjBVNqfhvzqXoKhmSCzF-R0QKaAhqruWTodng",
+   "https://play-lh.googleusercontent.com/U82nhdJLi51Y5fGs8El5Uj8rcZGEVXsgQGBqQXkfpiEz3E01hM-9Oph33h_wnUFQ19lZjQsaTrO3Pn7XJrRi",
+   "https://play-lh.googleusercontent.com/kXqsbp245enou2ZnpQKXTapBCMG_tDpEfOqBb26v8hk2bzWM9Zgfy_2hHJpiirPVtuwN_1rDGE2dKdrvYCRa-g",
+   "https://play-lh.googleusercontent.com/vn-4yeu76q_nmB3iEWLgRudokTazmViljhZ1Ztgyh4HX_sud86apTscvWoifVsA3kHe9lV8KgJTc39y-um71",
+   "https://play-lh.googleusercontent.com/UCDqyRAXIQOn_A2Bi02Bp0jqiRiKMT5g8LHLiCJesZrbVC-gfyJ437TTY4gCu7iMqz16WkyrLeoehp2jvbnC",
+   "https://play-lh.googleusercontent.com/rqgDU6WEtHi44qVgArmuMjmvFnq0EUlkkTR9HVyuZsp5_I9Hmc-NbzvJi389hXDfSVJwAeHwPbnU3f4GJnAh6A",
+   "https://play-lh.googleusercontent.com/jm_OiNMy_LDr-2RyObwkmIFMDZB2c5I9oBDRgS-Ib3wKQz3pTon58u88Lzw25ALAS3zYE6jqmT8FMsmX5B0KZq4",
+   "https://play-lh.googleusercontent.com/MPjkbaeQTH5oX1m2DZpr13Yl_3qB0ms2F_t16NUbH6dEEHszlW9Hg9H_xh6s3jDSzyM6LZ9PZjjk2it2ZF-p",
+   "https://play-lh.googleusercontent.com/d4YBqfD2gEb6mDgLrKIy8hvNP1fCFg3IeWWGUI1VCnaUZAZU6QtbEdv_DI7pITnQGtxQZNme03Nd6My6OCQoG4U",
+   "https://play-lh.googleusercontent.com/bnYUrZNCLNYchjNHRGdtslNH2acF3og7DK9mSYhDdV6kUIRxcgOv4rFS4CuMrkkzcfq_Rie9p1IIul1Ajvq7",
+   "https://play-lh.googleusercontent.com/F3lGWXGt5WJe7NzlVFSMKwGEOe570givzeWCFO6_V582yPvpeO8tGplA0rKE4Qgn5l5I4sxEl2XO-368SlTx",
+   "https://play-lh.googleusercontent.com/wtvUk9fd-8I6dkdPqpdYXw3KiJd64pCX3HlvefqIR9YogbiRrNbT-bRQl4Q7WfvbVXD7N2iefLCj3suy2BEjtg",
+   "https://play-lh.googleusercontent.com/5Yp738Mv6IJlg0NH3TN4brrao63q4U0Eb7EQBdzBjTBjVjtj98GVJ_3pL1ZYdiY7_Vk4LxiAqQ-468Av1gbZig",
+   "https://play-lh.googleusercontent.com/LZHkrcx7RNLYgVI-poD9giwckjGL1h0FTN6R3tEWZON_eAdoGIuxTS3IBw6gIZjaoA6U-p9Gmh5NGqI9UqCmUQ",
+   "https://play-lh.googleusercontent.com/Tbe7-oxlSFuz1k9YF1shXW3YR4xKWB0cIng-sjBN-zCXACMohmc8NU9cVvG_3A6k9R4-JZm9ux_A4SarEJ-V9DU",
+   "https://play-lh.googleusercontent.com/XcHRJgnqkGuvDxHZQegv8AfKbLx4of70reXflZGn0cCnhNvLRQhjgg6nye4CoPAY3vd2zzQS7s9ecSvuUmC3wg"
+  ]
+ },
+ "com.episodes.episodes": {
+  "title": "Episodes: TV &amp; Anime Tracker",
+  "shots": [
+   "https://play-lh.googleusercontent.com/PHr6AVhvz_t9fOPvrrfpkZjp6zdOAWkzI1s7beG9OSifhTAaM60clVqPqOrPFs5WEYRzL40XBj9ui5XpRQhCVA",
+   "https://play-lh.googleusercontent.com/3hGTPaekd72htl7D8TqI22ZeF_-Rrm2wiy_W23dP1_wxNzSeQrts8RRo-NY9qVKo8D9dvEXrZNfep1XXX-l5Qw",
+   "https://play-lh.googleusercontent.com/pr5Miozx0kQQ7RcY11IJpRiuqFANT9esI2sLsGvIG90CpNWOWor7JS2Ig-Q8DFKbm9EjkMMNVJwjx2KDjCy4",
+   "https://play-lh.googleusercontent.com/eF6WFRP3RQj5Dn032xbGWAxtCKTpZMcVXIEMB-63WLB02qlOerdxUX0TarUJPoDRnM8xINupqcGsACXpEBR2FiU",
+   "https://play-lh.googleusercontent.com/5aQYggBEsfRxCoy5LU7syWJzOJk6p_O7RS5oCOpm4Yoo7L7OL8P5sB_w-uqq1u5ue9BbGkLfQS3vya4_0N_d4sA",
+   "https://play-lh.googleusercontent.com/0cXRKXrRi2uL-ZvdbxKSgaftUi5OChZX2yTD54b3msSTrqj2qBh_NKn1_VpybTqw5TcuRjWqeE_YVtcGZ3qiQw",
+   "https://play-lh.googleusercontent.com/vQX-cy983-bwxTJKXfYZhI5_9sg-jggONHoLK2Qmb15q-KJVcXSOM9kJd5Sb6uGm8mUslnuwY5D9-_n-VgMs"
+  ]
+ },
+ "com.flickfocus.flickfocus": {
+  "title": "Movie Tracker - FlickFocus",
+  "shots": [
+   "https://play-lh.googleusercontent.com/ZBAm7I-_S1oqAo-fY5WmxKEjwgCMzZI3bm4eYgD0iKsvpZPvpBR2XO9iO3oO-a0YaT_zjCDKgj_XHlrn_fgiEvw",
+   "https://play-lh.googleusercontent.com/m6IuP4PVpuaW3f9w_88Ur1Cy4VFvMZzeNZx6XhQO_KKjzm85gsK3pjQKkpPXa0ZRekpRZWreOB9btDjdYZvM",
+   "https://play-lh.googleusercontent.com/O4oveQir0YVF977zEOHCCXFM3bnAP1VM0OXRLOyqdYY_B5FLcQLaK0T7Ki9lh4bR2VjcwSWZwKAKSsu6rK4RnBo",
+   "https://play-lh.googleusercontent.com/jG7Epn7OhWtJhheRLbHoQ97aXJp9g73PEleAD3GETX9HKMnNvPWmk1Mk4HkV0IRirtMFWQD71ym0C9mbg1LWFQ",
+   "https://play-lh.googleusercontent.com/qR_suEevspSw825B5LgGR5iBgd13wQ8SwCszzcPGv3U3Gkxc7ZcuoPlS7UDH22ec6EiTge6BQbT9waXzeBZmVCE",
+   "https://play-lh.googleusercontent.com/u5lRPJusXZxLNVDjxL_5kZZId6wYroWCRROFpTO9NLoGS4RDt-epHq4CFmON7jbKvqzRp8Y7TrbYmgcN9IA5Ft0",
+   "https://play-lh.googleusercontent.com/G02MTeE5_VEwRxeWyLO-w0YxvNebcavVzsnEuQqPtSslHlf7lkX1BZkMhmirJebgDsUiQz-N5wz8RLCDRBYk",
+   "https://play-lh.googleusercontent.com/aeze76WsHj3CiMkuVAZVEQ8Hqh8gHQoRSYpZ2cRSP9hIxfi4qCpxDNooa6Cipjm03O99X-KDxRcMBylU-hjt_w"
+  ]
+ },
+ "com.heterochromia.storiesforletterboxd": {
+  "title": "Stories For Letterboxd",
+  "shots": [
+   "https://play-lh.googleusercontent.com/PHgmDIo8Ox67MzFhZLvCzv-GmfzFCq9boqERZ1R13zMYTflNyRbWfUX6OTaZSorB4QN1s7XYwi6wVN0yFIBx2mI",
+   "https://play-lh.googleusercontent.com/PX5aYOCznU-0wKvixzE39YpzvXei9XNtARfOYukfv6a4dygvlpCv8vOJckUry9SYMRTRY2xmYHtBsZPqA8-lQg",
+   "https://play-lh.googleusercontent.com/5karFEZlHW0FMcIVqLlyMiiokUxjU_TpHHpMI9RVdofBKVpBjbZyrVhGeKnvDnmw5DnCnDU2sUhqytcISnfkaw",
+   "https://play-lh.googleusercontent.com/sKI4_PljiQyD8pHviLxu6Drv66-q_mwR1EIHa0spzUGckqMbpTVk773f2uqkKxp7VSeKUqTL5ELAVHOWXeZK",
+   "https://play-lh.googleusercontent.com/TkdTWNaow9sdZzgvZu1g757Vo_9LBru6zhbbHrbEOZl3aTaG-sNSMFx1Ajd7_J5uiImmxUEs5LZvyX-0eyk2Og",
+   "https://play-lh.googleusercontent.com/EOtCXk5R8FHzjz-FnheZel392ebwmFMSQJ1hwufBgi71_HRnnPgbw7UM2DZXMzHz-D0hAki1Iy3LrXRoLqin1iM",
+   "https://play-lh.googleusercontent.com/h18YUBFbZFqR7XGToDPYMtdoU97YcGI4Vtt-KjCy0XRhW4NEvHG1vwrbCtydhuOgO56PM6xjLk65xClFUFrJ1Cs",
+   "https://play-lh.googleusercontent.com/IB1wp_DMXHhG-JXLuAOu5fxpDCuSk3AdrEiAh67rev1ev6XPodIeH1gf7FHQQbfzNtlzkq0_LKKdTMLb39Qesg",
+   "https://play-lh.googleusercontent.com/-phJ_lZx7c4FyXVv67jJ9DeygyJim-t8qr3TmPu1B7jarUZDQgNoJ_IXLMjw4_CdhYVeGD3DwHr1Lp_jq4ag",
+   "https://play-lh.googleusercontent.com/hWDW98NjmFLnKozUZLItqiROShJkvQNKrv_pwBy15x9obHfIIy5sbxZru_UU4IamqSxoSMgSSb7-d9PcBiRJNUA"
+  ]
+ },
+ "com.hobi.android": {
+  "title": "Hobi: TV Show &amp; Movie Tracker",
+  "shots": [
+   "https://play-lh.googleusercontent.com/KGGia1CJWqriIikFSjEpo8xBfHuKaNSyOWgTCkLLjO5Io4EQk_BV40YLDjUCElKP8gjAXcCicX9Wj8vErL82V5w",
+   "https://play-lh.googleusercontent.com/zwuKG0ypXeM1yio4jpP7hl3UuwmL8pi_ckq7bQMIE9t8IN2CRvLztUP-ZjHH7b0IlzJRIf8g3j2h9yVlYw7xCw",
+   "https://play-lh.googleusercontent.com/hBDeQY5VA1hBwfTOQ8Z1QWhapfaDOxyiRNkVBj_rx5nLTTqOlKkq3AxAXBU2tU9cclt34CReSCy2wPOX1iLLjA",
+   "https://play-lh.googleusercontent.com/5m422MVZ2rxpfHgZGM2tvlLRGzCmuOms8rLKv66ST2I6K1pAw_QD-VM9B5W2RJwVp2wr35fHbxbkRgo5cf-N",
+   "https://play-lh.googleusercontent.com/4924DgVBYXU_fUL6OEty3hm7f_C3cjimyuZNuVyE3PAGZ8ke_AGTw-G69d9qtimEESLqDSzdHxqceiEIeSAe",
+   "https://play-lh.googleusercontent.com/H0NNna5FFDZSj1orKV8ItRIk_ghpyuro-WT78Oq4ZYYSCM1O36sP5-27SErR_7o82XYjNH60f77C64Qh-0vpPg",
+   "https://play-lh.googleusercontent.com/yG4P2-JNYFjxezx4jQzUw8eFkj0fFUl8Hgkr7UDwINTPo0qzEaozbnyFdY8lTAFXG4anIP5Iq8dthOwwJh_Q",
+   "https://play-lh.googleusercontent.com/5Q7vcDsTCO_ELUQekOWtP_vXW0UAvtmyMQhLu2HYfGxF98PfNlWN18pZfSTaNKnuPksk5dRx-63fDVggzulfAF8"
+  ]
+ },
+ "com.imdb.mobile": {
+  "title": "IMDb: Movie &amp; TV Show Ratings",
+  "shots": [
+   "https://play-lh.googleusercontent.com/rGyIPYV3DY2Yu48HOJyo4Sd-nAyUxynJMMAV1s7y9jvi4oC4SrOx35gDrzAVlr5wtqWjD9u-PLvXSa1vKRTRxZM",
+   "https://play-lh.googleusercontent.com/uU5PH8krHlvtdIUWLaltQRxCgl3fIZE04UJt0_UqJhYQbrycxyg6kkGgq8CCuAw9Z8zoxPRbJcJhxdFg-3Cf",
+   "https://play-lh.googleusercontent.com/cw0vxUPfu7u2VlHo2xjxsFlbZNoEv9VDvXnGPZA4qWaV5ZdK0Efrz-LecqS_pl9CMNZNB5GcvGdPV-4_DnGRRg",
+   "https://play-lh.googleusercontent.com/dwDyWHW3FbcRvGJHrrrf17sikwCg9d5Q9Q0V3ljdddnCOs2mCc3vNsVW3BVgCNM3jLZ6QpcDGJXNQlqEvrKG7w",
+   "https://play-lh.googleusercontent.com/qFOxbIUE1ReDZ2pftnUtfWItEacM6n2TXtHYz5wmD_OkYo0nMRLg8k4-qnsTvXba9bDe5ouvXdx68sQcSQksiw",
+   "https://play-lh.googleusercontent.com/XMZNB59dkYBJAxiuH2N0w1gifz5eSTfTl_4KJ1dhmUbXnnBw4pNFJukdplM7BIjkpfudptcjgtSxpoUVmb3fsg",
+   "https://play-lh.googleusercontent.com/xevw1EtyY8hzJTH_aIkTMOXO00NFLVv0P3kyBZXmqbXQEJ3rab9zV4Kw_Kl8GvbJ-N5vxmyvBSlCIy77kHMXEAk",
+   "https://play-lh.googleusercontent.com/bEQlagWAFZmljVhxm-epCZVux_maXhgGTMswhT5Dcuxg5wQbWnBN7PvficdBMGi6F8X7ksToUuguTg4xdH0_sg",
+   "https://play-lh.googleusercontent.com/k2S02ozvHETtctrMlx0wBlcU4ZHExxzd7acZqhSru-tvpBc6ox0yjHbkRAXxiEDq63iPUw2TGUnxTBOqDT3g7Gc",
+   "https://play-lh.googleusercontent.com/4A3-CkhleFTBfJ3ztXFfVvO_8bqaavMBUIuCslZSV8SQEy0Ra6pO0pUn2fG-O632y_taoScZ1CnfSdExTICIrQ",
+   "https://play-lh.googleusercontent.com/8YDsq0_NJw0wNG-dpEVBjoC-R2unRoybGGIooyRTLOFN-iJ37XdNTyjC0HzIfza2bDhTG_k_V7gkLuUurn8s",
+   "https://play-lh.googleusercontent.com/_lAJd2LB5WxbBUOFe8VG8kBlqxMaxHHDzTuenknLiQ041gCYGTnur63wcto1oubDJ9bcRF6NKpb4cfA0z_zZjA",
+   "https://play-lh.googleusercontent.com/RzgmqDo8adfNNchljZWVDFjt3sBc71EO8Dl86D7Aufvq05EZhkneoA95uJE7Il0-4b2q_GZwBZJVo8jAqlVqisM",
+   "https://play-lh.googleusercontent.com/Tfd9mhNaQHq9cQ7CavJDMpsrNJRPgATb88auMt024DKIdjL6wtpJyPHWy2yZxZnUeovesLaZimyxbNBt7M6gJQ",
+   "https://play-lh.googleusercontent.com/ITIU-vWOzB7BaJTGHgAXhox9uqgDd9WvUE0vrVdrRN1nGcO8I3zpwwJ7bNdaz7hy9d59ijdJ_dSq2xdxx0o6CA",
+   "https://play-lh.googleusercontent.com/r3Eq4SamQY3DCwbHRjhfcOJ932O-ngT5mRz2kf9iGWk7wqH6w5V1H2zIb-GSTKLhg_W1TGLVT1YwUhdNNbTsB_8"
+  ]
+ },
+ "com.justwatch.justwatch": {
+  "title": "JustWatch - Streaming Guide",
+  "shots": [
+   "https://play-lh.googleusercontent.com/pcsb/AEecphaitwJtBfLvNLv4SD_IVWXAQ83wNgSP6yP4e4fEv6ZdysdgwjtKoQ3-sJbbbYiUEtft38EmbStzF-y1mYJ3v9JykgUzG5Q",
+   "https://play-lh.googleusercontent.com/pcsb/AEecphaOtVwaeSZ0w_fSB0lyJ1P0e9gqoL-7N_kwv8k1thFbz4J78B9wGbh_5YtcwZQovow7G9RgPKVmmsgPxcyylPbwwloDsg",
+   "https://play-lh.googleusercontent.com/pcsb/AEecphaposICCqdwVvgLMZDvGhNTcjWpUDjxbRs7PiGJJiLuHaVzY6_ggHs3WvnlEKYpNusDXxkiQakiXjyBmcksl1LRgus4Rg",
+   "https://play-lh.googleusercontent.com/pcsb/AEecphbWuFKgIQBHNFtcgnsOc5q1rGbrw5W-AriJ6lfQX25IQxzAm37_nexavOUrSpxjtSUbj2yRTRHuUDQqYV98SzeMMXgDFug",
+   "https://play-lh.googleusercontent.com/pcsb/AEecphblPitYwm_LydOcPWTYCnhj4FNJYLxNCsz6V7FfKW6B5nd6J0nzdAc-Pmy-uhEY5GVb0A5Oj_31zzKTrqAdiE1sZITau70",
+   "https://play-lh.googleusercontent.com/pcsb/AEecphZp6d3ZdzkFvYNJocBcw3VHmNMcDTKZ05dxQjIjCiXAXB84wGmeh-IHu81DnT7JH1yymb3I_OGM4oYPMc_8YyvjlIsOg-Y",
+   "https://play-lh.googleusercontent.com/pcsb/AEecphbkj78dkq2IyOv9xcAXQHmfUIukZWeoVQ-mHH811CJezJ0NIQ7HR_tvNE0WhZknSjlvDC4_7zNuZNYgT0l65xjZYu97FQ",
+   "https://play-lh.googleusercontent.com/pcsb/AEecphZHsR4MKNSAqmOBsG63I2gV_hiSrYIREeJGXwxx-Bg19YnLs_a9m-ddPQwsqmBeIYru0FJSzXjDU0b6Xdpe-BOQAOZF2A0",
+   "https://play-lh.googleusercontent.com/LQhlgoA7Sx0eqlxEOSgtE6FkWnefQwNosXmAsjEt6qDZn2Vesm4FO3--44yOhFgfoNFEbqvMXj9mEAGJp2le",
+   "https://play-lh.googleusercontent.com/6I7O0fJitu0n1f55_ePUV9tsO9fYwACe3rc7rGrB8feVIvVC7aLBq4-ZDDM5vKn1RXCeEP4rEE3SVbuSYT6kIA",
+   "https://play-lh.googleusercontent.com/lf9NcLhOx5IrJyJAEz1v0KaS_Ak-70JWehrBykUnIfxuYGML6rmzOGyMGIls-ezCSWRXTYX1owtxOEbcRNZu",
+   "https://play-lh.googleusercontent.com/S8-kTGk9MIwxSMsScEkZDnXt0h9oQ6OEKRil8-467462t8n9RqpQp13oQ8M4SO3Xeh9VmLQBxbKIln9zGIpu",
+   "https://play-lh.googleusercontent.com/wizkIshtuLaXdishUrcQp5k5j2lv4c0FsAEZOHyAq5IyW4V9OTm7scAb4XLo36ezTToZlGvWsxOiFacAb6itOw",
+   "https://play-lh.googleusercontent.com/M6iiWrNO8JJQkfVCHKDFYsL4nIHcAv8kSP_ig0ilzHc6kawCG02gvW6-kd4jyEpW9tH69HP_fWNda1JhL66g7Ec",
+   "https://play-lh.googleusercontent.com/dDYMYWX6rbR_rFa7mzWYkYixeXyFH81e9LFJw-MBwQPw9-51qMM5U87vYxpjSXZeYiefGPLUXXCRCliviEmNeSo",
+   "https://play-lh.googleusercontent.com/4CcMfIhgPVjmdyKQwYBFDr7wKdrw4EEAroakzpdmOxEpnHICUiHuVTqixDjCq_uIkYUxJXh7amKHS2ek4G7u",
+   "https://play-lh.googleusercontent.com/3O8YAJTUqIWF2X5Yr0WckYiEDs2HPlyHLVghu7LHUeenUOV7wRv2jp_lxSUQOfLYVHznh6qVRv6MAkzvUuSM",
+   "https://play-lh.googleusercontent.com/chwWBV9FVjTs5a4Okppd_NksB45atHpfG3Cen-AryXU4olkmwJnvPED54qom8IHmdIKjD0HceTi_DtfGbbIJ",
+   "https://play-lh.googleusercontent.com/ZwIvy7G7vPXwwgEC36EElY7seKGhg_slHsH-7ibNcsplP3NMFcmWq3w_jWzCHbQhFLgb-HiUNLB8hCHAB4Oz5w"
+  ]
+ },
+ "com.letterboxd.letterboxd": {
+  "title": "Letterboxd",
+  "shots": [
+   "https://play-lh.googleusercontent.com/sisdKvPnkao-C_GPYHMoANUYLt3J7uBJFBrxhpTy0vDGRKivWmoSGMXN_ftzew1eXZEBcW79YPwRE6udvJLKwFo",
+   "https://play-lh.googleusercontent.com/Pqeljdbrzv8OAWNHqHwM8VCpGODp8RUonaajzoiGGf4FJIV60MyKekkS1rqMR0FFyqMv_Uf_MjSLtdQFNnyN",
+   "https://play-lh.googleusercontent.com/ZzOEVoW1mUjEoNUUG674DisD4N6kYErpF7eTP5aal2xunfDzP3fTcMcXiVOpr4PLwXJSvI_G2H9ols0sf8__Uqc",
+   "https://play-lh.googleusercontent.com/EvNxg7yaRVNmbIL_jMU9YTBTRqB-vlWlrqHZq8CJ0oTIPqCu0eFuAP3ojWwcyahEEFu-RSV_6k5ZmbqHD05D",
+   "https://play-lh.googleusercontent.com/o9mf1cHT6F4koEkb6ie0sxbaklezFhWAL64-izXka67WtNBY9_YKGAXaWXJWZVR5Zt8kNla1i0Qet8XvAt0mnsQ",
+   "https://play-lh.googleusercontent.com/FfTdZ8vurH1z9t-t8k1dv_dWLlBP-hYYuBEVK2b_oQoAf5foX8OVVK8atpLk6Hok7Iy3YqB6lfoM4W5uZbtPLqg"
+  ]
+ },
+ "com.michaldrabik.showly2": {
+  "title": "Showly: Track Shows &amp; Movies",
+  "shots": [
+   "https://play-lh.googleusercontent.com/ZOC5hRwTXirRGzwI1mbN47FdrgzMBf-JQkDrMfwYYJyWjO21WThSgsUH8EbwrepEYfLolzi_8Ba-fUUWHh_ECA",
+   "https://play-lh.googleusercontent.com/3GGLiAMi1AI1gBG0wzXTngipnICRlxhqOflyJWTT5nAMLi_tQzuiVw6lbXrSfkQJTM7YGbrjYrfHc8f70Tp0",
+   "https://play-lh.googleusercontent.com/ilwHqCtg9zQ6pb4M0JcDNyc_4kFN1Xauu-Ug8bPGHu9OSsFkly8sukOoFoE8TnsXs8p6EP_OzRghJ99mv6RaY3w",
+   "https://play-lh.googleusercontent.com/cbgUPWMfZdPzwjHifdPZ2oYTg_zCJiR4aJarEu7vJHqgCmHBC-dcrO_KIOq0Y45aqcfhOQtgyIzrj_15pLB_",
+   "https://play-lh.googleusercontent.com/T9CnQSyOZhDryEo9kndsPxRDUlyex6E-uuw-KWYl3L4bSptl_hMhfI-giRg3AihEFlC6AksMrdouWr6Ldgo-gKo",
+   "https://play-lh.googleusercontent.com/kToK4rWiUGL4pySPs77inOipqWZOaqc8s4i6QwBsXDrShqpP27B2ryaxMAm9mFUXGVgIzPW8JVNIWWgyk8Oa2A",
+   "https://play-lh.googleusercontent.com/bTNSERS5fLkK6LFy8jtG28SJsBn-BfakR5t1tRsS8h01uocpspFf221dH4TVDgNWzEHEBNTYa6z4tBDr4g_crA",
+   "https://play-lh.googleusercontent.com/rjdCWAG0vwyOt82RHdYg6-dGCv1M_udFMhJNUWz8cq-hecF5smQ3nQAk8wcncbDIelP_zs7O76TIiU5KcIk85g",
+   "https://play-lh.googleusercontent.com/wQWrC4d73LAIi1jDC_8JSf9-gWRLGoaO8s-LkLmgKx4e0gEpq1YTP-iCJinGGwjJyBzq4KTxJhKRZ95PUxFI",
+   "https://play-lh.googleusercontent.com/Qs8rrAwq9QCZMnQcKIm6D-Lr3zarLt5pK9UxQqperKRCyn7tdh4QaBnrnWo3yvWY3OuViuV70svKROUS0HM",
+   "https://play-lh.googleusercontent.com/a1Els0HEWxxZk6wKj45W14sWPviHM3jImdh5SUTYDnswg4BJ2GHDYkcsiWw1GGmUVuQVDDmFBtyan2xqh2bGug",
+   "https://play-lh.googleusercontent.com/OS2MrvAHnYSquSzSXBvl6IT11s8Snvpb4BbP0jhKwbndKKlrE4zfM_VhJl8j-snHTom2tWBJMVBZVeeufF0xDg",
+   "https://play-lh.googleusercontent.com/aT10ToTYdFNzFV3kzeDgGoAbANQqfpej0kbFI_oi8AQ6byIEqHvKQs18WNljsIB6mTos47RreM62O_31PIbj",
+   "https://play-lh.googleusercontent.com/NxCZEa-caDc2GUzAqS3bF9XvigWCgQJpkWrDe31P4RZOtrCN9IXRdCrXzftOIan5FIHyHIiis87Uc40LdxX-hg",
+   "https://play-lh.googleusercontent.com/q6apJck_pllOS9-S-AWU_cNzB03Q0HTa4olQ52nTYtlLlQ7ywkzodlhHnjJRxv_8Tr7uvzHI8zWMGkBKEpXeJw"
+  ]
+ },
+ "com.moviebase": {
+  "title": "Moviebase: TV &amp; Movie Tracker",
+  "shots": [
+   "https://play-lh.googleusercontent.com/kT1CkVLEFqlVUDWkEPkUnxjm_kl5IB0LmIiG3mG1Jrqv02VsNULwpAvwwaToj7pdB-OCiIPcTq5Cpu3qO7eQ8bc",
+   "https://play-lh.googleusercontent.com/i8NAeZlkcGaWJ9-l2rmOrr1H7U7WgbS7zWNkivhtLbSWyPquywr4cQo_3E8z0qQRfh7rMMNiSgDHRFTgahwh0Q",
+   "https://play-lh.googleusercontent.com/o7YKrxZh6atCppsnylI6POmrYc-vDi1MqJMm4L-ScPZJhaeXgMSshM2OX6Vi7rknF3LUx5iqMxHs3J4Ds_p09Q",
+   "https://play-lh.googleusercontent.com/SCFeNX8qHFRrqh_hMzOkt_IgInsv-Qwjz3BTCdnhhI3H6tZcmjBOuH6lpRuikdClWUln1Fm6vw8T9CgkYrSpVg",
+   "https://play-lh.googleusercontent.com/nwfN2D3wjYEUbmeDjxtTlMdVqvQcwrAcL4jYO1oDODsIb0z3P75Z0Jo2fLUE9RIy2hgMOQUsgz3Wc6eWSsmBlg",
+   "https://play-lh.googleusercontent.com/D39IEWdwvbzaQowGVVzthJQoJ2Loetum5JVeJJFChpmdfbza0GKOeSl-QtVuNSudDsbxAWeI5eEgDnj1_VUY",
+   "https://play-lh.googleusercontent.com/PevAYsKJqGvZGFot_tiorZyAykhLb6QiZDR5ZA2FmxS0gIm-QRFfYdEREkQqZfmZlFtaZOcPrAibK-bteM855UQ",
+   "https://play-lh.googleusercontent.com/H_pOjM-nWNmnIqiekXF4XvbJq4Iu2kDoC-op-lM0ddmSigzKMx5T4iq54FG7CJ4aY4OcsS99MklFNBRq9BcGaA",
+   "https://play-lh.googleusercontent.com/jLR1sKxJpN8fCF79c6dOFw-X-723V61WHD8uTHHcOgMkWlDyXXde-r-EAX2fEbeKsQ49WNZW55zQjDAlUIJqBw",
+   "https://play-lh.googleusercontent.com/7HubmNzBZ08iI6D9h4-w-MHeOlsIWm3rjFuu9NdjNhTs1MPRcHZJGTze_EGnwqQRWXZ-9UQ7xIJ1XK9wEy6hEA",
+   "https://play-lh.googleusercontent.com/nXkjIrbnRvICETIzekpwyH_P0dP8QPLyb0givnP9SrPNIEXQ39o3KbD8SX3wJLRH9ul6MK3HsmMWSVInrzSiwg",
+   "https://play-lh.googleusercontent.com/JkuZUK6TBK0Rog4-Kl4Rdba_5M_2sp_qEM4UDLLHxOU1fXeSp20tLsZ8yO-wS-Y1Z0m82EWuHB71URZNtKsE6A",
+   "https://play-lh.googleusercontent.com/DEAguHe60Ep1mR75TBLydjbtWgkB0dvqfY03GcKB8QgQjqi9di-ATiNQzcogpx8vxAehTXLJaE8faROgbkDg",
+   "https://play-lh.googleusercontent.com/WZNqG6QtWbadQG831tAyHSZLvWu7-sBq5TuEzYITlj7998zgx1kjl_bEMSdJB5vYpsNIEM8YP03r2sX3y0P2",
+   "https://play-lh.googleusercontent.com/XEpuTvzONdX__r_YyPvgclLrPMFtlHxB6FvS0L1rU_VlnwxQpeHRomcCsIZyB8HCYId4BuV4bYciGfLWOmCWXrg",
+   "https://play-lh.googleusercontent.com/h3HV7ET6TjKVEhDOZIOvfymnYLHnppnWNjlA0z64K-9-w4mlN8suMGVq9yPZ7Q9_QFj_WJK3nd0pcznYqaUxoQ"
+  ]
+ },
+ "com.mubi": {
+  "title": "MUBI: Curated Cinema",
+  "shots": [
+   "https://play-lh.googleusercontent.com/GJ0ESaLQN0ODjgqNwepceD47kyNrLAtucp76qeyAgs7Lz3XVRv1r2daaGDFoRvNuFU1FE9j76oMcXwjws-G6LvY",
+   "https://play-lh.googleusercontent.com/iHlz_g5n35TAFQxTi1uqSIK4boBSGRYX4rKk-_Eicejx8w6tcCaWaKgGSnAJRsjIi6TpMH1iQHJIZJuLQpdh",
+   "https://play-lh.googleusercontent.com/AkjKtuKFlukwOX5MvERM0YfdPOQe2nrxCDGhlZ8ihPZDFJS4A9s6eTs3dosbFYbtqdME5SX_W4zuFv_fqyuP",
+   "https://play-lh.googleusercontent.com/M18hg9gOJ0DJTGwf_Vb1UdAcr4iYCfsaMaWsedRZewujHXOAg4M0JdQA2xEC0PuPQlgrjKKQnkzooIg0u1gQ1A",
+   "https://play-lh.googleusercontent.com/Ku25q6d2MAkTcg41Z030YZtF4wdZ9qfbMGkHFeb1R7Jc0R7rH7E-a250meQlrUgTTbl5htZ-ffqhaJj4Q9iX_H8",
+   "https://play-lh.googleusercontent.com/T3dPS57ukBZs_fWl-GetaWpx7dhGxwPy4CggbQKdQ-pp6CO8YnUc0b5Sf8y3EOO6tywmc-u-NewKyoPJRAO-9Q",
+   "https://play-lh.googleusercontent.com/aC1BRBsID0SLdMHlFFiZXeorrrZtJjqPsJYaGTDXZeibTLWmNeBkuyjzW2Hkf20QSdTMctn3rNQbljWH0XWy4Mk",
+   "https://play-lh.googleusercontent.com/1wYWX--QsX7hnoTfKHL45I_aw3sxUN6yk_ys0-n51bI_KLEH8gFGtpg5xtXo9XFA-CqMnvId6-9mCsSmDX6cAw",
+   "https://play-lh.googleusercontent.com/7idnJhPMmkR0Bj8514sXTshOYvWhtECke8e6pCxi8AQm1MGaTxn-p6BzvjAkX2Mh-z5EwZIB0YoCGxb7MxI_6Q",
+   "https://play-lh.googleusercontent.com/C-FwWFelKDvwgl2Cht21yK9LVN2jpmyjDk0l6w6z_vj18yIk1YK_XanmfMJ-OJ0AJyVtUe0QGODVwVHtsAZd",
+   "https://play-lh.googleusercontent.com/02ge_9KzkFUR4b5hz8Fl21LTq0GDcIyWiBxD3hVWpJICODIGnDLDxFKSzSelBNC3e74y6tM41lh3Ot9kw6S-",
+   "https://play-lh.googleusercontent.com/DHRwJ67GlkexZeQ4YSAR6pUd66osbKXCQHb-iX4pjXz3OpjzLrLNghsks4x511_oBNU5F3CN9cIMkPGZ9kfmkw",
+   "https://play-lh.googleusercontent.com/WGF6oubOBrYOMdXYUMx3kcPi_hlFJNb7zzwuaPTOKI2v1tBAhLz8gcM7l3IoP16h7bWZBZD08mg586w9rP75_qo"
+  ]
+ },
+ "com.netflix.mediaclient": {
+  "title": "Netflix",
+  "shots": [
+   "https://play-lh.googleusercontent.com/-6KSwjMLW7pEXNUp0gTPO7PfTxfJpN0eSQz1uOYF8d_c-eSa5iK1i6J0bHPsm050TI89-YnGYBQ_fi7u0_bYJKU",
+   "https://play-lh.googleusercontent.com/u6TjbASbQYE5eJgUcRcN5oWXYwiKgHQRtDUTjN5Qs3cNBAmt3I8ofXIoD7tdVjhZWD-9tRB8afvSte0Qonbg",
+   "https://play-lh.googleusercontent.com/p2uqwNRcsnm7eaLHLMdzRmrlsv5exw9OsY4y7fi2V1gZJUp5hP2UnwgCBcPw27yEJsA7lRiTtaPkoHaa_G5kTQ",
+   "https://play-lh.googleusercontent.com/U-F3WDk21762jkxcEA_pQU6cVwIDcGHWm9cPT93jJNfgO4SwRcCbhriW62EPuxG6wMx5jssFhNX2s0y1KJTSAw",
+   "https://play-lh.googleusercontent.com/xgI6x7G2BuZOn9hPbjZ_ytdF-67It4pFjYCJgHPvk3G6OTyeTOtTdNVFzJjhpCpCAYNStmusaGBy0m1dfYNk",
+   "https://play-lh.googleusercontent.com/Zxz9QVIVGl7lht6G436lZ72qqKofgt_p9rzqIujDpc6w40UD5rRyWRvkIaRgqSAujWbgYU3TV3cQK_IyHZaaIbk",
+   "https://play-lh.googleusercontent.com/yFMOnrMmdU_ODZ2XuwKT2eW3CzOOK273pHOJUVTMVy1rfubDZIo5G8E7kc6b2hawwSPqFlvpuHqTxJkpIhk4-AA",
+   "https://play-lh.googleusercontent.com/6wEeen4ylUeVw5izIjbKVgGBQwugIMHJ08XNYGyxB1yRk7nE5OB8JWl_prE9a7formoPB_nUwnbQ20Tk_tKV",
+   "https://play-lh.googleusercontent.com/1JMqibC_QZRf_Dp9VRnC40nT7G0fRAE3vlHLjbKqG6JRG7pWBPg4FJKg2UiIUEOz-RMSn3JMipu5Zyb69x0tSQ",
+   "https://play-lh.googleusercontent.com/kwztlpsbAjfwiq9SxvnqSWb5VsRDOtg7ZST80H282Feq8OCEL6AQEmHD_w6KJC9zL1eAS87y8o06ev4VvInk",
+   "https://play-lh.googleusercontent.com/lDfHWk9kLQlX_XKTOW5yz3iyvSELt_wj6qfLU4sC_67Yln0ULfp6vLVj1My3MYsv3OaGEN85SH1sCcrVSunxuQ"
+  ]
+ },
+ "com.niro.app": {
+  "title": "Niro: Anime &amp; Manga Tracker",
+  "shots": [
+   "https://play-lh.googleusercontent.com/CyZCq-JAaoJzYyfOop94sRTwefo0jLbzOlFxwIGFxP6Qt-By4tNuan2OttEFe5zJp2UVIx_994Z4K9euCvjy",
+   "https://play-lh.googleusercontent.com/JaUj95x1KSUaD1-WieH9n_uNO-CP-TgxauaLdm-j_IcXfQbv6N93D90OcOzaQG2s3F4qjGJUjRXnxkssa1oy",
+   "https://play-lh.googleusercontent.com/1FtTB3Ww1qEDcR3qc1n8XPlFsqhY97lUxUwTBaZ27o4reAldiVBEIL85j5yl930cAXAybKwzzTwepX_4RSOx",
+   "https://play-lh.googleusercontent.com/ZXPGyx2AbITwWnje2x74jEj2Tp63wvtRFLsSDJOyl1kKo3etdjoWpqrFXo0EBAI64E3gpfAnRdZ3X1enlyDfhmQ",
+   "https://play-lh.googleusercontent.com/1S3q1q7kLTZoZ5mdY67J9uO_9fTdqtJI7GWJFvKQqYhsVbYfLhiEDKMPUQImkhItzESdbl9E9KhAWeyCu9oo",
+   "https://play-lh.googleusercontent.com/ZP3uXnTsLCIEuSnXeuQ1YxBAqwwIHKKSgjo-ljWQ8H_1SQQdcD6LzVb5q2eFP_Th_J9pF92xG7sLGtevAsfNUQ",
+   "https://play-lh.googleusercontent.com/y7oFeuAQ9vKlGo2Nj4bPu3eRs5LozUWaxM9fLstXE_55CuC5kXyr74cvIQVwQDTY2P3Pgp7keVu-sSoD31-s",
+   "https://play-lh.googleusercontent.com/oid3gVP8Cs91uwQ_YMOtfE-WgzSItiRM663gJGDMWqHrj-Emf49KYxy1tTOpCvCORSim4vvZAmf145gHs1PRWA"
+  ]
+ },
+ "com.nookfilm.app": {
+  "title": "Movie Diary Tracker - NookFilm",
+  "shots": [
+   "https://play-lh.googleusercontent.com/z1tqHLoJ0796wtVVNuCjLnwuJsgaGjIzZ6YxozIS6orBAFWFzdyio3CtyGPw4QxZA9ZR9IbkbovScj1B1pDd",
+   "https://play-lh.googleusercontent.com/fG9tQZrhwpZoqb4I4493vjonQfvJ0ytRLFehodKUFaX8E9f5v7XesuiEokJnVCfiLLZbZvds0ZQdnK5wg8-v",
+   "https://play-lh.googleusercontent.com/sI_r1taFaWBQNj41wqJrqrUe8IWOfokUHxHK0ch-ylbRz62HDiLN05790fNa42YxRHY5QLSwbMkbjNPWv7a_",
+   "https://play-lh.googleusercontent.com/FGQX50rNqEjw-Qjlo3UKmZTypLE_PbuN-Syo3oEUeME4vRQs1LQauxwJwUf44gIbxj400vJ2cg4zX7_aR1F3pik",
+   "https://play-lh.googleusercontent.com/y_tokCzf6b4JbWBxiNMpyCO3ig17UiboVCULtUzsvfXBNsMFjq0EzB3CJcJ0WVA5p6P8TnEuv_W51-0b7RrBTg",
+   "https://play-lh.googleusercontent.com/vfcfrojpDd9DrEYdHsJZ2hcTj-8nu0XDG6ydW8PkaiC4HFBV_uDJwxsoJjeA3clnd37kahBDDTdPLa87zZbV",
+   "https://play-lh.googleusercontent.com/aObAXbddsAatpebuv2_vTvhbCQra3vt7SyKV56cDTc9UKUH43dKlynQP-woEzstAJ7q_wF5evTJfqspK6XCVPw",
+   "https://play-lh.googleusercontent.com/Y9PWjxq9436jegS5opZmmmdKEuJbxHUKFWZLJ4AyMsV92AjL5uCcSPPanMlrYeY67tjx6ADRLDnBNRZMmq60Bw"
+  ]
+ },
+ "com.otraku.app": {
+  "title": "Otraku for AniList",
+  "shots": [
+   "https://play-lh.googleusercontent.com/my99Ey46n6Osb_p5P7qteLjmUNhm5V3CYhjTkg3ddJ-UENMXIJFuDuIDri7fJVW683xFG4R3r7k637b_alYfQA",
+   "https://play-lh.googleusercontent.com/EQqiktb-ngf0pl13sJQ1ISQNoHAyDH9O_FH42e-aaxKL2HcetsHHQ61zOmN6jB7iDk8BQrtfKUc-J666zP5jZg",
+   "https://play-lh.googleusercontent.com/fC9giPngjhCmRQ6P33xHo-nk93LROoPkRPhnvYsVQn-2amQ1mJ6zTnP6HvM6lcmDzPCCITarCm3w4MbWey9SHg",
+   "https://play-lh.googleusercontent.com/Jcwhz_jLnY-pWEar8r6eiFGZDVtO4YU5OCoFw4vAqJhial6Wu7KLAtBsEJZhwL1wO8gAFAdmMimsmNtc2rVRAQ",
+   "https://play-lh.googleusercontent.com/aTbUSnaQ81RWLvHYuhbwbEOgYpp1qNMuXk4JwrmSGyIiieA1IOWGoJxSvIBxNeJoyzvzUkHA5Mb1pk-ijWZ7",
+   "https://play-lh.googleusercontent.com/BPC07b5vot6VjCF0sYDQ4zc7A_3k6zl-_xQztSGooxhdZbWSbUxq-UsulOuPgRrJpEtWdwW63gCmOeha5YcKDw",
+   "https://play-lh.googleusercontent.com/SSeGD6QtFvRcEQWj-g9Y_bxdyf9q17r999zc0Wjhse6xzNPuTPlXOmUgmheInX04120ok_9JqtF6Kv7IKi4eKEw",
+   "https://play-lh.googleusercontent.com/mWFoMfX-B-CsSXZwfQC_Xlt13IThnlG6Xm4lvLAhFSuiV_H9VVWBh9fb_f9Lk_DCFpJqympGAgKVTN80kSa4tA"
+  ]
+ },
+ "com.plexapp.android": {
+  "title": "Plex: Find Movies &amp; TV Shows",
+  "shots": [
+   "https://play-lh.googleusercontent.com/lZdaVSfi16oq2gb-zIk8PHpmC3lQyzEgQtZdCnDiJevRWDOCZHYHVidoIkdZOhl7YU2DDvKxUwOVlvad96KoYgE",
+   "https://play-lh.googleusercontent.com/TtevC3ncDwdGar9NVWQRnU46eVy-NRR9X3S-XdbfSEpzy6wTdz5LzLwYxGhAV5i45FcBUhrj-IN8jBnHds3T9pc",
+   "https://play-lh.googleusercontent.com/bmplSV64QXkjxR8g-1FwSsBCgh4myKPM9obvHpvEctJnofH8xyUzBknUq2gKX2GJYNF_T089oHfrd7dJFaCr",
+   "https://play-lh.googleusercontent.com/Jkq_1dq5ff_yWTRgEAgBPRHWMfu9UuGDVz2KYgKXf9P3Tua1u40Cr0_zF9aN9UvOzAYYh_NyVw_vWOvo9bGZzzU",
+   "https://play-lh.googleusercontent.com/oOHIGAEK-AxgHYPyyUp40-JjLnfv2CA_i-eiHYZ9lUVTkYRozpjYjmtuavonHSKgRgAINhQzJNcz8dZ_l_q6Pw",
+   "https://play-lh.googleusercontent.com/LdbrNvvms6IoDps-W14PAbtEScw89SdbeZk9WzlbCZlyJyIZHPgqztkqioSFfmrnaQQfjvL9AjXKSWSTAPI69A",
+   "https://play-lh.googleusercontent.com/jcaYPvIH9kvtB4SA1N_8ngbfg9RswvGejC2K2Nval4RltcEk0hYYjLmm9SY_03bctkXO0Ru8s0Ywhdij_B2M5w",
+   "https://play-lh.googleusercontent.com/TIi8d2rvDZWp8G7e5En2LbfCPS-OA6HHvoz4D_oAzIMYMsaR82BC1tJ-Mg9_3nfZrTnZ2gaswzktu_keY4znsw",
+   "https://play-lh.googleusercontent.com/VSZV5e1T3LzAIY1OD5H4ElRW4cGPEQL74VOreextv8A_ttdUTd3AIqlZiGp3ssMTizNoLtkwSKfxOwNjbcyKeg",
+   "https://play-lh.googleusercontent.com/AS9gBTv1mPoyrzfwXTI8mfoiss5lTr51pO6hRqasUTeY4tAM01mfhTEzkO3Sh6MxkbKY3wDporw9FfgFrrKZhw",
+   "https://play-lh.googleusercontent.com/9Uw3hKx7FOuIRVcXJEr74cxOZ8XkDzWCgvF_6FnsW9Rgi0puX2qxc2fBNjUH5_UGh62oTdqDgDCy04jdq_qI",
+   "https://play-lh.googleusercontent.com/eYm15jDOfxVihV6UaGAN1Z2GZ6x2M7FHh3QY-LDclyzk35irTJu5CSEycBGSp2nciKVQswCOgVbyft-PYR-7",
+   "https://play-lh.googleusercontent.com/pderpsP2pM9eN3_qTetqcBgS3ckleOQoIPUqOPgdN1gjJ06gzihhur74t2BuTS3ASUfVEreopgvlwHHUosMRma4",
+   "https://play-lh.googleusercontent.com/ZkACdHLZUfn9ZnQzfDrFOKvwyISgf0kJDWu6-Xqp4D9VNCpxvXKZx8gmZnAJXbaa24AtEHB9TZ5vx_-ca3fnHA",
+   "https://play-lh.googleusercontent.com/f_INTpTZ-YqtX9Res59paMIukQIshtnDu1OKQiZC2I6yO12vVSWybeCVOtgpxjwVfsn8CgAIQ-_vbXzK-RmCGg",
+   "https://play-lh.googleusercontent.com/HpwmYwi6jcI-jqmA_IcmIl_8WXRAGCTy-woFV1gMOJEbpsn3gJryalE5bnuDkCKZsF_YEviD_-WxfunTdSe8_A",
+   "https://play-lh.googleusercontent.com/2aX6tnvjs5qOUh6HGrp33wQ7kRmRpPOYqZUJphmFlk09KMjEq-yzrPNo0axkhUUR1DlBqnlPMuBHrgZsbmAs",
+   "https://play-lh.googleusercontent.com/xZnPWTb3xLYfd2UKiIhUFvAEeh_QzWflvOGHrGjZIjQ1-wXu4ue2f9KJlqFqzB69k1gumChQil9tI0fqmbh0",
+   "https://play-lh.googleusercontent.com/th8szoJWJYW_rMbrlWk1ulQPLwVW4TTbwfaVpr7KG5S_j_ThtyQ0jPMxyZGE6nyhV5mpYyPslRMHFjNsCwx5AHw",
+   "https://play-lh.googleusercontent.com/qRkRThS7qCInsIrnAd9ELLemRau1fME-8G2QZNpeXn9vbIDMArcOS5CxNIsWNlHTaw1vlwvR4_Dy6yvedM-jvNQ",
+   "https://play-lh.googleusercontent.com/FFHm7sCZ2lBpkRAFMAvte2UwA__735ziZ4jlacTJZ4PLyVzXr-Co1TVSidedjzJLzZPJSfumbAm2iN5DxRZG",
+   "https://play-lh.googleusercontent.com/wAjCHIr8d3lSoEmxt8wQlqY9sgmr1vfY0BeNOW5HFeboiCE50ge9EBETdJDJZTxqQ9tJGotN_sDFZvEhKla4",
+   "https://play-lh.googleusercontent.com/j0P2yknPwuIoA_cAWHUyYn7HfxGriY4trCajt3TX6C8tB84Mb510fj0u7uRPDERO3bAvbvtfiWmQBxoeQfcdOqY",
+   "https://play-lh.googleusercontent.com/O_8c6PP4fRVCrLmpkkpbnQHTOX_dIzfosTz9dThfV7LCYqoQIq1yLa70LdQj9NmKPiGC2tdwUbXJxA5KcMWCxQ"
+  ]
+ },
+ "com.serializdmobile": {
+  "title": "Serializd - Track TV Shows",
+  "shots": [
+   "https://play-lh.googleusercontent.com/SoFEwbNd80e6X7dN_vaQ7w-ymeM3ur6t3yXSTjXXr3WY2MuFEiu0ETTGBB0OKlgo--SX6IXpgI5LZwXySE4_mw",
+   "https://play-lh.googleusercontent.com/F-jFqT4ycm6wsb_kbRvUbbM_LdIj9p8ZwfTCQ-SEWcyaunJcsV7Uv4FKYMl9DM6pG2LZbleA5u8yWDIdRK-7kA",
+   "https://play-lh.googleusercontent.com/z9RQ7Oy25OJ1cQ7aGvU0gfUiRqpAxm5_n2Dhf9ECVTMNwmNXmatfoE6VotNWDg8gv8fuHHA4EAOxK8Ip3l7UBjo",
+   "https://play-lh.googleusercontent.com/UMFGiADbHJeIJq3qguR4S5fHcgy5CqZaDKE57zZoxxu35zGOYPdzsRw6aUO8ry1MHEuuGv_OWuLty57TxHhDng",
+   "https://play-lh.googleusercontent.com/a4l-s6yYe2AONaRpJvdPNB5IjgZHCgT2UO54K96h5kAAzKt2peKCFWf8i82vD3g7dXhQgsIMWn3SwWIGWlcLiw",
+   "https://play-lh.googleusercontent.com/LBvDvR7dG6tU-TfTraG0pFuvT-Ej5KCEwbx5ygsGpVq5BvFPoQIzIIJnjsvioRJXCeqfbGRg8gyYDnaHLnkGSA"
+  ]
+ },
+ "com.simkl.lists": {
+  "title": "Simkl Lists: TV, Anime, Movies",
+  "shots": [
+   "https://play-lh.googleusercontent.com/sh-SkQRhT7aDgTtRNQttWmlVqiwUDScv42kmXI8HnpXvi3bnoDNUrTGm5h4IajDj6bIDsHPsjbj7YYX4RYQy4Q",
+   "https://play-lh.googleusercontent.com/f4iqLdiWcyD35i_1-JPJrTBpct6IjLX7bWp-UJrEv9d6GqqXL5hvjPjAoMW6bYmuHvwu9NXx3Sh6a3o0nZ0G6Q",
+   "https://play-lh.googleusercontent.com/dOFXScOZNw7IEdt67-kN4kFfCz08XtJ4zJOF-yohPWVY7_X7oxU6VXYm9fvvPKyk_kNQXvgnpYXAsJ1_h1iMy0Y",
+   "https://play-lh.googleusercontent.com/WT1P8fhSH4mkJ1W8NcvWbxM-IX1SwlW5w8UHkZVWMDYoFxGTlx1FTHAQz4sDdJ5GXFXZeHAPd2BtxyYGUBqfPQ",
+   "https://play-lh.googleusercontent.com/p3p1mO6zN2BxC7RWkUpKwSa2Og19VVsFq0ZBVZqLPwhNa5iwRwEflL17QXR8LtWIgsdbFzg-jamMHN5iVgDk",
+   "https://play-lh.googleusercontent.com/9Bvq1GLhrKUsDjSrkUrThSzIUKlmm7F48FI9Q8dFcVC3YmaFdfTqHhtGR_VknJv3di6RAYSHYpZZDABuHRjInw",
+   "https://play-lh.googleusercontent.com/vWOZQgvyxGxfB2c0BbSaW4lZaDKiqZ1-clN2X7rmJIupDA2IhbEMEOtPrrJV4lVUB4kVRqE9FPEB8e36WM5GHg"
+  ]
+ },
+ "com.tozelabs.tvshowtime": {
+  "title": "TV Time - Track Shows &amp; Movies",
+  "shots": [
+   "https://play-lh.googleusercontent.com/vVugDLXrDVK_96s69rcm0HDns3hJSoUmzmwpU3Hy8SgJxktP2dJN__TCcCGtHZfivEwCWRjA1deQNw4fpXkHNQ",
+   "https://play-lh.googleusercontent.com/LS1D1ubtV0PGrTpWKteJ-0L_JmWDBF9UmuMz1rjZdeLko28frB1bG-FAlQPQcR8hS7KEJZZPYWueFs5rpvdAUw",
+   "https://play-lh.googleusercontent.com/YIlpI1mifKqarAjEPwzoLxZyGbNtFsc3dSwhGoggnsJlnRvOx-dk-yXBsjJVBRF8SjdZZUSWvBvzexIT9_2KNII",
+   "https://play-lh.googleusercontent.com/gzuKRNGo0c0M_SZVYztZ79WGJzFa22-2dnMEnAEWhoKNr-PLnheSnSnMOKtcUQohM_ikNRTjM3JJzJi1P-xX4Wo",
+   "https://play-lh.googleusercontent.com/6r1sgHWwsDylx6Y6wzjBTCig5ERpY9lKWAdCjnWNwwEvBYmQVLxm-y8ywksZHmpB7C6bUCFhB8k4_LMn7rbD",
+   "https://play-lh.googleusercontent.com/TDnKBq6flTVK4PKBpL7PZ4PysM88nHYTQs703bwwDEjOOqaMCetkrOByIUip-3By63HW6CJgQIvCkqPUV4X3Pg",
+   "https://play-lh.googleusercontent.com/yzkrOKlwR5_TJ-HG9yBJxDi0Su67oaSn6JKSbSH6vOuR3pusRNvDovpEkMCjeQjpznXHZCw8wNbcahEq_rtOw8Y"
+  ]
+ },
+ "com.zenbuanime.app": {
+  "title": "Zenbu Anime: Tracker &amp; Social",
+  "shots": [
+   "https://play-lh.googleusercontent.com/Owd2vBt2QWW2H-p4wty2u7Yh4hhMd-C-hc7DGhYj0YGMmkkj266H14vMXqGhFdwXTLE-VfJipAGvY_rFS8icqD0",
+   "https://play-lh.googleusercontent.com/HoLP-JuS6asRpM-vIMChZgwBjNIzvTdL6Tzde7Ve8-p5opT2Fz1Eq7rf_BfLC9g7NMrtGwWhySWVOxcM6oXpvw",
+   "https://play-lh.googleusercontent.com/B0DO4G-xFMcbhimi1fuHjTxbjoG2WHKet_99ei9nHf_G_qXhBdufeqSiivrQytZkmKkTrqg2Kc5qvLE5NlZzS4Q",
+   "https://play-lh.googleusercontent.com/NJ_i7R7-fOogeLK4jdZU_ya9QHwEIYOD9FsF8YDJh2G86mxlbb_T5ofaTwtPI4-innP-z_jc7UMeIwWS-JXZBiU",
+   "https://play-lh.googleusercontent.com/OYLb1oOJzl9S9QrQbdMgKGZrXUk-et98R9BtI4bOn8IU9dB1TumdysjaITX95fkGSEFKp6AufsAoUL7nExLGdY0",
+   "https://play-lh.googleusercontent.com/YVaqqKnLty6O5ddaG4CTnU-P_n_7IQOKTxvcKUHx6icNCTIFpe-e8C_w1pHlVi6E17oxTQG16_Gj7xcXDmBM8Q",
+   "https://play-lh.googleusercontent.com/u6Z41y_FZwUMBozmtI-O0Q75ELCFU9HcOXA3JcHs06_wTVyCK9ENV4kf_bi3c0OfWxi2F9aG7fPZZTAihND24CY",
+   "https://play-lh.googleusercontent.com/W5jEIEPqydEAouDdDCZXoTZEaE9v1tDVnhMBhUh09neJ547WvOksm7obK2Ho8SYrJB25yBPoMKYFQUUVR7jkrQ"
+  ]
+ },
+ "in.myinnos.cinemapassport": {
+  "title": "Cinema Passport: Movie Journal",
+  "shots": [
+   "https://play-lh.googleusercontent.com/U3F-EP8apugp2ky5WfMTfe4V1niJ-pDWp414bWcL0vOVu1Waeu-NBnZe_RD8iBgAnqZEmqw_Y2Cm0ruP_Ak_",
+   "https://play-lh.googleusercontent.com/tWFnpWYRVluTzk9mduKFBiEp9QGqHDQTxHV3f0hCOuQRaWBJ9F5SQSdjJ6-ficqWwMh5dkp6r6EYKf3fdLv0pA",
+   "https://play-lh.googleusercontent.com/xBR3L8a5PEYEZCza3difMtwDZQy2rnP9brv4KkRpn1wS8TDbbG6Gl4UguxWaD7nJ8RWjKtbyBBhZBKN4YSPQPA",
+   "https://play-lh.googleusercontent.com/loD8zzjO4MKCNfoqowNQFIaQkr6QMJ_L8RS-4qmcx0Grws8rrIdWuCUdh0ao_iMJpNAUnke_Nd7HV1n3JcG5mA",
+   "https://play-lh.googleusercontent.com/CSwC4WXvl6WxCGUBajJ45k_u17v6S20YZG0djFeaSd1do3mEZptJKASl0GxwXXBrR6nKi3q2lFkegGePv6cBvA",
+   "https://play-lh.googleusercontent.com/M4PR2YIltgzqlW72dZHv97EV9rFDUmKxezPfMouJWoEzKhol8J5kNqNtSQfSAHn4P5Xr3SxFgFzGlnx5n5y2C0M"
+  ]
+ },
+ "in.startv.hotstar": {
+  "title": "JioHotstar",
+  "shots": [
+   "https://play-lh.googleusercontent.com/G_PUcEHmn0f18p4GilcYN__bN7gpTS-FCXUimoIhqUq875MSdRw-67dAlRBQxMyERDSF3QqoRun47h_ndSBh",
+   "https://play-lh.googleusercontent.com/xYMmlX02zBk6c_NMLQfxKJVnjkZ4PZm8XxmfHEX8deyvb3dd0LEhCqSaopW1UMuudtAQ7cnxNSWT7RbGmMjCHg",
+   "https://play-lh.googleusercontent.com/B54-lHK7Jmxrg8ykvckjWgg9fuLToq85roSFImmL1Hes-iPfUBwTak-rHm9bOnyMAtBejthICvcAkDEZGktj",
+   "https://play-lh.googleusercontent.com/mpe-D2r73a2Ht81hPOuZ9QEcPrJlaAxFy-6FVJK0IBCmSegQXbmicnxfKKi9qr1VM4a0GzR-T_8j_JVhgxpDCA",
+   "https://play-lh.googleusercontent.com/DqUXZ0UWQ3BS-Xk2FIbGKQvLETaOsyUwqDGzyD4S0oYWcc5pxzT5s41zH31BSlZTP5RzOuL7sTo1rF4fnZMK5pM",
+   "https://play-lh.googleusercontent.com/ANjWy84cmn61jnn7CJ2ibESD3edTwIIwicOy9TrPna2thmwmVUh9HRCXMfvs5o8BcJJcKdF7nkN67xEsGjYu-Q",
+   "https://play-lh.googleusercontent.com/AJgNnhiLBt1ap-0se9wHsRMHv-cWiWgRf0rre74HmUb6pnurF92MnrGVv2dpEIsn6CcG3do1cRFeU9HO_u6KJxk",
+   "https://play-lh.googleusercontent.com/2R6mGO3amgCW6v7CRsAI6oXusvCGFxsxt8-ewnec4uUT2yiEpWfaOtTgPdv875v1ca5uBUsks8M5bBGSqVrq",
+   "https://play-lh.googleusercontent.com/WMQ_QH6VQZqR2ixfiPLIDqzuyAowkl0cDzWTal449iSJoQhC5sORl2xe3ojhtR8EEpzx_Dkp7uOj5MNWSB3_46k",
+   "https://play-lh.googleusercontent.com/0Cr97kvC97GIw4Kgu4N6pfWDA57TfXP5IJ7kNcVvwWUq1cWVQnIPFiNdYPZkLdFDta1PDSDabQfurypr9_7ROg",
+   "https://play-lh.googleusercontent.com/iqnCUhwqOitzimcQ2g1MLZ_MapLSMw4QuLN8xKib3CITvKP1yZeNSftHxt0Z6cIJXaRO5mUiIL2_EyOAWopX",
+   "https://play-lh.googleusercontent.com/Mupn2_A32ZAOtWmNI4YRIvV6BIYvRp_NATYQ3UvOaslA5jVL5HaGOUHirExbfy_5WPN6lkEBEIGOuPrF9iwme9A",
+   "https://play-lh.googleusercontent.com/iOx4P4Y3670U_SUB7qA3vP2a1uJv868Yj5wpW6akfMjGELhLmGXGR2MCgh8cD1SqZaG3-YtNEQGmE2RybdWy",
+   "https://play-lh.googleusercontent.com/k98kp7SCwKUmBOSF_yB5qEj-O5wdOx4i_5YqqghOMJ7erPtlRJMYyl6dbI3mLX0KvH7lYM-tS5N-2JGM56JBpoo",
+   "https://play-lh.googleusercontent.com/K6crTaPVsREHDoe70g5af8eFp4iv5x1ivthtcRzwWxA_HHL-ombHENfYjV3tybKhhS8fXF6ZxBaVighEnJtIVA",
+   "https://play-lh.googleusercontent.com/cqSk4y-l7eddjB-_ZpeRn2ExL-62BCuQ9QMvcAeFaiYvDGYj7Rser7Nrotq-k0lhw2y3dzCVnUDnp0LZO9zFtA"
+  ]
+ },
+ "net.myanimelist.app": {
+  "title": "MyAnimeList Official",
+  "shots": [
+   "https://play-lh.googleusercontent.com/qKZNFWZBoxVrHFGlMMbr5y9w6n5fpkL4X66ckunUs7-qGd9aTAIEOGDzOE8YcJ9gV3fRWoKAQVR-OaADvkaY",
+   "https://play-lh.googleusercontent.com/nN157PlKsqu6mzTrklZt_TCPc14iHFLDmeE9T_JwGtj-Plh11J-owEuYdF4PcZt1thps-UOtL7W9Kg2imLO5",
+   "https://play-lh.googleusercontent.com/hGBdvV9DYAAwTfRnUWEjMuAFUawa2Bf_KlYHmB5HJGY_CrpDEJWjs0gohz-QGgPwRSFEBW_0eZp745M1EN-BTMw",
+   "https://play-lh.googleusercontent.com/_TvDCiTeaZUIztx2mctD778bmk3UNAycInrSfhpvlKuaoR0UxOKdbsHslx7rUaNqwLv0USDClW7igLRad8S_3Ac",
+   "https://play-lh.googleusercontent.com/RTgwf9sa5Xdp1S0TTUppvfv8OU5vUhPf9baS2Q06W4yOQ9KYsLWVnA3Qnvq3X4EzjVc-e-hWvrihInvfuku3",
+   "https://play-lh.googleusercontent.com/_0j8B4roZvEm38rg6bM96yK4w_RD8GhyDdcVnoPWR9_SkrXY-tv3Icrf_KGQ823e7cI1DfDX5oH3Bgs8zlpZVDo",
+   "https://play-lh.googleusercontent.com/PisHoMhsIQWyrlFhorAcTmHwno0Xzx39_hc_Iw0aDhFjAkyIR9WKsKdufZaaHlnOeiydVfNeqK8CeO1wm1NAt0k",
+   "https://play-lh.googleusercontent.com/kFsBEvprdkgbnTq9ikoR6cwCLtWr-6jRMzKRhPgBzGYPdNBpgiy9Kef3-xnspR4zuc4kPZ44SkAm-N6IkuZ_lg",
+   "https://play-lh.googleusercontent.com/zYED2rqze-lIbtJZmsWBadJosYTd60c8I9PGv6q2OFapMYJAlLLdtK9TjWG9suz-_ynOHjb_7Pxxh8dYZwfI6w",
+   "https://play-lh.googleusercontent.com/eHOMkV-HOGKB-yKCZEzWpjnNJsWArdVD9g-XeVb5QqJz1vGAu3Io4_ZY5mcXImhr-fxG_tHi1IUoncHPObDwBQ",
+   "https://play-lh.googleusercontent.com/rJug8lX_OvWvy6jA5r-PYZgnq-4Vwf8LtX2cUPIswQWNrx2syaoVkxuC1ZkgU4Qb2PckGPjMRdaPGEKji3AA5so"
+  ]
+ },
+ "tv.trakt.trakt": {
+  "title": "trakt.TV Shows &amp; Movies",
+  "shots": [
+   "https://play-lh.googleusercontent.com/H11v77-uleR5PTYvJZmgZD5Ut__kzov_4exuhYxEHBfHbnWLhmdr2llL9veZPUC5lyWWaFT3kQNkwBs9y_Ezkg",
+   "https://play-lh.googleusercontent.com/z-xbneIUMshW0g3v1oKsZ843KR5CnukNdMY0ZvWp91Pq2xsu2p4bbW2jb3cr-LJyZUlYkcdLwYecbInme4c86g",
+   "https://play-lh.googleusercontent.com/-2Ubnc57KLPkxQsTIpDo9Wn3RwiHV9LQl0lIJ6-2gXTrODAonpPwisYhbu759-SJjM2lzCmBikIUeZ0cbdxg1w",
+   "https://play-lh.googleusercontent.com/ERyS1yTeEP6XALgw9sSCbwkU7OPUYlUnMw0HeQ9rnS1pwIcW4-RsA07haNH9jNa-xItJmtX6vcUrqG1cCAZ-aIM",
+   "https://play-lh.googleusercontent.com/8F2846wkardpA6jCSH8xj6I1rXj0MoTrR4nVy26ulYInps70aPUnHBPc3bBmgCcsOmRcpsGpZa4tRSVEYT1jbuU",
+   "https://play-lh.googleusercontent.com/ZMBmSoTIaevKpp2D0GG5fxptwieokRUDwdU3hmNY-yygDzcyTB8MyK1JSWYLDP6EZH-huvUbskK2YUbiAbfFkw",
+   "https://play-lh.googleusercontent.com/axwrAid87u6R-uY8tMEHqS6vvUBwnC2qcYmGAzxsHe8e4i-tYHbgBoxXSHFr5MnMAoo9nsS9KoFmzxvG0-lQSg",
+   "https://play-lh.googleusercontent.com/wSklAbQA5P4769vlBCOksFFfo7IbYWQchs8iCvmF6RNXm0sgeOS_bgLFsQHhNLPt6NAeN1KoqxTQWUzNYlS6DQ",
+   "https://play-lh.googleusercontent.com/7fYFGapl50zlOwDYGt7SEX-QSsxoTydUrmkLHP0FsNw675Rw1ZW8RqFU0QdEKfiUYtvIeElhP_eNKfgnPWT1Sw",
+   "https://play-lh.googleusercontent.com/ExhXYYB_PB7GiK8SHngeMR_3YTOQdcvhTBnKmbrFKIgWEPy1PhW2FtTeEyjYTnDmIzMJ7wfQwZenx3TGi80z5g"
+  ]
+ }
+}
