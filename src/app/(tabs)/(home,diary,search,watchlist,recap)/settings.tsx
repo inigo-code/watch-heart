@@ -272,7 +272,7 @@ export default function SettingsScreen() {
               value={settings.diaryLayout}
               onChange={(diaryLayout) => update({ diaryLayout })}
               options={[
-                { value: 'list', label: 'Tickets', icon: 'list-outline' },
+                { value: 'list', label: 'List', icon: 'list-outline' },
                 { value: 'grid', label: 'Poster wall', icon: 'grid-outline' },
               ]}
             />
@@ -280,7 +280,7 @@ export default function SettingsScreen() {
           <ToggleRow
             theme={theme}
             icon="reader-outline"
-            label="Review lines on tickets"
+            label="Review lines in the diary"
             value={settings.ticketReview}
             onChange={(ticketReview) => update({ ticketReview })}
           />

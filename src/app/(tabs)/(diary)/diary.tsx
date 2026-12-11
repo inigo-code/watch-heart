@@ -13,7 +13,7 @@ import { ActionSheet } from '@/components/ActionSheet';
 import { AddToList } from '@/components/lists/AddToList';
 import { ConfirmTrash } from '@/components/ConfirmTrash';
 import { dayWords, useDaySheet } from '@/components/DaySheet';
-import { PosterTile, ReelHeader, TicketStub } from '@/components/Diary';
+import { DiaryRow, MonthBand, PosterTile, monthPicture } from '@/components/Diary';
 import { Chip } from '@/components/Film';
 import { TipCard } from '@/components/TipCard';
 import { useToast } from '@/components/Toast';
@@ -188,8 +188,8 @@ export default function DiaryScreen() {
 
   const tip = showTip ? (
     <View style={styles.tip}>
-      <TipCard theme={theme} title="Every month is a reel" onDismiss={dismissTip}>
-        Tap STORY to share a month. Hold a ticket for more.
+      <TipCard theme={theme} title="Share a month" onDismiss={dismissTip}>
+        Tap Story on a month to share it. Hold an entry for more.
       </TipCard>
     </View>
   ) : null;
@@ -289,9 +289,10 @@ export default function DiaryScreen() {
               };
             }}
           >
-            <ReelHeader
+            <MonthBand
               month={section.month}
               count={section.count}
+              picture={section.month === 'archive' ? null : monthPicture(section.data.flat())}
               theme={theme}
               onShare={() => router.navigate({ pathname: '/recap', params: { period: section.month } })}
             />
@@ -305,8 +306,8 @@ export default function DiaryScreen() {
               ))}
             </View>
           ) : (
-            <View style={{ marginTop: 10 }}>
-              <TicketStub
+            <View>
+              <DiaryRow
                 entry={row[0]}
                 theme={theme}
                 onPress={() => router.push({ pathname: '/entry/[id]', params: { id: row[0].id } })}
