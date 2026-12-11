@@ -19,7 +19,7 @@ import { Pop, Rise, Tap, useReducedMotion } from '@/components/Motion';
 import { COUNTRIES, countryName, flag } from '@/lib/discover';
 import { blankDraft } from '@/lib/entryDraft';
 import { homeLanguage, languagesFor, regionalFeatured } from '@/lib/regional';
-import { font, fonts, useTheme } from '@/lib/theme';
+import { font, fonts, pageTitle, useTheme } from '@/lib/theme';
 import type { Theme } from '@/lib/theme';
 import { useSettings } from '@/settings/SettingsProvider';
 import { useDiary } from '@/store/DiaryStore';
@@ -168,7 +168,7 @@ function Intro({ theme, posters, bottom, onStart, onSignIn }: { theme: Theme; po
         </Rise>
         <Rise order={2}>
           <Text maxFontSizeMultiplier={1.15} accessibilityRole="header" style={[styles.headline, { color: theme.text }]}>
-            EVERY FILM YOU WATCH, KEPT LIKE A TICKET
+            Every film you watch, kept in your own diary
           </Text>
         </Rise>
         <Rise order={3}>
@@ -326,7 +326,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1, overflow: 'hidden' },
   wall: { ...StyleSheet.absoluteFill, flexDirection: 'row', justifyContent: 'center', gap: GAP },
   introBody: { flex: 1, justifyContent: 'flex-end', paddingHorizontal: 24, gap: 12 },
-  headline: { fontFamily: fonts.display, fontSize: font.marquee, lineHeight: 46, letterSpacing: 1, includeFontPadding: false },
+  headline: { ...pageTitle },
   lead: { fontSize: font.body, lineHeight: 22 },
   actions: { gap: 4, marginTop: 8 },
   top: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingBottom: 8 },

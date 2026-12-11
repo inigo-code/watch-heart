@@ -26,7 +26,7 @@ import { MONTHS, dayWord, onDate, today } from '@/lib/dates';
 import { needsShrinking, pickProfilePhoto, removePhotoFile, squareJpeg } from '@/lib/profilePhoto';
 import { profileStats } from '@/lib/profileStats';
 import { KIND_LABEL } from '@/lib/stats';
-import { font, fonts, kindColor, useTheme } from '@/lib/theme';
+import { bigNumber, font, fonts, kindColor, useTheme } from '@/lib/theme';
 import { deviceLabel } from '@/lib/viewing';
 import type { Theme } from '@/lib/theme';
 import { PERKS, achievementPoints } from '@/lib/perks';
@@ -579,15 +579,15 @@ const styles = StyleSheet.create({
   hint: { fontFamily: fonts.ui, fontSize: font.caption, lineHeight: 16 },
   numbers: { flexDirection: 'row', gap: 8 },
   number: { flex: 1, borderWidth: 1, borderRadius: 12, paddingVertical: 12, paddingHorizontal: 6, alignItems: 'center' },
-  numberValue: { fontFamily: fonts.display, fontSize: 34, includeFontPadding: false },
+  numberValue: { ...bigNumber, fontSize: 30 },
   numberLabelRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   numberLabel: { fontFamily: fonts.uiSemibold, fontSize: 12 },
   facts: { borderWidth: 1, borderRadius: 12, padding: 14, gap: 10, marginTop: -8 },
   fact: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   factText: { flex: 1, fontSize: font.footnote },
   goalHead: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
-  goalValue: { fontFamily: fonts.display, fontSize: font.marquee },
-  goalPct: { fontFamily: fonts.display, fontSize: font.title2 },
+  goalValue: { ...bigNumber, fontSize: 40 },
+  goalPct: { ...bigNumber, fontSize: font.title2 },
   track: { height: 12, borderRadius: 6, overflow: 'hidden' },
   fill: { height: '100%', borderRadius: 6 },
   pace: { position: 'absolute', top: 0, bottom: 0, width: 2 },

@@ -38,7 +38,7 @@ import { buddies } from '@/lib/companions';
 import { applyFormat } from '@/lib/richText';
 import { HEADING_MAX, hasReview, headingOf } from '@/lib/review';
 import { KIND_LABEL } from '@/lib/stats';
-import { KIND_COLORS, font, fonts, useTheme } from '@/lib/theme';
+import { bigNumber, font, fonts, KIND_COLORS, useTheme } from '@/lib/theme';
 import type { Theme } from '@/lib/theme';
 import { useSettings } from '@/settings/SettingsProvider';
 import { useDiary } from '@/store/DiaryStore';
@@ -678,7 +678,7 @@ const styles = StyleSheet.create({
   review: { minHeight: 120, lineHeight: 21 },
   heading: { fontFamily: fonts.uiBold, marginBottom: 8 },
   ratingRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  ratingValue: { fontFamily: fonts.display, fontSize: 36, width: 44, includeFontPadding: false },
+  ratingValue: { ...bigNumber, fontSize: 30, width: 48 },
   like: { alignItems: 'center', marginLeft: 'auto' },
   likeText: { fontFamily: fonts.uiSemibold, fontSize: 12 },
   more: { flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 12 },

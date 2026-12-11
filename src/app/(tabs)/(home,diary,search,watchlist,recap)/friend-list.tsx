@@ -8,7 +8,7 @@ import { Poster } from '@/components/Film';
 import { openTitle } from '@/components/title/Rows';
 import { friendListCache, friendLists } from '@/friends/friendsApi';
 import { useFriends } from '@/friends/FriendsProvider';
-import { font, fonts, useTheme } from '@/lib/theme';
+import { bigNumber, font, fonts, useTheme } from '@/lib/theme';
 import type { ListItem, UserList } from '@/lists/ListsProvider';
 import { useDiary } from '@/store/DiaryStore';
 import type { Title } from '@/store/types';
@@ -107,7 +107,7 @@ const styles = StyleSheet.create({
   desc: { fontSize: font.body, lineHeight: 21 },
   hint: { fontFamily: fonts.ui, fontSize: font.caption },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 8, borderBottomWidth: StyleSheet.hairlineWidth },
-  rank: { width: 30, fontFamily: fonts.display, fontSize: 26, textAlign: 'center' },
+  rank: { width: 30, ...bigNumber, fontSize: 20, textAlign: 'center' },
   rowTitle: { flex: 1, fontSize: font.body, fontWeight: '700' },
   seen: { fontFamily: fonts.uiSemibold, fontSize: 12 },
   cellTitle: { fontSize: font.footnote, fontWeight: '700', marginTop: 6 },

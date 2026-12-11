@@ -6,7 +6,7 @@ import { Image, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/AppText';
 import { CardBrand } from '@/components/BrandTitle';
 import type { ProfileStats } from '@/lib/profileStats';
-import { fonts } from '@/lib/theme';
+import { bigNumber, fonts } from '@/lib/theme';
 import type { Favourite } from '@/settings/SettingsProvider';
 import { CARD_TYPE, CardKicker } from '@/story/cardType';
 import { sharp } from '@/story/export';
@@ -105,7 +105,7 @@ const styles = StyleSheet.create({
   caption: { ...CARD_TYPE.label, letterSpacing: 2.4, marginTop: 8 },
   numbers: { flexDirection: 'row', alignSelf: 'stretch', justifyContent: 'space-between', marginTop: 18 },
   number: { alignItems: 'center', flex: 1 },
-  value: { fontFamily: fonts.display, fontSize: 36 },
+  value: { ...bigNumber, fontSize: 30 },
   label: { ...CARD_TYPE.label },
   line: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: 14, rowGap: 4, marginTop: 12 },
   fact: { ...CARD_TYPE.label, letterSpacing: 0.6 },

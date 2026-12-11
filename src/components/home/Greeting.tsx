@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
 
 import { Text } from '@/components/AppText';
-import { fonts } from '@/lib/theme';
+import { pageTitle } from '@/lib/theme';
 import type { Theme } from '@/lib/theme';
 import { useSettings } from '@/settings/SettingsProvider';
 
@@ -22,5 +22,5 @@ export function Greeting({ theme }: { theme: Theme }) {
 }
 
 const styles = StyleSheet.create({
-  hello: { fontFamily: fonts.display, fontSize: 38, lineHeight: 40, letterSpacing: 0.5, includeFontPadding: false, textTransform: 'uppercase' },
+  hello: { ...pageTitle },
 });

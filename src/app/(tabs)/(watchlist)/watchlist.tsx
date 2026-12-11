@@ -23,7 +23,7 @@ import { useConfirm, watchlistAsk } from '@/components/Confirm';
 import { useToast } from '@/components/Toast';
 import { formatRuntime } from '@/lib/dates';
 import { useQuickLog } from '@/lib/useQuickLog';
-import { KIND_COLORS, font, fonts, useTheme } from '@/lib/theme';
+import { font, fonts, KIND_COLORS, pageTitle, useTheme } from '@/lib/theme';
 import { useLists } from '@/lists/ListsProvider';
 import { useSettings } from '@/settings/SettingsProvider';
 import type { Theme } from '@/lib/theme';
@@ -135,7 +135,7 @@ export default function WatchlistScreen() {
       <View style={styles.headRow}>
         <View style={styles.titleBlock}>
           <Text maxFontSizeMultiplier={1.15} accessibilityRole="header" style={[styles.heading, { color: theme.text }]}>
-            WATCH<Text style={{ color: theme.accent }}>List</Text>
+            Watchlist
           </Text>
           <Text style={[styles.sub, { color: theme.textMuted }]} numberOfLines={1}>
             {queue.length ? `${queue.length} saved` : 'For later'}
@@ -382,7 +382,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1 },
   list: { paddingHorizontal: 16, gap: 18 },
   top: { gap: 12, marginBottom: 2 },
-  heading: { fontFamily: fonts.display, fontSize: font.marquee, lineHeight: 46, letterSpacing: 1, includeFontPadding: false },
+  heading: { ...pageTitle },
   // The gold word is a span a little taller than the line; the gap keeps it off the line below.
   titleBlock: { flex: 1, gap: 4 },
   sub: { fontFamily: fonts.ui, fontSize: font.footnote },

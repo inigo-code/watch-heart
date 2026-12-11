@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 
 import { Text } from '@/components/AppText';
-import { font, fonts } from '@/lib/theme';
+import { bigNumber, font, fonts } from '@/lib/theme';
 import type { Theme } from '@/lib/theme';
 
 /**
@@ -59,7 +59,7 @@ const styles = StyleSheet.create({
   wrap: { gap: 6 },
   empty: { fontFamily: fonts.ui, fontSize: font.footnote },
   summary: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 4 },
-  avg: { fontFamily: fonts.display, fontSize: 40, lineHeight: 42, includeFontPadding: false },
+  avg: { ...bigNumber, fontSize: 36, lineHeight: 42 },
   summaryText: { fontFamily: fonts.ui, fontSize: font.caption, lineHeight: 17 },
   bars: { flexDirection: 'row', alignItems: 'flex-end', gap: 4 },
   col: { flex: 1, alignItems: 'center', justifyContent: 'flex-end', gap: 3 },

@@ -9,7 +9,7 @@ import { trackable } from '@/api/episodes';
 import { aboutKnown, aboutTmdb, madeBy } from '@/api/tmdb';
 import type { TitleAbout } from '@/api/tmdb';
 import { PeopleRow, RowHead, TitleRow } from '@/components/title/Rows';
-import { font, fonts } from '@/lib/theme';
+import { bigNumber, font, fonts } from '@/lib/theme';
 import { easeNextLayout } from '@/lib/motion';
 import type { Theme } from '@/lib/theme';
 import { useSettings } from '@/settings/SettingsProvider';
@@ -225,7 +225,7 @@ const styles = StyleSheet.create({
   seasons: { gap: 12, paddingRight: 16 },
   season: { width: 96 },
   seasonPoster: { width: 96, height: 144, borderRadius: 6 },
-  seasonNo: { fontFamily: fonts.display, fontSize: 40 },
+  seasonNo: { ...bigNumber, fontSize: 30 },
   seasonName: { fontSize: font.footnote, fontWeight: '700', marginTop: 6 },
   seasonSub: { fontFamily: fonts.ui, fontSize: font.caption },
   credit: { fontFamily: fonts.ui, fontSize: font.caption, textAlign: 'center' },

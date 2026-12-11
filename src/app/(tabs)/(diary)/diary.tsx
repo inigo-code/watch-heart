@@ -23,7 +23,7 @@ import { hasReview } from '@/lib/review';
 import { useHaptic } from '@/lib/haptics';
 import { computeStats } from '@/lib/stats';
 import { useTracker } from '@/lib/useTracker';
-import { KIND_COLORS, font, fonts, shadow, useTheme } from '@/lib/theme';
+import { bigNumber, font, fonts, KIND_COLORS, pageTitle, shadow, useTheme } from '@/lib/theme';
 import type { Theme } from '@/lib/theme';
 import { useSettings } from '@/settings/SettingsProvider';
 import { useDiary } from '@/store/DiaryStore';
@@ -143,7 +143,7 @@ export default function DiaryScreen() {
   const header = (
     <View style={[styles.top, { paddingTop: insets.top + 10 }]}>
       <Text maxFontSizeMultiplier={1.15} style={[styles.heading, { color: theme.text }]} accessibilityRole="header">
-        YOUR <Text style={{ color: theme.accent }}>DIARY</Text>
+        Your diary
       </Text>
 
       {entries.length > 0 && (
@@ -471,7 +471,7 @@ function MarqueeStat({ theme, value, label }: { theme: ReturnType<typeof useThem
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   list: { paddingHorizontal: 16 },
-  heading: { fontFamily: fonts.display, fontSize: font.marquee, lineHeight: 46, letterSpacing: 1, includeFontPadding: false },
+  heading: { ...pageTitle },
   // The header sits above the list, so it carries the list's side padding itself.
   top: { gap: 12, paddingBottom: 6, paddingHorizontal: 16 },
   scroller: { flex: 1 },
@@ -484,7 +484,7 @@ const styles = StyleSheet.create({
   fill: { width: '100%', borderRadius: 4 },
   monthLetter: { fontFamily: fonts.uiSemibold, fontSize: 11, lineHeight: 14, textAlign: 'center' },
   marqueeStat: { flex: 1, alignItems: 'center' },
-  marqueeValue: { fontFamily: fonts.display, fontSize: 28, lineHeight: 30, includeFontPadding: false },
+  marqueeValue: { ...bigNumber, fontSize: 26, lineHeight: 31 },
   marqueeLabel: { fontFamily: fonts.uiSemibold, fontSize: 12 },
   marqueeRule: { width: 1, alignSelf: 'stretch' },
   search: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12, height: 44, borderRadius: 12 },

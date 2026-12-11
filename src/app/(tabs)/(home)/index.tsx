@@ -19,6 +19,7 @@ import { Greeting } from '@/components/home/Greeting';
 import { PeopleRow } from '@/components/home/PeopleRow';
 import { NotifyInvite } from '@/components/home/NotifyInvite';
 import { OfflineNote } from '@/components/home/OfflineNote';
+import { UpNextHero } from '@/components/home/UpNextHero';
 import { WeekStrip } from '@/components/home/WeekStrip';
 import { RegionalRows } from '@/components/home/RegionalRows';
 import { browse } from '@/components/discover/browse';
@@ -115,6 +116,9 @@ export default function HomeScreen() {
   const seen = (t: Title) => viewingsOf(t.source, t.sourceId).length > 0;
   const up = continueWatching(watchlist, today());
   const continuing = [...up.ongoing, ...up.oldFriends].slice(0, 10);
+  // The hero is the show you're in the middle of (Poster and print); the rest stay in the Watching row.
+  const hero = continuing.find((w) => nextUp(w.track!)) ?? null;
+  const others = hero ? continuing.filter((w) => w.id !== hero.id) : continuing;
   const trendingTitles = !key ? [] : trending;
   const forYouTitles = !key ? [] : picks?.seeds === seedKey ? picks.titles : null;
   // Without a TMDB key nothing is asked for, so the row counts as loaded with nothing in it.
@@ -133,18 +137,20 @@ export default function HomeScreen() {
 
       {offline && <OfflineNote theme={theme} />}
 
-      <WeekStrip entries={entries} theme={theme} />
+      {hero && <UpNextHero item={hero} theme={theme} />}
+
+      <WeekStrip entries={entries} theme={theme} showLog={!hero} />
 
       <NotifyInvite />
 
       {nights[0] && <MovieNightCard night={nights[0]} theme={theme} showTitle />}
 
-      {continuing.length > 0 && (
+      {others.length > 0 && (
         <View style={styles.block}>
           <RowHead title="Watching" theme={theme} more="All" onMore={() => router.navigate({ pathname: '/watchlist', params: { view: 'watching' } })} />
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={rail.edge} contentContainerStyle={styles.resumeRow}>
-            {continuing.map((w) => (
-              <ResumeCard key={w.id} item={w} theme={theme} wide={continuing.length === 1} />
+            {others.map((w) => (
+              <ResumeCard key={w.id} item={w} theme={theme} wide={others.length === 1} />
             ))}
           </ScrollView>
         </View>

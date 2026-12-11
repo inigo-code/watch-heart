@@ -14,7 +14,7 @@ import { Segmented } from '@/components/SettingsUI';
 import { formatRuntime, monthKey, monthName, today } from '@/lib/dates';
 import { computeStats } from '@/lib/stats';
 import type { Stats } from '@/lib/stats';
-import { KIND_COLORS, font, fonts, useTheme } from '@/lib/theme';
+import { bigNumber, font, fonts, KIND_COLORS, pageTitle, useTheme } from '@/lib/theme';
 import type { Theme } from '@/lib/theme';
 import { useSettings } from '@/settings/SettingsProvider';
 import { useDiary } from '@/store/DiaryStore';
@@ -67,7 +67,7 @@ export default function RecapScreen() {
     <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + 10, paddingBottom: insets.bottom + 32 }]}>
       <View style={styles.titleBlock}>
         <Text maxFontSizeMultiplier={1.15} style={[styles.heading, { color: theme.text }]}>
-          THE <Text style={{ color: theme.accent }}>RECAP</Text>
+          Recap
         </Text>
         <Text style={[styles.sub, { color: theme.textMuted }]}>Your month or year, as a story</Text>
       </View>
@@ -204,7 +204,7 @@ function Numbers({ theme, stats }: { theme: Theme; stats: Stats }) {
 
 const styles = StyleSheet.create({
   content: { paddingHorizontal: 16, gap: 18 },
-  heading: { fontFamily: fonts.display, fontSize: font.marquee, lineHeight: 46, letterSpacing: 1, includeFontPadding: false },
+  heading: { ...pageTitle },
   // The gold word is a span a little taller than the line; the gap keeps it off the line below.
   titleBlock: { gap: 4 },
   sub: { fontFamily: fonts.ui, fontSize: font.footnote },
@@ -216,7 +216,7 @@ const styles = StyleSheet.create({
   numbers: { gap: 10 },
   tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   tile: { width: '31.5%', flexGrow: 1, borderWidth: 1, borderRadius: 10, paddingVertical: 10, alignItems: 'center' },
-  tileValue: { fontFamily: fonts.display, fontSize: 28, lineHeight: 30, includeFontPadding: false },
+  tileValue: { ...bigNumber, fontSize: 28, lineHeight: 34 },
   tileLabel: { fontFamily: fonts.uiSemibold, fontSize: 12 },
   mix: { flexDirection: 'row', height: 10, borderRadius: 5, overflow: 'hidden', gap: 2 },
   mixLegend: { flexDirection: 'row', justifyContent: 'space-between' },

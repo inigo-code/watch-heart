@@ -25,7 +25,7 @@ import { useSocial } from '@/friends/useSocial';
 import { friendlyDate } from '@/lib/dates';
 import { easeNextLayout } from '@/lib/motion';
 import { viewingRating, watchedLabel } from '@/lib/watched';
-import { font, fonts, useTheme } from '@/lib/theme';
+import { bigNumber, font, fonts, useTheme } from '@/lib/theme';
 import type { Theme } from '@/lib/theme';
 import type { UserList } from '@/lists/ListsProvider';
 import type { Title } from '@/store/types';
@@ -366,7 +366,7 @@ const styles = StyleSheet.create({
   bio: { fontSize: font.body, lineHeight: 22, textAlign: 'center' },
   stats: { flexDirection: 'row', gap: 8 },
   stat: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 2, borderWidth: 1, borderRadius: 12, paddingVertical: 12, paddingHorizontal: 4 },
-  statValue: { fontFamily: fonts.display, fontSize: 30, lineHeight: 34 },
+  statValue: { ...bigNumber, fontSize: 28, lineHeight: 34 },
   statSmall: { fontSize: 22 },
   statLabel: { fontSize: font.caption, fontWeight: '600' },
   favourites: { gap: 10 },

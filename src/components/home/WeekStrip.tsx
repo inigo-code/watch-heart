@@ -5,7 +5,7 @@ import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native'
 
 import { Text } from '@/components/AppText';
 import { CineIcon } from '@/components/CineIcon';
-import { Poster, Sprockets, Stars } from '@/components/Film';
+import { Poster, Stars } from '@/components/Film';
 import { Rise, Tap } from '@/components/Motion';
 import { SectionLabel } from '@/components/SectionLabel';
 import { dayParts, friendlyDate, isoDate, monthKey, parseIso, today } from '@/lib/dates';
@@ -15,12 +15,7 @@ import { font, fonts } from '@/lib/theme';
 import type { Theme } from '@/lib/theme';
 import type { Entry } from '@/store/types';
 
-const GAP = 5;
-// The strip's own margin inside its edges, either side of the frames.
-const INSET = 8;
-// The day names and empty frames on the strip, which is always dark.
-const ON_STRIP = 'rgba(244,239,230,0.6)';
-const EMPTY_FRAME = 'rgba(244,239,230,0.07)';
+const GAP = 6;
 const TRAY = 72;
 
 /** Monday to Sunday of the week holding this day. */
@@ -31,14 +26,14 @@ function weekOf(day: string) {
 }
 
 /**
- * The top of Home: your week as a strip of film, one frame a day with the poster of what you watched and
- * today's frame lit, like a month in the Diary. A glance at your own viewing, then the one thing this app
- * is for: logging what you watched.
+ * Your week on Home: a plain row of seven days, each with the poster of what you watched and today ringed in
+ * gold. A glance at your own viewing, then the one thing this app is for: logging what you watched. The button
+ * is gold unless the hero above already has the gold button (`showLog` false), and then it is a plain one.
  */
-export function WeekStrip({ entries, theme }: { entries: Entry[]; theme: Theme }) {
+export function WeekStrip({ entries, theme, showLog = true }: { entries: Entry[]; theme: Theme; showLog?: boolean }) {
   const { width } = useWindowDimensions();
   const now = today();
-  const tile = (width - 32 - INSET * 2 - GAP * 6) / 7;
+  const tile = (width - 32 - GAP * 6) / 7;
   const month = entries.filter((e) => !e.undated && monthKey(e.watchedOn) === monthKey(now));
   const stats = computeStats(month);
   const hours = Math.round(stats.minutes / 60);
@@ -60,9 +55,7 @@ export function WeekStrip({ entries, theme }: { entries: Entry[]; theme: Theme }
           </Tap>
         )}
       </View>
-      <View style={[styles.strip, { backgroundColor: theme.dark ? '#000000' : theme.text }]}>
-        <Sprockets color={theme.dark ? theme.border : theme.bg} count={16} hole={5} />
-        <View style={styles.week}>
+      <View style={styles.week}>
           {weekOf(now).map((day) => {
             const that = entries.filter((e) => !e.undated && e.watchedOn === day);
             const shown = that.find((e) => e.posterUrl) ?? that[0];
@@ -80,15 +73,14 @@ export function WeekStrip({ entries, theme }: { entries: Entry[]; theme: Theme }
                 accessibilityState={that.length > 1 ? { expanded: open === day } : undefined}
                 style={{ width: tile, opacity: future ? 0.4 : 1 }}
               >
-                {/* Printed on the film's edge, like the reel's lettering in the Diary. */}
-                <Text numberOfLines={1} maxFontSizeMultiplier={1.1} style={[styles.dayName, { color: isToday ? theme.accentOnDark : ON_STRIP }]}>
-                  {dayParts(day).weekday.toUpperCase()}
+                <Text numberOfLines={1} maxFontSizeMultiplier={1.2} style={[styles.dayName, { color: isToday ? theme.text : theme.textMuted }]}>
+                  {dayParts(day).weekday}
                 </Text>
-                <View style={[styles.frame, { width: tile, height: tile * 1.5, backgroundColor: EMPTY_FRAME, borderColor: lit ? theme.accentOnDark : 'transparent' }]}>
+                <View style={[styles.frame, { width: tile, height: tile * 1.5, backgroundColor: theme.card, borderColor: lit ? theme.accent : shown ? 'transparent' : theme.border }]}>
                   {shown ? (
-                    <Poster uri={shown.posterUrl} title={shown.title} width={tile - 3} theme={theme} radius={2} />
+                    <Poster uri={shown.posterUrl} title={shown.title} width={tile - 4} theme={theme} radius={4} />
                   ) : isToday ? (
-                    <Ionicons name="add" size={20} color={theme.accentOnDark} />
+                    <Ionicons name="add" size={20} color={theme.accent} />
                   ) : null}
                   {that.length > 1 && (
                     <View style={[styles.more, { backgroundColor: theme.accentOnDark }]}>
@@ -99,8 +91,6 @@ export function WeekStrip({ entries, theme }: { entries: Entry[]; theme: Theme }
               </Tap>
             );
           })}
-        </View>
-        <Sprockets color={theme.dark ? theme.border : theme.bg} count={16} hole={5} />
       </View>
       {open && tray.length > 1 && (
         <View style={[styles.tray, { backgroundColor: theme.card, borderColor: theme.border }]}>
@@ -125,9 +115,14 @@ export function WeekStrip({ entries, theme }: { entries: Entry[]; theme: Theme }
           </ScrollView>
         </View>
       )}
-      <Tap onPress={() => router.navigate('/search')} accessibilityRole="button" style={[styles.log, { backgroundColor: theme.accent }]}>
-        <CineIcon name="log" size={22} color={theme.accentText} />
-        <Text style={[styles.logText, { color: theme.accentText }]}>Log what you watched</Text>
+      {/* With a show in progress the hero's button is the gold one; logging anything else stays one tap away. */}
+      <Tap
+        onPress={() => router.navigate('/search')}
+        accessibilityRole="button"
+        style={[styles.log, showLog ? { backgroundColor: theme.accent } : { backgroundColor: theme.card, borderWidth: 1, borderColor: theme.border }]}
+      >
+        <CineIcon name="log" size={22} color={showLog ? theme.accentText : theme.text} />
+        <Text style={[styles.logText, { color: showLog ? theme.accentText : theme.text }]}>Log what you watched</Text>
       </Tap>
     </Rise>
   );
@@ -137,18 +132,17 @@ const styles = StyleSheet.create({
   wrap: { gap: 10 },
   head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   month: { fontSize: font.footnote, fontWeight: '600' },
-  strip: { borderRadius: 4, paddingVertical: 6, gap: 6 },
-  week: { flexDirection: 'row', gap: GAP, paddingHorizontal: INSET },
-  dayName: { fontFamily: fonts.ticketBold, fontSize: 10, letterSpacing: 1, textAlign: 'center', marginBottom: 4 },
+  week: { flexDirection: 'row', gap: GAP },
+  dayName: { fontFamily: fonts.uiSemibold, fontSize: 12, textAlign: 'center', marginBottom: 6 },
   tray: { borderWidth: 1, borderRadius: 12, padding: 12, gap: 10 },
   trayHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   trayDay: { fontSize: font.footnote, fontWeight: '700' },
   trayRow: { gap: 12, paddingRight: 4 },
   trayItem: { width: TRAY, gap: 4 },
   trayTitle: { fontSize: font.caption, fontWeight: '600' },
-  frame: { borderWidth: 1.5, borderRadius: 3, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
+  frame: { borderWidth: 2, borderRadius: 6, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
   more: { position: 'absolute', top: 2, right: 2, minWidth: 16, height: 16, borderRadius: 8, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 3 },
   moreText: { fontFamily: fonts.uiSemibold, fontSize: 12, lineHeight: 15 },
   log: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, height: 52, borderRadius: 26, marginTop: 4 },
-  logText: { fontFamily: fonts.uiSemibold, fontSize: font.footnote },
+  logText: { fontFamily: fonts.uiBold, fontSize: font.body },
 });

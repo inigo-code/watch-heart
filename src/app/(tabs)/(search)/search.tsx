@@ -20,7 +20,7 @@ import { useToast } from '@/components/Toast';
 import { DATA_SOURCES } from '@/lib/app';
 import { today } from '@/lib/dates';
 import { searchHint } from '@/lib/searchHint';
-import { font, fonts, useTheme } from '@/lib/theme';
+import { font, fonts, pageTitle, useTheme } from '@/lib/theme';
 import { useSettings } from '@/settings/SettingsProvider';
 import { useDiary } from '@/store/DiaryStore';
 import type { MediaKind, Title } from '@/store/types';
@@ -131,7 +131,7 @@ export default function SearchScreen() {
     <View style={[styles.screen, { paddingTop: insets.top + 10 }]}>
       <View style={styles.top}>
         <Text maxFontSizeMultiplier={1.15} style={[styles.heading, { color: theme.text }]}>
-          WHAT DID YOU <Text style={{ color: theme.accent }}>WATCH?</Text>
+          What did you watch?
         </Text>
         <View style={[styles.search, { backgroundColor: theme.chip }]}>
           <Ionicons name="search" size={18} color={theme.textMuted} />
@@ -311,7 +311,7 @@ function NeedsKey({ theme, kind, onManual }: { theme: ReturnType<typeof useTheme
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   top: { paddingHorizontal: 16, gap: 12, paddingBottom: 8 },
-  heading: { fontFamily: fonts.display, fontSize: font.marquee, lineHeight: 46, letterSpacing: 1, includeFontPadding: false },
+  heading: { ...pageTitle },
   kinds: { flexDirection: 'row', borderWidth: 1, borderRadius: 10, padding: 3, gap: 3 },
   kind: { flex: 1, minHeight: 36, borderRadius: 7, alignItems: 'center', justifyContent: 'center' },
   kindText: { fontFamily: fonts.uiSemibold, fontSize: font.footnote },

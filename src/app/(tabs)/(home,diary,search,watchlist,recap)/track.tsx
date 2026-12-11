@@ -19,7 +19,7 @@ import { useToast } from '@/components/Toast';
 import { daysAgo, friendlyDate, isoDate, onDate, parseIso, today } from '@/lib/dates';
 import { UNKNOWN_DAY, airedKeys, counts, epKey, nextAiring, nextUp, seasonAired, withInfo } from '@/lib/tracking';
 import type { Day } from '@/lib/tracking';
-import { font, fonts, useTheme } from '@/lib/theme';
+import { bigNumber, font, fonts, useTheme } from '@/lib/theme';
 import type { Theme } from '@/lib/theme';
 import { useTracker } from '@/lib/useTracker';
 import { useSettings } from '@/settings/SettingsProvider';
@@ -529,7 +529,7 @@ const styles = StyleSheet.create({
   seasonAllText: { flexShrink: 1, textAlign: 'center', fontFamily: fonts.uiSemibold, fontSize: font.footnote },
   episodes: { borderWidth: StyleSheet.hairlineWidth, borderRadius: 14, overflow: 'hidden' },
   episode: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 64, paddingVertical: 10, paddingHorizontal: 12 },
-  epNum: { fontFamily: fonts.display, fontSize: 26, width: 32, textAlign: 'center' },
+  epNum: { ...bigNumber, fontSize: 20, width: 32, textAlign: 'center' },
   epName: { fontSize: font.body, fontWeight: '600' },
   epMeta: { fontFamily: fonts.ui, fontSize: font.caption, marginTop: 2 },
   epRating: { flexDirection: 'row', alignItems: 'center', gap: 3 },

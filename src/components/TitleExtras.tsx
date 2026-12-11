@@ -13,7 +13,7 @@ import type { Provider } from '@/api/tmdb';
 import { inCountry } from '@/lib/discover';
 import { loadTitleScores, scoresId, setScoreDefaults } from '@/lib/titleScores';
 import type { TitleScores } from '@/lib/titleScores';
-import { font, fonts } from '@/lib/theme';
+import { bigNumber, font, fonts } from '@/lib/theme';
 import type { Theme } from '@/lib/theme';
 import { openOnService } from '@/lib/watchLinks';
 import { useSettings } from '@/settings/SettingsProvider';
@@ -202,7 +202,7 @@ const styles = StyleSheet.create({
   score: { flexGrow: 1, flexBasis: 96, maxWidth: '50%', borderWidth: StyleSheet.hairlineWidth, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10 },
   scoreHead: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   scoreLabel: { flexShrink: 1, fontFamily: fonts.uiSemibold, fontSize: 12 },
-  scoreValue: { fontFamily: fonts.display, fontSize: 28, lineHeight: 32, includeFontPadding: false },
+  scoreValue: { ...bigNumber, fontSize: 24, lineHeight: 30 },
   scoreOutOf: { fontFamily: fonts.ui, fontSize: 12 },
   bar: { height: 4, borderRadius: 2, overflow: 'hidden', marginTop: 6, marginBottom: 6 },
   barFill: { height: '100%', borderRadius: 2 },

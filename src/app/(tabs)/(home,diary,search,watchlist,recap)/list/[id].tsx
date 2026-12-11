@@ -17,7 +17,7 @@ import { TitlePicker } from '@/components/TitlePicker';
 import { useConfirm } from '@/components/Confirm';
 import { useToast } from '@/components/Toast';
 import { KIND_LABEL } from '@/lib/stats';
-import { font, fonts, useTheme } from '@/lib/theme';
+import { bigNumber, font, fonts, useTheme } from '@/lib/theme';
 import { useLists } from '@/lists/ListsProvider';
 import type { ListItem } from '@/lists/ListsProvider';
 import { sameTitle, useDiary } from '@/store/DiaryStore';
@@ -304,7 +304,7 @@ const styles = StyleSheet.create({
   share: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 34, borderRadius: 17, paddingHorizontal: 14 },
   shareText: { fontFamily: fonts.uiSemibold, fontSize: font.caption },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1, borderRadius: 12, padding: 10 },
-  rank: { fontFamily: fonts.display, fontSize: 28, width: 30, textAlign: 'center' },
+  rank: { ...bigNumber, fontSize: 20, width: 30, textAlign: 'center' },
   itemTitle: { fontSize: font.body, fontWeight: '700' },
   meta: { fontFamily: fonts.ui, fontSize: font.caption, marginTop: 2 },
   tools: { flexDirection: 'row', gap: 6 },
