@@ -34,5 +34,7 @@ colour blocks, 28–36 Light and soft.
 | --- | --- |
 | The numbered board | `board.html` (open it in the Browser pane: `file:///C:/Users/Inigo/Desktop/Projects/Heart%20Apps/Watch%20Heart/design/board.html`), `board.png` (not in git) |
 | Builds the board | `make_board.py` (`python -I design/make_board.py`) |
+| Inigo's picks, the traits table, the look's name (Poster and print), what it breaks, the six decisions | `look.md` |
+| Watch Heart's screens in the look | `fresh/A.html` (open: `file:///C:/Users/Inigo/Desktop/Projects/Heart%20Apps/Watch%20Heart/design/fresh/A.html`), `fresh/A.png`; built by `python -I design/fresh/make_A.py` with `fresh/A.css`, the app's own fonts and icons, and posters cut from `store/make/screens` into `fresh/art/` |
 | Every reference gathered, with its source | `references/references.json`, `references/dribbble.tsv`, `references/play-shots.json`, `references/play-search.json` (Play search results with icons, for the icon step) |
 | The pictures (other designers' work, reference only, not in git) | `references/img/`, downloaded again by `python -I design/references/fetch.py` |

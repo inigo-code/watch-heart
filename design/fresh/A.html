@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch Heart: Poster and print</title>
+<style>@font-face { font-family: 'Sans'; src: url(fonts/InstrumentSans_400Regular.ttf); font-weight: 400; }
+@font-face { font-family: 'Sans'; src: url(fonts/InstrumentSans_500Medium.ttf); font-weight: 500; }
+@font-face { font-family: 'Sans'; src: url(fonts/InstrumentSans_600SemiBold.ttf); font-weight: 600; }
+@font-face { font-family: 'Sans'; src: url(fonts/InstrumentSans_700Bold.ttf); font-weight: 700; }
+@font-face { font-family: 'Serif'; src: url(fonts/InstrumentSerif-Regular.ttf); font-style: normal; }
+@font-face { font-family: 'Serif'; src: url(fonts/InstrumentSerif-Italic.ttf); font-style: italic; }
+@font-face { font-family: 'Bebas'; src: url(fonts/BebasNeue_400Regular.ttf); }
+
+/* Poster and print tokens */
+.dark {
+  --bg: #100E0C; --card: #1B1815; --raised: #25211D; --line: #2E2924;
+  --ink: #F4EEE4; --muted: #A69C90; --faint: #6E655B;
+  --gold: #F5B53D; --on-gold: #1A1206; --gold-text: #F5B53D;
+  --like: #FF4D6D;
+  --paper: #F3EDE2; --paper-ink: #2A2118; --paper-soft: #6B5D4D; --paper-deep: #8A5C00;
+}
+.light {
+  --bg: #F3EDE2; --card: #FBF7F0; --raised: #E9E1D3; --line: #DDD3C3;
+  --ink: #16120E; --muted: #6B6156; --faint: #9A8F82;
+  --gold: #F5B53D; --on-gold: #1A1206; --gold-text: #8A5C00;
+  --like: #E0244A;
+  --paper: #FFFDF8; --paper-ink: #2A2118; --paper-soft: #6B5D4D; --paper-deep: #8A5C00;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #E7E1D6; color: #16120E; font-family: 'Sans', sans-serif; padding: 48px 40px 80px; }
+.board-head { max-width: 1500px; margin: 0 auto 36px; }
+.board-head h1 { font-size: 34px; letter-spacing: -0.02em; }
+.board-head p { max-width: 980px; margin-top: 10px; font-size: 16px; line-height: 1.5; color: #4A4036; }
+.board { max-width: 1500px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 280px); gap: 36px 24px; justify-content: space-between; }
+.slot { width: 280px; }
+.label { margin-top: 14px; font-weight: 700; font-size: 15px; }
+.note { margin-top: 4px; font-size: 13px; line-height: 1.45; color: #5A4F44; }
+
+/* The phone: 390 x 844 drawn at 0.718 scale = 280 x 606 */
+.phone { width: 390px; height: 844px; transform: scale(0.718); transform-origin: 0 0; margin-bottom: -238px; margin-right: -110px;
+  border-radius: 44px; overflow: hidden; position: relative; background: var(--bg); color: var(--ink);
+  box-shadow: 0 0 0 8px #0d0b09, 0 24px 50px rgba(30,20,10,.28); font-size: 15px; }
+.light.phone { box-shadow: 0 0 0 8px #0d0b09, 0 24px 50px rgba(30,20,10,.18); }
+
+.status { height: 44px; display: flex; justify-content: space-between; align-items: center; padding: 0 28px 0 32px; font-weight: 600; font-size: 14px; position: relative; z-index: 3; }
+.status .sys { font-size: 10px; letter-spacing: 3px; }
+.pad { padding-left: 20px; padding-right: 20px; }
+.row { display: flex; align-items: center; }
+.row.end { align-items: flex-end; }
+.between { justify-content: space-between; }
+.center { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.row.center { flex-direction: row; justify-content: center; }
+.grow { flex: 1; min-width: 0; }
+.gap8 { gap: 8px; } .gap10 { gap: 10px; } .gap12 { gap: 12px; } .gap14 { gap: 14px; } .gap16 { gap: 16px; } .gap24 { gap: 24px; }
+.mt4 { margin-top: 4px; } .mt6 { margin-top: 6px; } .mt8 { margin-top: 8px; } .mt10 { margin-top: 10px; } .mt12 { margin-top: 12px; }
+.mt14 { margin-top: 14px; } .mt16 { margin-top: 16px; } .mt18 { margin-top: 18px; } .mt20 { margin-top: 20px; } .mt24 { margin-top: 24px; }
+.mb6 { margin-bottom: 6px; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; } .tiny { font-size: 11px; }
+svg { display: block; flex: none; }
+
+h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; }
+h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
+.t20 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
+.hdr { font-size: 17px; font-weight: 700; }
+.greet { margin: 6px 0 14px; }
+
+.top-row { display: flex; justify-content: space-between; align-items: center; height: 44px; }
+.wordmark { display: flex; align-items: center; gap: 8px; }
+.wordmark img { width: 26px; height: 26px; }
+.wordmark b { font-family: 'Bebas'; font-weight: 400; font-size: 25px; letter-spacing: .02em; color: var(--gold-text); padding-top: 3px; }
+.avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--gold); color: var(--on-gold); font-weight: 700; display: grid; place-items: center; font-size: 14px; }
+
+/* The big picture */
+.hero { position: relative; height: 250px; overflow: hidden; }
+.hero.tall { height: 400px; }
+.hero.mid { height: 330px; }
+.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero .status { position: absolute; top: 0; left: 0; right: 0; color: #fff; }
+.scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,8,6,.35) 0%, rgba(10,8,6,0) 28%, rgba(10,8,6,0) 45%, rgba(10,8,6,.88) 100%); }
+.on-pic { position: absolute; left: 20px; right: 20px; bottom: 16px; color: #fff; display: flex; flex-direction: column; gap: 2px; }
+.on-pic.row { flex-direction: row; }
+.kicker { font-size: 13px; font-weight: 600; color: rgba(255,255,255,.86); }
+.poster-title { font-family: 'Bebas'; font-weight: 400; font-size: 44px; line-height: .9; letter-spacing: .01em; color: #fff; padding-top: 4px; }
+.poster-title.big { font-size: 58px; }
+.poster-title.huge { font-size: 60px; }
+.pic-buttons { position: absolute; top: 50px; left: 16px; right: 16px; display: flex; justify-content: space-between; z-index: 3; }
+.disc { width: 40px; height: 40px; border-radius: 50%; background: rgba(16,14,12,.55); color: #fff; display: grid; place-items: center; backdrop-filter: blur(6px); }
+
+.band { position: relative; height: 170px; margin-top: 18px; overflow: hidden; }
+.band > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.band.small-band { height: 150px; margin-left: 20px; margin-right: 20px; border-radius: 18px; }
+
+/* Controls */
+.btn { height: 52px; border-radius: 26px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 16px; padding: 0 22px; white-space: nowrap; }
+.btn.gold { background: var(--gold); color: var(--on-gold); }
+.btn.dark { background: #16120E; color: #F4EEE4; height: 46px; font-size: 15px; padding: 0 18px; }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+.btn.sm { height: 40px; font-size: 14px; padding: 0 16px; }
+.btn.wide { width: 100%; }
+.round { width: 52px; height: 52px; border-radius: 50%; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); display: grid; place-items: center; flex: none; color: var(--ink); }
+.round.on-gold { color: var(--gold-text); }
+.round.like-ring { color: var(--like); }
+.chip { height: 36px; padding: 0 14px; border-radius: 18px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; white-space: nowrap; color: var(--ink); }
+.chip.on { background: var(--ink); color: var(--bg); box-shadow: none; }
+.chip em { font-style: normal; opacity: .6; }
+.pill { height: 36px; padding: 0 16px; border-radius: 18px; display: inline-flex; align-items: center; font-weight: 700; font-size: 14px; }
+.pill.glass { background: rgba(255,255,255,.18); color: #fff; backdrop-filter: blur(6px); }
+.pill.quiet { background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+.stars { display: inline-flex; gap: 1px; color: var(--gold-text); }
+.gold-text { color: var(--gold-text); }
+.bigstars { display: inline-flex; gap: 4px; }
+.like { color: var(--like); display: inline-flex; }
+
+.progress { height: 6px; border-radius: 3px; background: var(--raised); overflow: hidden; margin-top: 14px; }
+.progress i { display: block; height: 100%; background: var(--gold); border-radius: 3px; }
+.hero + .pad .progress { margin-top: 14px; }
+
+/* Home */
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px; }
+.day { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.day img, .day i { width: 100%; aspect-ratio: 2/3; border-radius: 6px; object-fit: cover; display: block; }
+.day i { background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+.day.today span { color: var(--ink); }
+.day.today img { box-shadow: 0 0 0 2px var(--gold); }
+.posters { display: flex; gap: 10px; margin-top: 10px; }
+.posters img { width: 112px; height: 168px; border-radius: 10px; object-fit: cover; }
+
+/* Diary */
+.numbers { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 14px; }
+.numbers div { display: flex; flex-direction: column; }
+.numbers b { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.numbers span { font-size: 12px; color: var(--muted); }
+.entry { display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: flex-start; }
+.entry .date { width: 30px; display: flex; flex-direction: column; align-items: center; flex: none; padding-top: 2px; }
+.entry .date span { font-size: 11px; font-weight: 600; color: var(--muted); }
+.entry .date b { font-size: 22px; font-weight: 700; line-height: 1.1; }
+.thumb { width: 46px; height: 69px; border-radius: 6px; object-fit: cover; flex: none; }
+.entry .t { font-size: 16px; line-height: 1.25; }
+.entry .t b { font-weight: 700; }
+.meta { margin-top: 5px; }
+.kind { font-size: 12px; font-weight: 600; color: var(--muted); }
+.words { font-family: 'Serif'; font-size: 17px; line-height: 1.3; margin-top: 6px; color: var(--ink); }
+.fab { position: absolute; right: 20px; bottom: 100px; width: 60px; height: 60px; border-radius: 50%; background: var(--gold); color: var(--on-gold); display: grid; place-items: center; box-shadow: 0 8px 20px rgba(0,0,0,.35); }
+
+/* Programme note: the paper slip */
+.slip { background: var(--paper); color: var(--paper-ink); border-radius: 4px 4px 14px 14px; padding: 14px 16px 16px; position: relative;
+  box-shadow: 0 1px 0 rgba(0,0,0,.08), 0 10px 24px rgba(0,0,0,.22); }
+.light .slip { box-shadow: 0 0 0 1px var(--line), 0 8px 18px rgba(60,40,20,.10); }
+.slip::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px; border-radius: 4px 4px 0 0; background: var(--gold); }
+.slip-head { font-size: 12px; font-weight: 700; color: var(--paper-soft); }
+.slip-words { font-family: 'Serif'; font-size: 21px; line-height: 1.25; margin-top: 6px; }
+.slip .deep .stars, .deep { color: var(--paper-deep); }
+.slip-foot { margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(42,33,24,.25); font-size: 13px; font-weight: 600; color: var(--paper-soft); }
+.like-deep { color: #D11F45; }
+.caret { display: inline-block; width: 2px; height: 22px; background: var(--paper-ink); vertical-align: -4px; margin-left: 2px; }
+
+/* Title page */
+.hist { display: flex; align-items: flex-end; gap: 3px; height: 64px; margin-top: 8px; width: 200px; }
+.hist i { flex: 1; background: var(--raised); border-radius: 2px 2px 0 0; }
+.hist i.mine { background: var(--gold); }
+.scores { display: flex; gap: 10px; }
+.scores div { width: 70px; height: 74px; border-radius: 14px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.scores b { font-size: 24px; font-weight: 700; }
+.scores span { font-size: 11px; color: var(--muted); font-weight: 600; }
+
+/* Log */
+.poster-lg { width: 168px; height: 252px; border-radius: 10px; object-fit: cover; box-shadow: 0 14px 30px rgba(0,0,0,.45); }
+.dock { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 20px 30px; background: linear-gradient(180deg, rgba(16,14,12,0), var(--bg) 30%); }
+.dock.col { display: flex; flex-direction: column; gap: 10px; }
+.stack { position: relative; height: 430px; margin-top: 8px; display: flex; justify-content: center; }
+.poster-lg.lifted { width: 200px; height: 300px; position: absolute; top: 4px; transform: rotate(-3deg); z-index: 1; box-shadow: 0 24px 40px rgba(0,0,0,.55); }
+.slip.slid { position: absolute; top: 236px; left: 34px; right: 34px; z-index: 2; transform: rotate(1.2deg); }
+
+/* Watchlist */
+.block { background: var(--gold); border-radius: 22px; padding: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ink { color: #1A1206; } .ink-soft { color: #4A3511; margin-top: 2px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 10px; }
+.cell img { width: 100%; aspect-ratio: 2/3; border-radius: 10px; object-fit: cover; display: block; }
+.cell b { display: block; font-size: 13px; margin-top: 6px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cell span { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Episodes */
+.eps { border-top: 1px solid var(--line); }
+.ep { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.ep .n { width: 26px; font-size: 22px; font-weight: 700; color: var(--muted); text-align: center; }
+.ep b { display: block; font-size: 15px; }
+.ep span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.ep.next .n { color: var(--gold-text); }
+.ep.next span { color: var(--gold-text); font-weight: 600; }
+.tick { width: 30px; height: 30px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--line); display: grid; place-items: center; flex: none; }
+.tick svg { width: 18px; height: 18px; }
+.tick.on { background: var(--gold); color: var(--on-gold); box-shadow: none; }
+
+/* Recap */
+.bignum { display: flex; align-items: baseline; gap: 10px; }
+.bignum b { font-size: 76px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
+.bignum span { font-size: 17px; color: var(--muted); font-weight: 600; }
+.mini { display: flex; flex-direction: column; }
+.mini b { font-size: 22px; font-weight: 700; }
+.mini span { font-size: 12px; color: var(--muted); }
+.rhist { display: flex; align-items: flex-end; gap: 6px; height: 128px; margin: 12px 0 8px; }
+.rhist .col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.rhist i { width: 100%; background: var(--raised); border-radius: 4px 4px 0 0; display: block; }
+.rhist i.mine { background: var(--gold); }
+.rhist span { font-size: 11px; color: var(--muted); height: 13px; }
+
+/* Tab bar: Watch Heart's own icons */
+.tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: 84px; padding: 8px 6px 0; background: var(--bg); border-top: 1px solid var(--line); display: flex; z-index: 5; }
+.tab { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: var(--faint); }
+.tab.on { color: var(--gold-text); }
+
+/* fixes after the first render */
+.on-pic .kicker, .on-pic .poster-title { display: block; }
+.on-pic.row > div:first-child { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.fab { bottom: 104px; }
+.tag { align-self: flex-start; background: var(--gold); color: var(--on-gold); font-size: 12px; font-weight: 700; height: 24px; line-height: 24px; padding: 0 10px; border-radius: 12px; margin-bottom: 6px; }
+</style></head><body>
+<header class="board-head">
+  <h1>Watch Heart in “Poster and print”</h1>
+  <p>From Inigo’s 26 picks: big bold titles, one big picture leading each screen, dark by default with a full cream Paper look, one loud gold for what you press, pills, warm grounds. Watch Heart’s own: posters and programme notes (your words in serif on a cream slip), no tickets or film strips, no mascot. Demo diary; posters and stills from the app’s own store screens.</p>
+</header>
+<main class="board"><div class="slot"><div class="phone dark"><div class="status"><span>9:41</span><span class="sys">▴ ◖ ▮</span></div>
+<div class="pad top-row"><div class="wordmark"><img src="art/logo.png"><b>WATCH HEART</b></div><div class="row gap12 muted"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.25"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><path d="M15.5 5.6a3.2 3.2 0 0 1 0 5.8M17.5 14.3c1.8.7 3 2.3 3.5 4.7"/></svg><div class="avatar">M</div></div></div>
+<h1 class="pad greet">Good evening, Maya</h1>
+<div class="hero">
+  <img src="art/frieren-still.jpg">
+  <div class="scrim"></div>
+  <div class="on-pic"><span class="tag">Up next: S1 E9</span><b class="poster-title">Frieren: Beyond<br>Journey’s End</b></div>
+</div>
+<div class="pad">
+  <div class="progress"><i style="width:21%"></i></div>
+  <div class="row between small muted mt6"><span>8 of 38 episodes</span><span>30 to go</span></div>
+  <div class="row gap10 mt14"><div class="btn gold grow"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9.5" width="17" height="10.5" rx="1.5"/><g transform="rotate(-14 3.5 9.5)"><rect x="3.5" y="5.75" width="17" height="3.75" rx="1"/><path d="M8.5 5.75L7 9.5M13 5.75L11.5 9.5M17.5 5.75L16 9.5"/></g><path d="M12 12.5V17M9.75 14.75H14.25"/></svg>
+Log S1 E9</div><div class="round"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></div></div>
+  <div class="row between mt24"><h2>This week</h2><span class="small muted">4 titles, 5 h</span></div>
+  <div class="week"><div class="day"><span>Mon</span><img src="art/perfectdays-poster.jpg"></div><div class="day"><span>Tue</span><i></i></div><div class="day"><span>Wed</span><img src="art/manjummel-poster.jpg"></div><div class="day"><span>Thu</span><img src="art/severance-poster.jpg"></div><div class="day"><span>Fri</span><img src="art/perfectdays-poster.jpg"></div><div class="day today"><span>Sat</span><img src="art/frieren-poster-s.jpg"></div><div class="day"><span>Sun</span><i></i></div></div>
+  <div class="row between mt24"><h2>In cinemas</h2><span class="small muted">See all</span></div>
+  <div class="posters"><img src="art/dune-poster.jpg"><img src="art/avengers-poster.jpg"><img src="art/manjummel-poster.jpg"></div>
+</div>
+<nav class="tabbar"><div class="tab on"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.75 7.25L12 3.5L19.25 7.25"/><rect x="3" y="7.25" width="18" height="3.75" rx="1" fill="currentColor"/><path fill="currentColor" fill-rule="evenodd" d="M4.75 11V20.25H19.25V11ZM9.75 20.25V16.25A2.25 2.25 0 0 1 14.25 16.25V20.25Z"/><path d="M4.75 11V20.25H19.25V11"/></svg>
+<span>Home</span></div><div class="tab"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6H19A1.5 1.5 0 0 1 20.5 7.5V10A2 2 0 0 0 20.5 14V16.5A1.5 1.5 0 0 1 19 18H5A1.5 1.5 0 0 1 3.5 16.5V14A2 2 0 0 0 3.5 10V7.5A1.5 1.5 0 0 1 5 6Z"/><path d="M9 8.25V15.75" stroke-dasharray="0.01 2.5"/></svg>
+<span>Diary</span></div><div class="tab"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.75"/><path d="M15.5 15.5L20.25 20.25"/><path d="M9.25 8.1L13 10.5L9.25 12.9Z" stroke-width="1.5"/></svg>
+<span>Find</span></div><div class="tab"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.75H17A1.25 1.25 0 0 1 18.25 5V20.25L12 16.25L5.75 20.25V5A1.25 1.25 0 0 1 7 3.75Z"/></svg>
+<span>Watchlist</span></div><div class="tab"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><circle cx="11" cy="6.75" r="1.6"/><circle cx="15.25" cy="11" r="1.6"/><circle cx="11" cy="15.25" r="1.6"/><circle cx="6.75" cy="11" r="1.6"/><path d="M11 19H20.5"/></svg>
+<span>Recap</span></div></nav></div><p class="label">1. Home</p><p class="note">Up next is the hero: the still with its title printed on it, how far you are, one gold button. This week is a plain row of days, no film strip.</p></div><div class="slot"><div class="phone dark"><div class="status"><span>9:41</span><span class="sys">▴ ◖ ▮</span></div>
+<div class="pad row between mt8"><h1>Your diary</h1><div class="row gap16 muted"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></div></div>
+<div class="pad numbers"><div><b>23</b><span>In 2026</span></div><div><b>35 h</b><span>Watched</span></div><div><b>4.5</b><span>Average</span></div><div><b>11</b><span>Loved</span></div></div>
+<div class="band">
+  <img src="art/dune-still.jpg"><div class="scrim"></div>
+  <div class="on-pic row between end"><div><b class="poster-title big">December</b><span class="kicker">2026, 4 titles</span></div><div class="pill glass">Story</div></div>
+</div>
+<div class="pad">
+<div class="entry"><div class="date"><span>Sat</span><b>5</b></div><img class="thumb" src="art/frieren-poster-s.jpg">
+<div class="grow"><div class="t"><b>Frieren: Beyond Journey’s End</b> <span class="muted">2023</span></div>
+<div class="row gap8 meta"><span class="kind">Anime</span><span class="muted small">S1 Ep 7–8</span><span class="stars"><svg width="13" height="13" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="13" height="13" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="13" height="13" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="13" height="13" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="13" height="13" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg></span><span class="like"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10Z"/></svg></span></div></div></div>
+<div class="entry"><div class="date"><span>Fri</span><b>4</b></div><img class="thumb" src="art/perfectdays-poster.jpg">
+<div class="grow"><div class="t"><b>Perfect Days</b> <span class="muted">2023</span></div>
+<div class="row gap8 meta"><span class="kind">Film</span><span class="stars"><svg width="13" height="13" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="13" height="13" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="13" height="13" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="13" height="13" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="13" height="13" viewBox="0 0 24 24"><defs><clipPath id="s95093"><rect x="0" y="0" width="12" height="24"/></clipPath></defs><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor" clip-path="url(#s95093)"/></svg></span><span class="like"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10Z"/></svg></span></div><p class="words">Toilets, trees and Lou Reed. I want to live like Hirayama for a week.</p></div></div>
+<div class="entry"><div class="date"><span>Thu</span><b>3</b></div><img class="thumb" src="art/severance-poster.jpg">
+<div class="grow"><div class="t"><b>Severance</b> <span class="muted">2022</span></div>
+<div class="row gap8 meta"><span class="kind">Series</span><span class="muted small">S2</span><span class="stars"><svg width="13" height="13" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="13" height="13" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="13" height="13" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="13" height="13" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="13" height="13" viewBox="0 0 24 24"><defs><clipPath id="s95093"><rect x="0" y="0" width="12" height="24"/></clipPath></defs><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor" clip-path="url(#s95093)"/></svg></span></div></div></div>
+<div class="entry"><div class="date"><span>Wed</span><b>2</b></div><img class="thumb" src="art/manjummel-poster.jpg">
+<div class="grow"><div class="t"><b>Manjummel Boys</b> <span class="muted">2024</span></div>
+<div class="row gap8 meta"><span class="kind">Film</span><span class="stars"><svg width="13" height="13" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="13" height="13" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="13" height="13" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="13" height="13" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg></span></div><p class="words">The cave scenes had the whole hall holding its breath.</p></div></div>
+</div>
+<div class="fab"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9.5" width="17" height="10.5" rx="1.5"/><g transform="rotate(-14 3.5 9.5)"><rect x="3.5" y="5.75" width="17" height="3.75" rx="1"/><path d="M8.5 5.75L7 9.5M13 5.75L11.5 9.5M17.5 5.75L16 9.5"/></g><path d="M12 12.5V17M9.75 14.75H14.25"/></svg>
+</div>
+<nav class="tabbar"><div class="tab"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.75 7.25L12 3.5L19.25 7.25"/><rect x="3" y="7.25" width="18" height="3.75" rx="1"/><path d="M4.75 11V20.25H19.25V11"/><path d="M9.75 20.25V16.25A2.25 2.25 0 0 1 14.25 16.25V20.25"/></svg>
+<span>Home</span></div><div class="tab on"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><defs><mask id="m"><rect width="24" height="24" fill="#fff"/><path d="M9 8.25V15.75" stroke="currentColor" stroke-dasharray="0.01 2.5"/></mask></defs><path d="M5 6H19A1.5 1.5 0 0 1 20.5 7.5V10A2 2 0 0 0 20.5 14V16.5A1.5 1.5 0 0 1 19 18H5A1.5 1.5 0 0 1 3.5 16.5V14A2 2 0 0 0 3.5 10V7.5A1.5 1.5 0 0 1 5 6Z" fill="currentColor" mask="url(#m)"/></svg>
+<span>Diary</span></div><div class="tab"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.75"/><path d="M15.5 15.5L20.25 20.25"/><path d="M9.25 8.1L13 10.5L9.25 12.9Z" stroke-width="1.5"/></svg>
+<span>Find</span></div><div class="tab"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.75H17A1.25 1.25 0 0 1 18.25 5V20.25L12 16.25L5.75 20.25V5A1.25 1.25 0 0 1 7 3.75Z"/></svg>
+<span>Watchlist</span></div><div class="tab"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><circle cx="11" cy="6.75" r="1.6"/><circle cx="15.25" cy="11" r="1.6"/><circle cx="11" cy="15.25" r="1.6"/><circle cx="6.75" cy="11" r="1.6"/><path d="M11 19H20.5"/></svg>
+<span>Recap</span></div></nav></div><p class="label">2. Diary</p><p class="note">Each month opens with a big still of its best film, the month printed on it. Entries are rows; your line is in serif.</p></div><div class="slot"><div class="phone dark"><div class="hero tall">
+  <img src="art/dune-still.jpg"><div class="scrim"></div>
+  <div class="status"><span>9:41</span><span class="sys">▴ ◖ ▮</span></div>
+  <div class="pic-buttons"><div class="disc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></div><div class="disc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M8 8l4-4 4 4"/><path d="M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13"/></svg></div></div>
+  <div class="on-pic"><b class="poster-title huge">Dune: Part Two</b><span class="kicker">2024&nbsp;&nbsp; 2 h 47 m&nbsp;&nbsp; Denis Villeneuve</span></div>
+</div>
+<div class="pad">
+  <div class="row gap8 mt12"><span class="chip">Science fiction</span><span class="chip">Adventure</span><span class="chip">Film</span></div>
+  <div class="row gap10 mt14"><div class="btn gold grow"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9.5" width="17" height="10.5" rx="1.5"/><g transform="rotate(-14 3.5 9.5)"><rect x="3.5" y="5.75" width="17" height="3.75" rx="1"/><path d="M8.5 5.75L7 9.5M13 5.75L11.5 9.5M17.5 5.75L16 9.5"/></g><path d="M12 12.5V17M9.75 14.75H14.25"/></svg>
+Log again</div><div class="round on-gold" title="Watched"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></div><div class="round like-ring"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10Z"/></svg></div><div class="round"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4.5h11v15l-5.5-4-5.5 4z"/></svg></div></div>
+  <div class="slip mt18">
+    <div class="row between"><span class="slip-head">Your note, Sat 14 Nov</span><span class="deep"><span class="stars"><svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="14" height="14" viewBox="0 0 24 24"><defs><clipPath id="s93482"><rect x="0" y="0" width="12" height="24"/></clipPath></defs><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor" clip-path="url(#s93482)"/></svg></span></span></div>
+    <p class="slip-words">“Bigger than the first. The sandworm ride had our whole row holding the armrests.”</p>
+  </div>
+  <div class="row between end mt20"><div><h2>Ratings</h2><div class="hist"><i class="" style="height:3px"></i><i class="" style="height:4px"></i><i class="" style="height:5px"></i><i class="" style="height:8px"></i><i class="" style="height:12px"></i><i class="" style="height:18px"></i><i class="" style="height:29px"></i><i class="" style="height:44px"></i><i class="mine" style="height:60px"></i><i class="" style="height:39px"></i></div><div class="row between tiny muted"><span>½</span><span>5</span></div></div>
+  <div class="scores"><div><b>8.4</b><span>IMDb</span></div><div><b>79</b><span>Metacritic</span></div></div></div>
+</div></div><p class="label">3. Title page</p><p class="note">The backdrop leads with the title printed in Bebas. Your note is a cream programme slip. Ratings as bars, yours in gold.</p></div><div class="slot"><div class="phone dark"><div class="status"><span>9:41</span><span class="sys">▴ ◖ ▮</span></div>
+<div class="pad row between mt8"><div class="muted"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></div><b class="hdr">Log</b><div style="width:22px"></div></div>
+<div class="center mt12"><img class="poster-lg" src="art/samurai-poster.jpg"></div>
+<div class="center mt12"><b class="t20">Blue Eye Samurai</b><div class="small muted">Season 1&nbsp;&nbsp; 2023&nbsp;&nbsp; Netflix</div></div>
+<div class="row center gap14 mt14"><span class="gold-text bigstars"><svg width="40" height="40" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="40" height="40" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="40" height="40" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="40" height="40" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="40" height="40" viewBox="0 0 24 24"><defs><clipPath id="s35553"><rect x="0" y="0" width="12" height="24"/></clipPath></defs><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor" clip-path="url(#s35553)"/></svg></span><span class="like"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10Z"/></svg></span></div>
+<div class="pad mt16"><div class="small muted mb6">Watched on</div><div class="row gap8"><span class="chip on">Today</span><span class="chip">Yesterday</span><span class="chip">Pick a day</span></div></div>
+<div class="pad mt14"><div class="slip">
+  <span class="slip-head">Your note</span>
+  <p class="slip-words">Mizu’s fights look like woodblock prints come alive<span class="caret"></span></p>
+</div></div>
+<div class="pad mt14 row gap8"><span class="chip on">At home</span><span class="chip">In a cinema</span><span class="chip">Rewatch</span></div>
+<div class="dock"><div class="btn gold wide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Log it</div></div></div><p class="label">4. Log</p><p class="note">The doing screen: poster, big half stars, the heart, the day, your note on a paper slip, Log it docked at the bottom.</p></div><div class="slot"><div class="phone dark"><div class="status"><span>9:41</span><span class="sys">▴ ◖ ▮</span></div>
+<div class="pad row between mt8"><div class="muted"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></div><div class="muted"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="18.5" cy="12" r="1" fill="currentColor"/></svg></div></div>
+<div class="stack">
+  <img class="poster-lg lifted" src="art/samurai-poster.jpg">
+  <div class="slip slid">
+    <div class="row between"><span class="slip-head">Logged, Sat 5 Dec</span><span class="deep"><span class="stars"><svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="14" height="14" viewBox="0 0 24 24"><defs><clipPath id="s93482"><rect x="0" y="0" width="12" height="24"/></clipPath></defs><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor" clip-path="url(#s93482)"/></svg></span></span></div>
+    <p class="slip-words">“Mizu’s fights look like woodblock prints come alive.”</p>
+    <div class="row between slip-foot"><span>Blue Eye Samurai, S1</span><span class="like-deep"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10Z"/></svg></span></div>
+  </div>
+</div>
+<div class="pad center mt20"><b class="t20">In your diary</b><p class="small muted mt4">Your 24th this year. Season 1 is done.</p></div>
+<div class="dock col"><div class="btn gold wide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M8 8l4-4 4 4"/><path d="M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13"/></svg>Share as a story</div><div class="btn ghost wide">Done</div></div></div><p class="label">5. Logged</p><p class="note">Signature motion: the poster lifts and your note slides out from under it with the stars and the day. Replaces the LOGGED stamp.</p></div><div class="slot"><div class="phone dark"><div class="status"><span>9:41</span><span class="sys">▴ ◖ ▮</span></div>
+<div class="pad row between mt8"><h1>Watchlist</h1><div class="pill quiet">My lists</div></div>
+<div class="pad row gap8 mt10"><span class="chip on">Up next <em>9</em></span><span class="chip">Watching <em>1</em></span><span class="chip">Films</span><span class="chip">Series</span></div>
+<div class="pad mt14"><div class="block">
+  <div><b class="t20 ink">Can’t decide?</b><p class="small ink-soft">One from your 9, picked for tonight.</p></div>
+  <div class="btn dark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3.5c4 0 5 10 9 10H20M4 17h3.5c1.6 0 2.7-1.6 3.6-3.6M13 9.6C13.9 8.2 15 7 16.5 7H20M17.5 4.5 20 7l-2.5 2.5M17.5 14.5 20 17l-2.5 2.5"/></svg>Pick for me</div>
+</div></div>
+<div class="pad grid3 mt16"><div class="cell"><img src="art/samurai-poster.jpg"><b>Blue Eye Samurai</b><span>Series, Netflix</span></div><div class="cell"><img src="art/dune-poster.jpg"><b>Dune: Part Two</b><span>Film, Prime Video</span></div><div class="cell"><img src="art/frieren-poster.jpg"><b>Frieren</b><span>Anime, Crunchyroll</span></div><div class="cell"><img src="art/avengers-poster.jpg"><b>Avengers: Doomsday</b><span>Film, in cinemas</span></div><div class="cell"><img src="art/manjummel-poster.jpg"><b>Manjummel Boys</b><span>Film, JioHotstar</span></div><div class="cell"><img src="art/severance-poster.jpg"><b>Severance</b><span>Series, Apple TV</span></div></div>
+<nav class="tabbar"><div class="tab"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.75 7.25L12 3.5L19.25 7.25"/><rect x="3" y="7.25" width="18" height="3.75" rx="1"/><path d="M4.75 11V20.25H19.25V11"/><path d="M9.75 20.25V16.25A2.25 2.25 0 0 1 14.25 16.25V20.25"/></svg>
+<span>Home</span></div><div class="tab"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6H19A1.5 1.5 0 0 1 20.5 7.5V10A2 2 0 0 0 20.5 14V16.5A1.5 1.5 0 0 1 19 18H5A1.5 1.5 0 0 1 3.5 16.5V14A2 2 0 0 0 3.5 10V7.5A1.5 1.5 0 0 1 5 6Z"/><path d="M9 8.25V15.75" stroke-dasharray="0.01 2.5"/></svg>
+<span>Diary</span></div><div class="tab"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.75"/><path d="M15.5 15.5L20.25 20.25"/><path d="M9.25 8.1L13 10.5L9.25 12.9Z" stroke-width="1.5"/></svg>
+<span>Find</span></div><div class="tab on"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.75H17A1.25 1.25 0 0 1 18.25 5V20.25L12 16.25L5.75 20.25V5A1.25 1.25 0 0 1 7 3.75Z" fill="currentColor"/></svg>
+<span>Watchlist</span></div><div class="tab"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><circle cx="11" cy="6.75" r="1.6"/><circle cx="15.25" cy="11" r="1.6"/><circle cx="11" cy="15.25" r="1.6"/><circle cx="6.75" cy="11" r="1.6"/><path d="M11 19H20.5"/></svg>
+<span>Recap</span></div></nav></div><p class="label">6. Watchlist</p><p class="note">The one flat gold block on the screen is Pick for me. Posters three across.</p></div><div class="slot"><div class="phone dark"><div class="hero mid">
+  <img src="art/frieren-still.jpg"><div class="scrim"></div>
+  <div class="status"><span>9:41</span><span class="sys">▴ ◖ ▮</span></div>
+  <div class="pic-buttons"><div class="disc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></div><div class="disc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="18.5" cy="12" r="1" fill="currentColor"/></svg></div></div>
+  <div class="on-pic"><span class="kicker">Anime&nbsp;&nbsp; 8 of 38 aired episodes seen</span><b class="poster-title">Frieren: Beyond<br>Journey’s End</b></div>
+</div>
+<div class="pad">
+  <div class="progress mt12"><i style="width:21%"></i></div>
+  <div class="row gap10 mt14"><div class="btn gold grow"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9.5" width="17" height="10.5" rx="1.5"/><g transform="rotate(-14 3.5 9.5)"><rect x="3.5" y="5.75" width="17" height="3.75" rx="1"/><path d="M8.5 5.75L7 9.5M13 5.75L11.5 9.5M17.5 5.75L16 9.5"/></g><path d="M12 12.5V17M9.75 14.75H14.25"/></svg>
+Log S1 E9</div><div class="round"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="18.5" cy="12" r="1" fill="currentColor"/></svg></div></div>
+  <div class="row gap8 mt16"><span class="chip on">Season 1</span><span class="chip">Season 2</span><span class="chip">Mark season seen</span></div>
+  <div class="eps mt10"><div class="ep"><b class="n">7</b><div class="grow"><b>A Real Hero</b><span>Fri 29 Sep 2023, 26 min</span></div><div class="tick on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div><div class="ep"><b class="n">8</b><div class="grow"><b>Frieren the Slayer</b><span>Fri 29 Sep 2023, 26 min</span></div><div class="tick on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div><div class="ep next"><b class="n">9</b><div class="grow"><b>Aura the Guillotine</b><span>Next up, 25 min</span></div><div class="tick"></div></div><div class="ep"><b class="n">10</b><div class="grow"><b>A Powerful Mage</b><span>25 min</span></div><div class="tick"></div></div><div class="ep"><b class="n">11</b><div class="grow"><b>Winter in the Northern Lands</b><span>25 min</span></div><div class="tick"></div></div></div>
+</div>
+<nav class="tabbar"><div class="tab"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.75 7.25L12 3.5L19.25 7.25"/><rect x="3" y="7.25" width="18" height="3.75" rx="1"/><path d="M4.75 11V20.25H19.25V11"/><path d="M9.75 20.25V16.25A2.25 2.25 0 0 1 14.25 16.25V20.25"/></svg>
+<span>Home</span></div><div class="tab on"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><defs><mask id="m"><rect width="24" height="24" fill="#fff"/><path d="M9 8.25V15.75" stroke="currentColor" stroke-dasharray="0.01 2.5"/></mask></defs><path d="M5 6H19A1.5 1.5 0 0 1 20.5 7.5V10A2 2 0 0 0 20.5 14V16.5A1.5 1.5 0 0 1 19 18H5A1.5 1.5 0 0 1 3.5 16.5V14A2 2 0 0 0 3.5 10V7.5A1.5 1.5 0 0 1 5 6Z" fill="currentColor" mask="url(#m)"/></svg>
+<span>Diary</span></div><div class="tab"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.75"/><path d="M15.5 15.5L20.25 20.25"/><path d="M9.25 8.1L13 10.5L9.25 12.9Z" stroke-width="1.5"/></svg>
+<span>Find</span></div><div class="tab"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.75H17A1.25 1.25 0 0 1 18.25 5V20.25L12 16.25L5.75 20.25V5A1.25 1.25 0 0 1 7 3.75Z"/></svg>
+<span>Watchlist</span></div><div class="tab"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><circle cx="11" cy="6.75" r="1.6"/><circle cx="15.25" cy="11" r="1.6"/><circle cx="11" cy="15.25" r="1.6"/><circle cx="6.75" cy="11" r="1.6"/><path d="M11 19H20.5"/></svg>
+<span>Recap</span></div></nav></div><p class="label">7. Episodes</p><p class="note">The still leads again. Next up is marked; seen episodes get a gold tick.</p></div><div class="slot"><div class="phone dark"><div class="status"><span>9:41</span><span class="sys">▴ ◖ ▮</span></div>
+<div class="pad row between mt8"><h1>Recap</h1><div class="row gap8"><span class="chip on">2026</span><span class="chip">December</span></div></div>
+<div class="pad mt10"><div class="bignum"><b>23</b><span>titles this year</span></div>
+<div class="row gap24 mt6"><div class="mini"><b>35 h</b><span>watched</span></div><div class="mini"><b>11</b><span>loved</span></div><div class="mini"><b>6</b><span>series finished</span></div></div></div>
+<div class="pad mt20"><h2>Your stars</h2><div class="rhist"><div class="col"><i class="" style="height:4px"></i><span>½</span></div><div class="col"><i class="" style="height:9px"></i><span>1</span></div><div class="col"><i class="" style="height:4px"></i><span></span></div><div class="col"><i class="" style="height:18px"></i><span>2</span></div><div class="col"><i class="" style="height:9px"></i><span></span></div><div class="col"><i class="" style="height:27px"></i><span>3</span></div><div class="col"><i class="" style="height:45px"></i><span></span></div><div class="col"><i class="" style="height:81px"></i><span>4</span></div><div class="col"><i class="mine" style="height:108px"></i><span></span></div><div class="col"><i class="" style="height:63px"></i><span>5</span></div></div><p class="small muted">Most often 4½. You loved 11.</p></div>
+<div class="band small-band mt16">
+  <img src="art/frieren-still.jpg"><div class="scrim"></div>
+  <div class="on-pic row between end"><div><span class="kicker">Most watched</span><b class="poster-title">Frieren</b></div><div class="btn gold sm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M8 8l4-4 4 4"/><path d="M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13"/></svg>Story</div></div>
+</div>
+<div class="pad row gap8 mt14"><span class="chip">Anime 9</span><span class="chip">Drama 6</span><span class="chip">Sci-fi 4</span></div>
+<nav class="tabbar"><div class="tab"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.75 7.25L12 3.5L19.25 7.25"/><rect x="3" y="7.25" width="18" height="3.75" rx="1"/><path d="M4.75 11V20.25H19.25V11"/><path d="M9.75 20.25V16.25A2.25 2.25 0 0 1 14.25 16.25V20.25"/></svg>
+<span>Home</span></div><div class="tab"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6H19A1.5 1.5 0 0 1 20.5 7.5V10A2 2 0 0 0 20.5 14V16.5A1.5 1.5 0 0 1 19 18H5A1.5 1.5 0 0 1 3.5 16.5V14A2 2 0 0 0 3.5 10V7.5A1.5 1.5 0 0 1 5 6Z"/><path d="M9 8.25V15.75" stroke-dasharray="0.01 2.5"/></svg>
+<span>Diary</span></div><div class="tab"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.75"/><path d="M15.5 15.5L20.25 20.25"/><path d="M9.25 8.1L13 10.5L9.25 12.9Z" stroke-width="1.5"/></svg>
+<span>Find</span></div><div class="tab"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.75H17A1.25 1.25 0 0 1 18.25 5V20.25L12 16.25L5.75 20.25V5A1.25 1.25 0 0 1 7 3.75Z"/></svg>
+<span>Watchlist</span></div><div class="tab on"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><defs><mask id="m"><rect width="24" height="24" fill="#fff"/><g fill="currentColor" stroke="none"><circle cx="11" cy="6.75" r="2.1"/><circle cx="15.25" cy="11" r="2.1"/><circle cx="11" cy="15.25" r="2.1"/><circle cx="6.75" cy="11" r="2.1"/></g></mask></defs><circle cx="11" cy="11" r="8" fill="currentColor" mask="url(#m)"/><path d="M11 19H20.5"/></svg>
+<span>Recap</span></div></nav></div><p class="label">8. Recap</p><p class="note">Big numbers in bold sans. Your stars as bars; the bar you give most is gold, and it rises when you add one.</p></div><div class="slot"><div class="phone light"><div class="status"><span>9:41</span><span class="sys">▴ ◖ ▮</span></div>
+<div class="pad top-row"><div class="wordmark"><img src="art/logo.png"><b>WATCH HEART</b></div><div class="row gap12 muted"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.25"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><path d="M15.5 5.6a3.2 3.2 0 0 1 0 5.8M17.5 14.3c1.8.7 3 2.3 3.5 4.7"/></svg><div class="avatar">M</div></div></div>
+<h1 class="pad greet">Good evening, Maya</h1>
+<div class="hero">
+  <img src="art/frieren-still.jpg">
+  <div class="scrim"></div>
+  <div class="on-pic"><span class="tag">Up next: S1 E9</span><b class="poster-title">Frieren: Beyond<br>Journey’s End</b></div>
+</div>
+<div class="pad">
+  <div class="progress"><i style="width:21%"></i></div>
+  <div class="row between small muted mt6"><span>8 of 38 episodes</span><span>30 to go</span></div>
+  <div class="row gap10 mt14"><div class="btn gold grow"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9.5" width="17" height="10.5" rx="1.5"/><g transform="rotate(-14 3.5 9.5)"><rect x="3.5" y="5.75" width="17" height="3.75" rx="1"/><path d="M8.5 5.75L7 9.5M13 5.75L11.5 9.5M17.5 5.75L16 9.5"/></g><path d="M12 12.5V17M9.75 14.75H14.25"/></svg>
+Log S1 E9</div><div class="round"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></div></div>
+  <div class="row between mt24"><h2>This week</h2><span class="small muted">4 titles, 5 h</span></div>
+  <div class="week"><div class="day"><span>Mon</span><img src="art/perfectdays-poster.jpg"></div><div class="day"><span>Tue</span><i></i></div><div class="day"><span>Wed</span><img src="art/manjummel-poster.jpg"></div><div class="day"><span>Thu</span><img src="art/severance-poster.jpg"></div><div class="day"><span>Fri</span><img src="art/perfectdays-poster.jpg"></div><div class="day today"><span>Sat</span><img src="art/frieren-poster-s.jpg"></div><div class="day"><span>Sun</span><i></i></div></div>
+  <div class="row between mt24"><h2>In cinemas</h2><span class="small muted">See all</span></div>
+  <div class="posters"><img src="art/dune-poster.jpg"><img src="art/avengers-poster.jpg"><img src="art/manjummel-poster.jpg"></div>
+</div>
+<nav class="tabbar"><div class="tab on"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.75 7.25L12 3.5L19.25 7.25"/><rect x="3" y="7.25" width="18" height="3.75" rx="1" fill="currentColor"/><path fill="currentColor" fill-rule="evenodd" d="M4.75 11V20.25H19.25V11ZM9.75 20.25V16.25A2.25 2.25 0 0 1 14.25 16.25V20.25Z"/><path d="M4.75 11V20.25H19.25V11"/></svg>
+<span>Home</span></div><div class="tab"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6H19A1.5 1.5 0 0 1 20.5 7.5V10A2 2 0 0 0 20.5 14V16.5A1.5 1.5 0 0 1 19 18H5A1.5 1.5 0 0 1 3.5 16.5V14A2 2 0 0 0 3.5 10V7.5A1.5 1.5 0 0 1 5 6Z"/><path d="M9 8.25V15.75" stroke-dasharray="0.01 2.5"/></svg>
+<span>Diary</span></div><div class="tab"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.75"/><path d="M15.5 15.5L20.25 20.25"/><path d="M9.25 8.1L13 10.5L9.25 12.9Z" stroke-width="1.5"/></svg>
+<span>Find</span></div><div class="tab"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.75H17A1.25 1.25 0 0 1 18.25 5V20.25L12 16.25L5.75 20.25V5A1.25 1.25 0 0 1 7 3.75Z"/></svg>
+<span>Watchlist</span></div><div class="tab"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><circle cx="11" cy="6.75" r="1.6"/><circle cx="15.25" cy="11" r="1.6"/><circle cx="11" cy="15.25" r="1.6"/><circle cx="6.75" cy="11" r="1.6"/><path d="M11 19H20.5"/></svg>
+<span>Recap</span></div></nav></div><p class="label">9. Home in Paper</p><p class="note">The light look: cream paper, ink, the same gold for what you press.</p></div><div class="slot"><div class="phone light"><div class="status"><span>9:41</span><span class="sys">▴ ◖ ▮</span></div>
+<div class="pad row between mt8"><h1>Your diary</h1><div class="row gap16 muted"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></div></div>
+<div class="pad numbers"><div><b>23</b><span>In 2026</span></div><div><b>35 h</b><span>Watched</span></div><div><b>4.5</b><span>Average</span></div><div><b>11</b><span>Loved</span></div></div>
+<div class="band">
+  <img src="art/dune-still.jpg"><div class="scrim"></div>
+  <div class="on-pic row between end"><div><b class="poster-title big">December</b><span class="kicker">2026, 4 titles</span></div><div class="pill glass">Story</div></div>
+</div>
+<div class="pad">
+<div class="entry"><div class="date"><span>Sat</span><b>5</b></div><img class="thumb" src="art/frieren-poster-s.jpg">
+<div class="grow"><div class="t"><b>Frieren: Beyond Journey’s End</b> <span class="muted">2023</span></div>
+<div class="row gap8 meta"><span class="kind">Anime</span><span class="muted small">S1 Ep 7–8</span><span class="stars"><svg width="13" height="13" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="13" height="13" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="13" height="13" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="13" height="13" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="13" height="13" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg></span><span class="like"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10Z"/></svg></span></div></div></div>
+<div class="entry"><div class="date"><span>Fri</span><b>4</b></div><img class="thumb" src="art/perfectdays-poster.jpg">
+<div class="grow"><div class="t"><b>Perfect Days</b> <span class="muted">2023</span></div>
+<div class="row gap8 meta"><span class="kind">Film</span><span class="stars"><svg width="13" height="13" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="13" height="13" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="13" height="13" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="13" height="13" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="13" height="13" viewBox="0 0 24 24"><defs><clipPath id="s95093"><rect x="0" y="0" width="12" height="24"/></clipPath></defs><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor" clip-path="url(#s95093)"/></svg></span><span class="like"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10Z"/></svg></span></div><p class="words">Toilets, trees and Lou Reed. I want to live like Hirayama for a week.</p></div></div>
+<div class="entry"><div class="date"><span>Thu</span><b>3</b></div><img class="thumb" src="art/severance-poster.jpg">
+<div class="grow"><div class="t"><b>Severance</b> <span class="muted">2022</span></div>
+<div class="row gap8 meta"><span class="kind">Series</span><span class="muted small">S2</span><span class="stars"><svg width="13" height="13" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="13" height="13" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="13" height="13" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="13" height="13" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="13" height="13" viewBox="0 0 24 24"><defs><clipPath id="s95093"><rect x="0" y="0" width="12" height="24"/></clipPath></defs><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor" clip-path="url(#s95093)"/></svg></span></div></div></div>
+<div class="entry"><div class="date"><span>Wed</span><b>2</b></div><img class="thumb" src="art/manjummel-poster.jpg">
+<div class="grow"><div class="t"><b>Manjummel Boys</b> <span class="muted">2024</span></div>
+<div class="row gap8 meta"><span class="kind">Film</span><span class="stars"><svg width="13" height="13" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="13" height="13" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="13" height="13" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg><svg width="13" height="13" viewBox="0 0 24 24"><polygon points="12 3.2 14.6 8.9 20.8 9.5 16.1 13.6 17.5 19.7 12 16.5 6.5 19.7 7.9 13.6 3.2 9.5 9.4 8.9" fill="currentColor"/></svg></span></div><p class="words">The cave scenes had the whole hall holding its breath.</p></div></div>
+</div>
+<div class="fab"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9.5" width="17" height="10.5" rx="1.5"/><g transform="rotate(-14 3.5 9.5)"><rect x="3.5" y="5.75" width="17" height="3.75" rx="1"/><path d="M8.5 5.75L7 9.5M13 5.75L11.5 9.5M17.5 5.75L16 9.5"/></g><path d="M12 12.5V17M9.75 14.75H14.25"/></svg>
+</div>
+<nav class="tabbar"><div class="tab"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.75 7.25L12 3.5L19.25 7.25"/><rect x="3" y="7.25" width="18" height="3.75" rx="1"/><path d="M4.75 11V20.25H19.25V11"/><path d="M9.75 20.25V16.25A2.25 2.25 0 0 1 14.25 16.25V20.25"/></svg>
+<span>Home</span></div><div class="tab on"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><defs><mask id="m"><rect width="24" height="24" fill="#fff"/><path d="M9 8.25V15.75" stroke="currentColor" stroke-dasharray="0.01 2.5"/></mask></defs><path d="M5 6H19A1.5 1.5 0 0 1 20.5 7.5V10A2 2 0 0 0 20.5 14V16.5A1.5 1.5 0 0 1 19 18H5A1.5 1.5 0 0 1 3.5 16.5V14A2 2 0 0 0 3.5 10V7.5A1.5 1.5 0 0 1 5 6Z" fill="currentColor" mask="url(#m)"/></svg>
+<span>Diary</span></div><div class="tab"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.75"/><path d="M15.5 15.5L20.25 20.25"/><path d="M9.25 8.1L13 10.5L9.25 12.9Z" stroke-width="1.5"/></svg>
+<span>Find</span></div><div class="tab"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.75H17A1.25 1.25 0 0 1 18.25 5V20.25L12 16.25L5.75 20.25V5A1.25 1.25 0 0 1 7 3.75Z"/></svg>
+<span>Watchlist</span></div><div class="tab"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><circle cx="11" cy="6.75" r="1.6"/><circle cx="15.25" cy="11" r="1.6"/><circle cx="11" cy="15.25" r="1.6"/><circle cx="6.75" cy="11" r="1.6"/><path d="M11 19H20.5"/></svg>
+<span>Recap</span></div></nav></div><p class="label">10. Diary in Paper</p><p class="note">Paper is a full look of its own, not an afterthought.</p></div></main>
+</body></html>
