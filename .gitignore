@@ -46,3 +46,7 @@ yarn-error.*
 # Design references: other designers' work, reference only, kept out of the public repo
 design/references/img/
 design/board.png
+
+# Firebase settings for push (likes and comments). Not secret in an app, but it holds a Google API key, and
+# this repo is public. app.config.js uses it when it is here; download it again from the Firebase console.
+google-services.json

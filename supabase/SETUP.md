@@ -84,8 +84,9 @@ notification through Expo's push service, using `pg_net` (it turns that extensio
 
 1. [console.firebase.google.com](https://console.firebase.google.com) → **Add project** (`watch-heart`, Analytics off).
 2. **Add app → Android**, package `com.inigocode.watchheart`. Download `google-services.json` into the Watch Heart
-   folder and add `"googleServicesFile": "./google-services.json"` under `android` in app.json. (It isn't secret:
-   Firebase says it's safe to ship in an app.)
+   folder. Skip the console's "Add Firebase SDK" step: expo-notifications brings what push needs at build time, and
+   `app.config.js` adds the file to the build when it's there. It's kept out of git (`.gitignore`): Firebase says it's
+   safe inside an app, but it holds a Google API key and this repo is public. A build made without it works, without push.
 3. **Project settings → Service accounts → Generate new private key**. That file *is* secret: don't commit it.
    Run `npx eas-cli@latest credentials`, Android, production, **Google Service Account → Manage your Google
    Service Account Key for Push Notifications (FCM V1)**, upload it, then delete the file.
