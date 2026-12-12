@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import type { ReactNode } from 'react';
 
 import { newId } from '@/lib/id';
-import { mergeTrack, seenDay, settle, stamped } from '@/lib/tracking';
+import { afterTrash, mergeTrack, newTrack, seenDay, settle, stamped } from '@/lib/tracking';
 import { plainText } from '@/lib/richText';
 import { withRetries } from '@/lib/retry';
 import { storage } from '@/lib/storage';
@@ -349,6 +349,15 @@ export function DiaryStoreProvider({ children }: { children: ReactNode }) {
     [write, touch],
   );
 
+  const removeFromWatchlist = useCallback(
+    (id: string) => {
+      setWatchlist((list) => list.filter((w) => w.id !== id));
+      write((d) => d.removeWatchlist([id]));
+      touch([], [id]);
+    },
+    [write, touch],
+  );
+
   /**
    * Moving a viewing to Trash takes back what it did: its episodes come off the tracker (unless another
    * viewing has them), and if it was the first viewing, the next one is no longer a rewatch. Undo puts both back.
@@ -373,9 +382,13 @@ export function DiaryStoreProvider({ children }: { children: ReactNode }) {
         delete seen[k];
         delete ratings[k];
       }
+      // Nothing of the show left: it leaves Watching (see afterTrash).
+      const left = afterTrash(item, Object.keys(seen).length, others.length);
+      if (left === 'remove') return removeFromWatchlist(item.id);
+      if (left === 'untrack') return updateWatchItem(item.id, { track: undefined });
       updateWatchItem(item.id, { track: settle(stamped(item.track, { ...item.track, seen, ratings }, Date.now())) });
     },
-    [deleteEntry, updateEntry, updateWatchItem],
+    [deleteEntry, updateEntry, updateWatchItem, removeFromWatchlist],
   );
   const bringBack = useCallback(
     (id: string) => {
@@ -385,17 +398,21 @@ export function DiaryStoreProvider({ children }: { children: ReactNode }) {
       const others = othersOf(e);
       if (!e.rewatch && !e.episodes?.length && others[0] && !others[0].rewatch && !others[0].episodes?.length && others[0].watchedOn >= e.watchedOn) updateEntry(others[0].id, { rewatch: true });
       if (!e.episodes?.length) return;
-      const item = watchRef.current.find((w) => w.track && sameTitle(w, e));
-      if (!item?.track) return;
-      const seen = { ...item.track.seen };
-      const ratings = { ...item.track.ratings };
+      let item = watchRef.current.find((w) => w.track && sameTitle(w, e));
+      if (!item?.track) {
+        // Trash took the show off the tracker (afterTrash): it's tracked again, back on the watchlist if it left.
+        const base = watchRef.current.find((w) => sameTitle(w, e)) ?? addToWatchlist(titleOf(e));
+        item = { ...base, track: newTrack(Date.now()) };
+      }
+      const seen = { ...item.track!.seen };
+      const ratings = { ...item.track!.ratings };
       for (const k of e.episodes) {
         seen[k] = seen[k] ?? seenDay(e);
         if (e.episodeRatings?.[k]) ratings[k] = e.episodeRatings[k];
       }
-      updateWatchItem(item.id, { track: settle(stamped(item.track, { ...item.track, seen, ratings }, Date.now())) });
+      updateWatchItem(item.id, { track: settle(stamped(item.track, { ...item.track!, seen, ratings }, Date.now())) });
     },
-    [restoreEntry, updateEntry, updateWatchItem],
+    [restoreEntry, updateEntry, updateWatchItem, addToWatchlist],
   );
 
   const patchMany = useCallback<DiaryStore['patchMany']>(
@@ -440,15 +457,6 @@ export function DiaryStoreProvider({ children }: { children: ReactNode }) {
         entryPatches.map((p) => p.id),
         watchPatches.map((p) => p.id),
       );
-    },
-    [write, touch],
-  );
-
-  const removeFromWatchlist = useCallback(
-    (id: string) => {
-      setWatchlist((list) => list.filter((w) => w.id !== id));
-      write((d) => d.removeWatchlist([id]));
-      touch([], [id]);
     },
     [write, touch],
   );
@@ -621,7 +629,7 @@ export function useDiary() {
 }
 
 /** A watchlist item as a title, e.g. to open the log screen for it. */
-export function titleOf(w: WatchItem): Title {
+export function titleOf(w: WatchItem | Entry): Title {
   return {
     kind: w.kind,
     source: w.source,
@@ -634,6 +642,6 @@ export function titleOf(w: WatchItem): Title {
     genres: w.genres,
     runtime: w.runtime,
     credit: w.credit,
-    fetchedAt: w.fetchedAt ?? w.addedAt,
+    fetchedAt: w.fetchedAt ?? ('addedAt' in w ? w.addedAt : w.createdAt),
   };
 }

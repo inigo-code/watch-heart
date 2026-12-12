@@ -147,8 +147,10 @@ export default function EntryScreen() {
                       onPress={() => router.navigate({ pathname: '/diary', params: { q: n } })}
                       accessibilityRole="button"
                       accessibilityLabel={`Everything you watched with ${n}`}
+                      hitSlop={4}
+                      style={({ pressed }) => [styles.withPill, { backgroundColor: theme.chip, borderColor: theme.border, opacity: pressed ? 0.7 : 1 }]}
                     >
-                      <Text style={[styles.withName, { color: theme.accent }]}>{n}</Text>
+                      <Text style={[styles.withName, { color: theme.text }]}>{n}</Text>
                     </Pressable>
                   ))}
                 </View>
@@ -343,7 +345,9 @@ const styles = StyleSheet.create({
   characterActor: { fontFamily: fonts.ui, fontSize: font.caption },
   with: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginTop: 6 },
   withLabel: { fontFamily: fonts.uiSemibold, fontSize: font.caption },
-  withName: { fontSize: font.body, fontWeight: '700', textDecorationLine: 'underline' },
+  // Tappable things are pills (Poster and print), never underlined text: each opens the Diary for that person.
+  withPill: { minHeight: 32, justifyContent: 'center', paddingHorizontal: 12, borderRadius: 999, borderWidth: 1 },
+  withName: { fontFamily: fonts.uiSemibold, fontSize: font.footnote },
   missing: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 32 },
   missingText: { fontFamily: fonts.ui, fontSize: font.body, textAlign: 'center' },
   body: { padding: 16, gap: 20 },

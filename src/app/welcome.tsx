@@ -176,7 +176,7 @@ function Intro({ theme, posters, bottom, onStart, onSignIn }: { theme: Theme; po
         </Rise>
         <Rise order={4} style={styles.actions}>
           <Primary theme={theme} label="Start your diary" onPress={onStart} />
-          <Pressable onPress={onSignIn} hitSlop={8} accessibilityRole="button" style={styles.secondary}>
+          <Pressable onPress={onSignIn} hitSlop={8} accessibilityRole="button" style={({ pressed }) => [styles.secondary, { backgroundColor: theme.card, borderColor: theme.border, opacity: pressed ? 0.7 : 1 }]}>
             <Text style={[styles.secondaryText, { color: theme.text }]}>I already have an account</Text>
           </Pressable>
         </Rise>
@@ -301,7 +301,7 @@ function Seen({ theme, titles, picked, setPicked, bottom, onDone }: { theme: The
           ))}
         </View>
         {titles && !titles.length && <Text style={[styles.lead, { color: theme.textMuted }]}>Posters couldn’t load just now. You can add titles from Find once you’re online.</Text>}
-        <Pressable onPress={() => onDone('/import')} accessibilityRole="button" style={styles.secondary}>
+        <Pressable onPress={() => onDone('/import')} accessibilityRole="button" style={({ pressed }) => [styles.secondary, { backgroundColor: theme.card, borderColor: theme.border, opacity: pressed ? 0.7 : 1 }]}>
           <Text style={[styles.secondaryText, { color: theme.text }]}>Bring your history from Letterboxd, Trakt or MyAnimeList</Text>
         </Pressable>
       </ScrollView>
@@ -328,7 +328,7 @@ const styles = StyleSheet.create({
   introBody: { flex: 1, justifyContent: 'flex-end', paddingHorizontal: 24, gap: 12 },
   headline: { ...pageTitle },
   lead: { fontSize: font.body, lineHeight: 22 },
-  actions: { gap: 4, marginTop: 8 },
+  actions: { gap: 10, marginTop: 8 },
   top: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingBottom: 8 },
   // The arrow's glyph lines up with the page's margin, like the plain back arrow on other pages.
   back: { marginLeft: -8 },
@@ -349,6 +349,7 @@ const styles = StyleSheet.create({
   footer: { paddingHorizontal: 16, paddingTop: 8 },
   primary: { height: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center' },
   primaryText: { fontFamily: fonts.uiSemibold, fontSize: font.body },
-  secondary: { minHeight: 48, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8 },
-  secondaryText: { fontSize: font.footnote, fontWeight: '600', textAlign: 'center', textDecorationLine: 'underline' },
+  // A plain pill under the gold one (Poster and print: tappable things are pills, never underlined text).
+  secondary: { minHeight: 48, alignItems: 'center', justifyContent: 'center', alignSelf: 'stretch', paddingHorizontal: 20, paddingVertical: 10, borderRadius: 999, borderWidth: 1 },
+  secondaryText: { fontSize: font.footnote, fontWeight: '600', textAlign: 'center' },
 });

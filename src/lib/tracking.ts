@@ -123,6 +123,18 @@ export function progressLabel(keys: string[]): string {
 
 export const newTrack = (now: number): Track => ({ status: 'watching', seen: {}, seasons: [], lastAired: null, nextAir: null, ended: false, checkedAt: 0, startedAt: now });
 
+/**
+ * A viewing went to Trash and took its episodes off the tracker. When nothing of the show is left (no ticked
+ * episode, no other viewing), you aren't watching it any more, so it leaves Watching instead of sitting
+ * there at "0 of 12 seen": 'remove' when it came onto the watchlist only because the show was tracked
+ * (added and tracked in the same moment), 'untrack' when it was on the watchlist before, so it goes back to To watch.
+ * Putting the viewing back tracks the show again.
+ */
+export function afterTrash(item: WatchItem, seenLeft: number, otherViewings: number): 'keep' | 'untrack' | 'remove' {
+  if (!item.track || seenLeft > 0 || otherViewings > 0) return 'keep';
+  return Math.abs(item.addedAt - item.track.startedAt) < 10_000 ? 'remove' : 'untrack';
+}
+
 /** A track with fresh show details. */
 export function withInfo(t: Track | undefined, info: ShowInfo, now: number): Track {
   const base = t ?? newTrack(now);

@@ -48,9 +48,9 @@ export function EpisodeSheet({ episode, theme, seen, seenOn, rating, onRate, onT
             <View style={styles.meta}>
               {!!details && <Text style={[styles.detail, { color: theme.textMuted }]}>{details}</Text>}
               {!!e.score && (
-                <View style={styles.score}>
+                <View style={styles.score} accessibilityLabel={`The audience score on TMDB: ${e.score.toFixed(1)} out of 10`}>
                   <Ionicons name="star" size={14} color={theme.star} />
-                  <Text style={[styles.detail, { color: theme.textMuted }]}>{e.score.toFixed(1)}</Text>
+                  <Text style={[styles.detail, { color: theme.textMuted }]}>{e.score.toFixed(1)} on TMDB</Text>
                 </View>
               )}
             </View>
