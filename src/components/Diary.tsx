@@ -77,7 +77,10 @@ export function MonthBand({ month, count, picture, theme, onShare }: { month: st
       {onPicture && (
         <>
           <Picture source={picture} style={StyleSheet.absoluteFill} contentFit="cover" transition={200} />
-          <LinearGradient colors={['rgba(10,8,6,0.05)', 'rgba(10,8,6,0.85)']} locations={[0.2, 1]} style={StyleSheet.absoluteFill} />
+          {/* The words sit bottom-left, so the shade comes from the left as well as from below: white type stays
+              readable on a bright picture, and the right of the picture stays clear. */}
+          <LinearGradient colors={['rgba(10,8,6,0.1)', 'rgba(10,8,6,0.8)']} locations={[0.1, 1]} style={StyleSheet.absoluteFill} />
+          <LinearGradient colors={['rgba(10,8,6,0.8)', 'rgba(10,8,6,0.5)', 'rgba(10,8,6,0)']} locations={[0, 0.35, 0.7]} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} style={StyleSheet.absoluteFill} />
         </>
       )}
       <View style={styles.bandRow}>
