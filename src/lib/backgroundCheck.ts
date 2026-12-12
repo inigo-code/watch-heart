@@ -7,8 +7,9 @@ import { watchRegion } from '@/api/omdb';
 import { releaseDay } from '@/api/tmdb';
 import { friendNews } from '@/friends/friendAlerts';
 import { friendRequests, myFriends } from '@/friends/friendsApi';
-import { freshSocial } from '@/friends/socialAlerts';
-import { myId } from '@/friends/socialApi';
+import { pushToken } from '@/friends/push';
+import { freshSocial, rememberSocial } from '@/friends/socialAlerts';
+import { myId, socialNews } from '@/friends/socialApi';
 import { newsRoute, newsText } from '@/lib/socialNews';
 import { today } from '@/lib/dates';
 import { applyNudges, notifyNow } from '@/lib/nudgeSchedule';
@@ -39,16 +40,21 @@ async function readSettings(): Promise<Settings> {
 }
 
 /**
- * A new friend request, someone saying yes, a like or a comment. Servers can't reach a closed app here, so
- * the phone asks.
+ * A new friend request, someone saying yes, a like or a comment. The phone asks, in the background and each
+ * time the app opens. Likes and comments come by push when this phone has given the server its address
+ * (src/friends/push.ts): then they're only noted here, so nothing is said twice.
  */
-async function friendAlerts(settings: Settings) {
+export async function friendAlerts(settings: { nudges: Pick<Settings['nudges'], 'friends'> }) {
   if (!settings.nudges.friends || !supabase) return;
   const { data } = await supabase.auth.getSession();
   if (!data.session) return;
   const [requests, friends] = await Promise.all([friendRequests(), myFriends()]);
   for (const n of await friendNews(requests, friends)) await notifyNow(n.id, n.title, n.body, '/friends');
   // Likes and comments on your entries, and replies after yours.
+  if (await pushToken()) {
+    await rememberSocial(await socialNews(null)).catch(() => {});
+    return;
+  }
   const me = await myId();
   for (const n of await freshSocial().catch(() => [])) {
     const { title, body } = newsText(n);

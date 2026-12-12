@@ -20,7 +20,8 @@ A project set up before lists or friends existed only needs the new parts: run [
 [suggestions.sql](suggestions.sql) for people you might know, then [entry-social.sql](entry-social.sql) for likes
 and comments on diary entries, then [comment-reactions.sql](comment-reactions.sql) for emoji reactions on comments,
 then [entry-reactions.sql](entry-reactions.sql) for emoji reactions on entries (run it again whenever entry-social.sql
-is run again), then [review-heading.sql](review-heading.sql) so a review's heading stays hidden with the review, in that order.
+is run again), then [review-heading.sql](review-heading.sql) so a review's heading stays hidden with the review, then
+[social-push.sql](social-push.sql) so likes and comments arrive at once (section 6), in that order.
 
 ## 3. Email codes (sign-up and forgot password)
 
@@ -73,6 +74,25 @@ Free projects pause after a week without activity. The private repo inigo-code/p
 reads this database once a day (`.github/workflows/keepalive.yml` there, which also covers Prompt Heart).
 It runs there because GitHub switches off scheduled workflows in a public repo after 60 days without a
 push. If the project moves, change its URL and publishable key in that file.
+
+## 6. Likes and comments at once (push)
+
+[social-push.sql](social-push.sql) does the server's part: when someone likes or comments, it tells each person it's
+news for on their own private Realtime channel (the website's bell listens there) and sends their phones a
+notification through Expo's push service, using `pg_net` (it turns that extension on). Its check is
+`checks/social-push.check.mjs`. The phone's part needs Firebase Cloud Messaging, once:
+
+1. [console.firebase.google.com](https://console.firebase.google.com) → **Add project** (`watch-heart`, Analytics off).
+2. **Add app → Android**, package `com.inigocode.watchheart`. Download `google-services.json` into the Watch Heart
+   folder and add `"googleServicesFile": "./google-services.json"` under `android` in app.json. (It isn't secret:
+   Firebase says it's safe to ship in an app.)
+3. **Project settings → Service accounts → Generate new private key**. That file *is* secret: don't commit it.
+   Run `npx eas-cli@latest credentials`, Android, production, **Google Service Account → Manage your Google
+   Service Account Key for Push Notifications (FCM V1)**, upload it, then delete the file.
+4. A new build (the native side changed). Phones on older builds keep the background check.
+
+Until all of this is done, nothing breaks: phones can't get a push address, so they keep asking the server
+each time the app opens and about twice a day.
 
 ## How sync works
 

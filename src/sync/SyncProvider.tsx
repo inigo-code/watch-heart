@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import type { ReactNode } from 'react';
 import { AppState } from 'react-native';
 
+import { dropPush, forgetPush } from '@/friends/push';
 import { useLists } from '@/lists/ListsProvider';
 import { SUPPORT_EMAIL } from '@/lib/app';
 import { cancelMovieNight } from '@/lib/movieNight';
@@ -393,6 +394,8 @@ export function SyncProvider({ children }: { children: ReactNode }) {
           throw new Error('Some changes haven’t reached the cloud yet. Connect to the internet and try again.');
         }
       }
+      // The phone's push address goes first, while still signed in, so the next person here gets no one's news.
+      await dropPush().catch(() => {});
       await client().auth.signOut({ scope: 'local' });
       forgetAccount();
       if (removeLocal) {
@@ -441,6 +444,7 @@ export function SyncProvider({ children }: { children: ReactNode }) {
       );
     }
     await c.auth.signOut({ scope: 'local' }).catch(() => {});
+    await forgetPush();
     forgetAccount();
     setState({ status: 'idle', error: null, lastSyncedAt: null });
   }, [client, userId, session, forgetAccount]);

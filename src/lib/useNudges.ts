@@ -3,13 +3,15 @@ import { AppState } from 'react-native';
 
 import { watchRegion } from '@/api/omdb';
 import { releaseDay } from '@/api/tmdb';
-import { startBackgroundCheck } from '@/lib/backgroundCheck';
+import { syncPush } from '@/friends/push';
+import { friendAlerts, startBackgroundCheck } from '@/lib/backgroundCheck';
 import { applyNudges } from '@/lib/nudgeSchedule';
 import { planNudges, releaseDue } from '@/lib/nudges';
 import { wantsCheck } from '@/lib/tracking';
 import { useTracker } from '@/lib/useTracker';
 import { useSettings } from '@/settings/SettingsProvider';
 import { useDiary } from '@/store/DiaryStore';
+import { useSync } from '@/sync/SyncProvider';
 
 // A moment after things settle, so a burst of changes schedules once.
 const SETTLE_MS = 3000;
@@ -33,6 +35,16 @@ export function useNudges(fresh: { title: string; sourceId: string } | null) {
     startBackgroundCheck().catch(() => {});
   }, []);
   const { episodes, picks, recap, releases } = settings.nudges;
+
+  // Likes and comments: by push where this phone can have it, and a look for news each time the app opens
+  // (friend requests too), so nothing waits for the background check.
+  // Signed in is having an email here; it changes when you sign in or out.
+  const { email: userId, authChecked } = useSync();
+  const friendsOn = settings.nudges.friends;
+  useEffect(() => {
+    if (!settingsReady || !authChecked) return;
+    void syncPush(friendsOn && !!userId).then(() => (userId && friendsOn ? friendAlerts({ nudges: { friends: true } }) : undefined)).catch(() => {});
+  }, [settingsReady, authChecked, friendsOn, userId, opened]);
 
   // Air dates for tracked shows, whenever the app opens, a few shows at a time.
   const refreshing = useRef(false);

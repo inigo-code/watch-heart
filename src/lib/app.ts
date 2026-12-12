@@ -50,6 +50,16 @@ export const DATA_SOURCES = {
 type Note = string | { text: string; fromApp: string };
 const NOTES: { id: string; items: Note[] }[] = [
   {
+    id: '1.9.16',
+    items: [
+      { text: 'Likes and comments from friends arrive the moment they’re posted', fromApp: '1.10.0' },
+      'Watch Heart looks for new likes, comments and friend requests each time you open it',
+      'Moving a show’s only viewing to Trash takes it off Watching too, and putting it back brings it back',
+      'The people you watched with, and the second buttons when you start, are now buttons instead of underlined words',
+      'An episode’s score now says it’s from TMDB',
+    ],
+  },
+  {
     id: '1.9.15',
     items: [
       'A new look: pictures lead like posters, and your own words are printed in a serif. Projector is a warm black, Paper a soft cream, with one gold',
