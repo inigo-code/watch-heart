@@ -13,7 +13,7 @@
       "bundleIdentifier": "com.inigocode.watchheart"
     },
     "android": {
-      "versionCode": 20,
+      "versionCode": 21,
       "package": "com.inigocode.watchheart",
       "allowBackup": false,
       "adaptiveIcon": {
