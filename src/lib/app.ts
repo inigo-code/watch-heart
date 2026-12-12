@@ -50,6 +50,10 @@ export const DATA_SOURCES = {
 type Note = string | { text: string; fromApp: string };
 const NOTES: { id: string; items: Note[] }[] = [
   {
+    id: '1.9.18',
+    items: ['Recap explains its gold frames: your busiest day’s posters, with their days in gold, as the line below says'],
+  },
+  {
     id: '1.9.17',
     items: ['The month’s name in the Diary stays easy to read on a bright picture'],
   },

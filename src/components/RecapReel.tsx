@@ -17,7 +17,8 @@ const GAP = 8;
 
 /**
  * The month (or year) in order (Poster and print): each title once, in the order you watched it, its poster with
- * the day under it. The busiest day's posters are ringed in gold. A poster opens its entry.
+ * the day under it. The busiest day's posters are ringed in gold, their days are gold, and the caption's gold "Busiest
+ * day" names it, so the frame explains itself. A poster opens its entry.
  */
 export function RecapReel({ entries, theme }: { entries: Entry[]; theme: Theme }) {
   const frames = useMemo(
@@ -47,12 +48,12 @@ export function RecapReel({ entries, theme }: { entries: Entry[]; theme: Theme }
               <Tap
                 onPress={() => router.push({ pathname: '/entry/[id]', params: { id: e.id } })}
                 accessibilityRole="button"
-                accessibilityLabel={`${e.title}, ${weekday} ${day} ${month}`}
+                accessibilityLabel={`${e.title}, ${weekday} ${day} ${month}${lit ? ', your busiest day' : ''}`}
                 style={[styles.frame, { borderColor: lit ? theme.accent : 'transparent' }]}
               >
                 <Poster uri={e.posterUrl} title={e.title} width={FRAME - 4} theme={theme} radius={5} />
               </Tap>
-              <Text style={[styles.code, { color: lit ? theme.text : theme.textMuted }]} maxFontSizeMultiplier={1.2} numberOfLines={1}>
+              <Text style={[styles.code, { color: lit ? theme.accent : theme.textMuted }]} maxFontSizeMultiplier={1.2} numberOfLines={1}>
                 {`${day} ${month}`}
               </Text>
             </View>
@@ -60,7 +61,8 @@ export function RecapReel({ entries, theme }: { entries: Entry[]; theme: Theme }
         }}
       />
       <Text style={[styles.caption, { color: theme.textMuted }]}>
-        {busiest ? `Busiest day ${busiestWords}, with ${busiest.count} viewings. ` : ''}
+        {busiest && <Text style={[styles.lit, { color: theme.accent }]}>Busiest day</Text>}
+        {busiest ? ` ${busiestWords}, with ${busiest.count} viewings. ` : ''}
         {frames.length === 1 ? 'One title' : `${frames.length} titles`}, in the order you watched them.
       </Text>
     </View>
@@ -74,4 +76,5 @@ const styles = StyleSheet.create({
   frame: { borderWidth: 2, borderRadius: 7, overflow: 'hidden' },
   code: { fontFamily: fonts.uiSemibold, fontSize: 12 },
   caption: { fontFamily: fonts.ui, fontSize: 13, lineHeight: 18 },
+  lit: { fontFamily: fonts.uiSemibold },
 });
