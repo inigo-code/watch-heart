@@ -79,7 +79,7 @@ Data types. For each one: **Collected: yes. Shared: no. Processed ephemerally: n
 | Photos and videos → Photos | Optional (profile photo) | App functionality |
 | App activity → Other user-generated content (diary entries, ratings, reviews, lists, watchlist, profile bio) | Optional (only with an account) | App functionality |
 | App activity → In-app search history (what you search is sent to TMDB and TVmaze to find titles) | Required | App functionality |
-| Device or other IDs (random install ID sent to Expo's update service) | Required | App functionality |
+| Device or other IDs (random install ID sent to Expo's update service; since 1.10.0 also the push address, given to Expo and Firebase Cloud Messaging while friend notifications are on) | Required | App functionality |
 
 Everything else is **not collected**: location, contacts, messages, financial, health, audio, files, calendar, web history, app interactions, crash logs, diagnostics and other device info.
 
