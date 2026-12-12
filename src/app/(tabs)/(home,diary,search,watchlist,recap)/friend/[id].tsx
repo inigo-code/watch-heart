@@ -386,7 +386,7 @@ const styles = StyleSheet.create({
   rowTitle: { fontSize: font.body, fontWeight: '700' },
   meta: { fontSize: font.footnote },
   spoiler: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  reviewText: { fontSize: font.body, lineHeight: 22 },
+  reviewText: { fontFamily: fonts.note, fontSize: 18, lineHeight: 24 },
   listRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 16 },
   listCard: { width: 150, gap: 4 },
   listName: { fontSize: font.footnote, fontWeight: '700' },

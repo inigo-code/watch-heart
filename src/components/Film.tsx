@@ -9,7 +9,7 @@ import { Text } from '@/components/AppText';
 import { Pop, Tap } from '@/components/Motion';
 import { useHaptic } from '@/lib/haptics';
 import { KIND_LABEL } from '@/lib/stats';
-import { font, fonts, kindColor } from '@/lib/theme';
+import { KIND_COLORS, font, fonts, kindColor } from '@/lib/theme';
 import type { Theme } from '@/lib/theme';
 import type { MediaKind } from '@/store/types';
 
@@ -54,7 +54,8 @@ const TMDB_POSTER = /^(https:\/\/image\.tmdb\.org\/t\/p\/)w\d+(\/.+)$/;
 const SIZES = [92, 154, 185, 342, 500, 780];
 
 /** A TMDB poster at the smallest size that's sharp drawn `width` points wide on this phone; other images as they are. */
-function sized(uri: string, width: number) {
+/** The TMDB size `Poster` asks for at this width, so another screen can fetch the same picture ahead. */
+export function sized(uri: string, width: number) {
   const m = uri.match(TMDB_POSTER);
   if (!m) return uri;
   const need = width * PixelRatio.get();
@@ -153,10 +154,11 @@ export function StarInput({ value, onChange, theme, size = 40 }: { value: number
 }
 
 /** FILM / SERIES / ANIME in typewriter caps, tinted per kind. */
-export function KindBadge({ kind, theme, small }: { kind: MediaKind; theme: Theme; small?: boolean }) {
-  const color = kindColor(kind, theme);
+/** `onPicture`: sitting on a still, so it takes the dark look's colour on a solid dark backing, readable on any picture. */
+export function KindBadge({ kind, theme, small, onPicture }: { kind: MediaKind; theme: Theme; small?: boolean; onPicture?: boolean }) {
+  const color = onPicture ? KIND_COLORS[kind] : kindColor(kind, theme);
   return (
-    <View style={[styles.badge, { borderColor: color + '88', backgroundColor: color + '1A' }, small && styles.badgeSmall]}>
+    <View style={[styles.badge, { borderColor: color + '88', backgroundColor: onPicture ? 'rgba(10,8,6,0.78)' : color + '1A' }, small && styles.badgeSmall]}>
       <Text style={[styles.badgeText, { color }, small && styles.badgeTextSmall]}>{KIND_LABEL[kind]}</Text>
     </View>
   );

@@ -142,5 +142,5 @@ const styles = StyleSheet.create({
   title: { fontFamily: fonts.uiBold, fontSize: font.title, lineHeight: 25 },
   marks: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 18 },
   spoiler: { flexDirection: 'row', alignItems: 'center', gap: 8, borderWidth: 1, borderRadius: 12, padding: 14 },
-  review: { fontFamily: fonts.ui, fontSize: font.body, lineHeight: 24 },
+  review: { fontFamily: fonts.note, fontSize: 20, lineHeight: 27 },
 });

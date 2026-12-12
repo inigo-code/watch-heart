@@ -2,6 +2,8 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
 import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Image } from 'expo-image';
+import { LinearGradient } from 'expo-linear-gradient';
 import { ActivityIndicator, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -225,27 +227,57 @@ export default function TrackScreen() {
           headerRight: () => (info ? <HeaderDisc plain icon="ellipsis-vertical" label="More for the whole show" onPress={() => setMenu(true)} /> : null),
         }}
       />
-      <View style={styles.head}>
-        <Poster uri={show.posterUrl} title={show.title} width={92} theme={theme} radius={6} />
-        <View style={{ flex: 1, gap: 6 }}>
-          <KindBadge kind={show.kind} theme={theme} small />
-          <Text style={[styles.title, { color: theme.text }]} numberOfLines={3}>
-            {show.title}
-          </Text>
-          {c ? (
-            <>
-              <Text style={[styles.note, { color: theme.textMuted }]}>
-                {c.seen} of {c.aired} aired episodes seen{c.total > c.aired ? `, ${c.total} announced` : ''}
+      {show.backdropUrl ? (
+        // Poster and print (DESIGN.md): the show's still leads, its title printed on it; the progress under it.
+        <>
+          <View style={[styles.still, { backgroundColor: theme.elevated }]}>
+            <Image source={show.backdropUrl} style={StyleSheet.absoluteFill} contentFit="cover" transition={200} accessible={false} />
+            <LinearGradient colors={['rgba(10,8,6,0)', 'rgba(10,8,6,0.55)', 'rgba(10,8,6,0.9)']} locations={[0.15, 0.5, 1]} style={StyleSheet.absoluteFill} />
+            <View style={styles.onStill}>
+              <KindBadge kind={show.kind} theme={theme} small onPicture />
+              <Text allowFontScaling={false} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.6} accessibilityRole="header" accessibilityLabel={show.title} style={styles.stillTitle}>
+                {show.title.toUpperCase()}
               </Text>
-              <View style={[styles.track, { backgroundColor: theme.elevated }]}>
-                <View style={[styles.fill, { width: `${c.aired ? (c.seen / c.aired) * 100 : 0}%`, backgroundColor: theme.accent }]} />
-              </View>
-            </>
-          ) : (
-            <Text style={[styles.note, { color: theme.textMuted }]}>Tick an episode to start tracking</Text>
-          )}
+            </View>
+          </View>
+          <View style={styles.progressBox}>
+            {c ? (
+              <>
+                <Text style={[styles.note, { color: theme.textMuted }]}>
+                  {c.seen} of {c.aired} aired episodes seen{c.total > c.aired ? `, ${c.total} announced` : ''}
+                </Text>
+                <View style={[styles.track, { backgroundColor: theme.elevated }]}>
+                  <View style={[styles.fill, { width: `${c.aired ? (c.seen / c.aired) * 100 : 0}%`, backgroundColor: theme.accent }]} />
+                </View>
+              </>
+            ) : (
+              <Text style={[styles.note, { color: theme.textMuted }]}>Tick an episode to start tracking</Text>
+            )}
+          </View>
+        </>
+      ) : (
+        <View style={styles.head}>
+          <Poster uri={show.posterUrl} title={show.title} width={92} theme={theme} radius={6} />
+          <View style={{ flex: 1, gap: 6 }}>
+            <KindBadge kind={show.kind} theme={theme} small />
+            <Text style={[styles.title, { color: theme.text }]} numberOfLines={3}>
+              {show.title}
+            </Text>
+            {c ? (
+              <>
+                <Text style={[styles.note, { color: theme.textMuted }]}>
+                  {c.seen} of {c.aired} aired episodes seen{c.total > c.aired ? `, ${c.total} announced` : ''}
+                </Text>
+                <View style={[styles.track, { backgroundColor: theme.elevated }]}>
+                  <View style={[styles.fill, { width: `${c.aired ? (c.seen / c.aired) * 100 : 0}%`, backgroundColor: theme.accent }]} />
+                </View>
+              </>
+            ) : (
+              <Text style={[styles.note, { color: theme.textMuted }]}>Tick an episode to start tracking</Text>
+            )}
+          </View>
         </View>
-      </View>
+      )}
 
       {(up || coming) && (
         <View style={[styles.next, { backgroundColor: theme.card, borderColor: theme.border }]}>
@@ -512,13 +544,17 @@ const styles = StyleSheet.create({
   dayBox: { gap: 8 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
   head: { flexDirection: 'row', gap: 14, alignItems: 'center' },
+  still: { height: 220, marginHorizontal: -16, marginTop: -16, overflow: 'hidden', justifyContent: 'flex-end' },
+  onStill: { paddingHorizontal: 16, paddingBottom: 14, gap: 6, alignItems: 'flex-start' },
+  stillTitle: { fontFamily: fonts.poster, fontSize: 44, lineHeight: 44, paddingTop: 4, color: '#FFFFFF', includeFontPadding: false, alignSelf: 'stretch', textShadowColor: 'rgba(0,0,0,0.45)', textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 6 },
+  progressBox: { gap: 6, marginTop: -4 },
   title: { fontFamily: fonts.uiBold, fontSize: font.title2, lineHeight: 29 },
   note: { fontFamily: fonts.ui, fontSize: font.caption, lineHeight: 16 },
   track: { height: 8, borderRadius: 4, overflow: 'hidden' },
   fill: { height: '100%', borderRadius: 4 },
   next: { flexDirection: 'row', alignItems: 'center', gap: 10, borderWidth: 1, borderRadius: 12, padding: 12 },
   nextText: { flex: 1, fontSize: font.body, fontWeight: '700' },
-  plus: { minHeight: 36, minWidth: 52, borderRadius: 18, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
+  plus: { minHeight: 44, minWidth: 56, borderRadius: 18, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
   plusText: { fontFamily: fonts.uiSemibold, fontSize: font.body },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   seasonChip: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 34, paddingHorizontal: 14, borderRadius: 17, borderWidth: 1 },

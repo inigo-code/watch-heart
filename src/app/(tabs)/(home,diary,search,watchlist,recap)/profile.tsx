@@ -144,7 +144,9 @@ function ProfileBody() {
         {!!settings.favourites[0]?.posterUrl && (
           <View style={[styles.banner, { height: insets.top + 300 }]} pointerEvents="none">
             <Image source={settings.favourites[0].posterUrl} style={StyleSheet.absoluteFill} contentFit="cover" blurRadius={28} cachePolicy="memory-disk" />
-            <LinearGradient colors={[theme.bg + '66', theme.bg + 'B3', theme.bg]} locations={[0, 0.55, 1]} style={StyleSheet.absoluteFill} />
+            <LinearGradient colors={[theme.bg + '66', theme.bg + 'B3', theme.bg]} locations={[0, 0.55, 0.97]} style={StyleSheet.absoluteFill} />
+            {/* The gradient can stop a fraction of a pixel short, leaving a row of picture as a line in Paper. */}
+            <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 2, backgroundColor: theme.bg }} />
           </View>
         )}
         {/* Who */}

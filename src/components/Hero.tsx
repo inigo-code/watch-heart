@@ -61,7 +61,9 @@ export function Hero({ t, theme, topInset = 0, onPoster, scrollY, pending, child
           {backdrop && <Image source={backdrop} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="memory-disk" transition={250} blurRadius={t.backdropUrl ? 0 : 18} />}
         </Animated.View>
         {/* A light shade at the top for the back button, the picture clear through the middle, then the lights go down. */}
-        <LinearGradient colors={['rgba(0,0,0,0.4)', 'transparent', 'transparent', theme.bg]} locations={[0, 0.22, 0.5, 1]} style={StyleSheet.absoluteFill} />
+        <LinearGradient colors={['rgba(0,0,0,0.4)', 'transparent', 'transparent', theme.bg]} locations={[0, 0.22, 0.5, 0.97]} style={StyleSheet.absoluteFill} />
+        {/* The gradient can stop a fraction of a pixel short, leaving a dark row of picture across the title in Paper. */}
+        <View style={[styles.seam, { backgroundColor: theme.bg }]} />
       </View>
       <View style={styles.row}>
         {onPoster ? (
@@ -117,6 +119,7 @@ const styles = StyleSheet.create({
   ghost: { position: 'absolute', left: 0, top: '22%', bottom: '22%', borderRadius: 4 },
   row: { flexDirection: 'row', gap: 14, paddingHorizontal: 16, marginTop: -84, alignItems: 'flex-end' },
   poster: { borderWidth: StyleSheet.hairlineWidth, boxShadow: '0 8px 24px rgba(0,0,0,0.5)' },
+  seam: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 2 },
   posterBadge: { position: 'absolute', right: 6, bottom: 6, width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   info: { flex: 1, gap: 4, paddingBottom: 2 },
   title: { fontFamily: fonts.uiBold, fontSize: 26, lineHeight: 32, includeFontPadding: false },

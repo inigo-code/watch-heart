@@ -182,7 +182,7 @@ const styles = StyleSheet.create({
   review: { borderWidth: 1, borderRadius: 12, padding: 12, gap: 8 },
   reviewHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   reviewWho: { fontSize: font.footnote, fontWeight: '700' },
-  reviewText: { fontSize: font.body, lineHeight: 22 },
+  reviewText: { fontFamily: fonts.note, fontSize: 18, lineHeight: 24 },
   spoiler: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   lists: { gap: 8 },
   listChip: { flexDirection: 'row', alignItems: 'center', gap: 8, borderWidth: 1, borderRadius: 10, paddingHorizontal: 12, minHeight: 48 },

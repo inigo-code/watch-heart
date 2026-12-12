@@ -16,6 +16,7 @@ import { Stars } from '@/components/Film';
 import { Hero, heroHeight } from '@/components/Hero';
 import { AddToList } from '@/components/lists/AddToList';
 import { MovieNightCard, MovieNightSheet, useMovieNights } from '@/components/MovieNight';
+import { ProgrammeNote } from '@/components/ProgrammeNote';
 import { SectionLabel } from '@/components/SectionLabel';
 import { TitleExtras } from '@/components/TitleExtras';
 import { Synopsis, TitleMore, useAbout } from '@/components/title/AboutTitle';
@@ -24,6 +25,8 @@ import { useConfirm, watchlistAsk } from '@/components/Confirm';
 import { useToast } from '@/components/Toast';
 import { TopScrim } from '@/components/TopScrim';
 import { dayWord, friendlyDate } from '@/lib/dates';
+import { hasReview, reviewLine } from '@/lib/review';
+import { plainText } from '@/lib/richText';
 import { useQuickLog } from '@/lib/useQuickLog';
 import { font, fonts, useTheme } from '@/lib/theme';
 import type { Theme } from '@/lib/theme';
@@ -179,6 +182,28 @@ export default function TitleScreen() {
           {viewings.length > 0 && (
             <View style={styles.block}>
               <SectionLabel theme={theme}>In your diary, {viewings.length === 1 ? 'seen once' : viewings.length === 2 ? 'seen twice' : `seen ${viewings.length} times`}</SectionLabel>
+              {(() => {
+                // Your newest words about it, as a programme note; the viewings under it stay the record.
+                const noted = viewings
+                  .filter(hasReview)
+                  .sort((x, y) => Number(x.undated) - Number(y.undated) || y.watchedOn.localeCompare(x.watchedOn))[0];
+                if (!noted) return null;
+                const day = noted.undated ? 'date unknown' : friendlyDate(noted.watchedOn);
+                const words = plainText(noted.review).replace(/\s+/g, ' ').trim() || reviewLine(noted);
+                return (
+                  <ProgrammeNote
+                    theme={theme}
+                    label={`Your note, ${noted.season ? `Season ${noted.season}, ` : ''}${day}`}
+                    rating={noted.rating}
+                    liked={noted.liked}
+                    words={words}
+                    spoilers={noted.spoilers}
+                    onPress={() => router.push({ pathname: '/entry/[id]', params: { id: noted.id } })}
+                    accessibilityLabel={`Your note from ${day}${noted.spoilers ? ', has spoilers' : `: ${words}`}. Opens the entry.`}
+                    style={styles.note}
+                  />
+                );
+              })()}
               {viewings.map((v) => (
                 <View key={v.id} style={[styles.viewing, { backgroundColor: theme.card, borderColor: theme.border }]}>
                   <Pressable
@@ -186,7 +211,7 @@ export default function TitleScreen() {
                     accessibilityRole="button"
                     style={styles.viewingOpen}
                   >
-                  <Ionicons name="ticket-outline" size={16} color={theme.accent} />
+                  <Ionicons name="calendar-outline" size={16} color={theme.accent} />
                   <Text style={[styles.viewingDate, { color: theme.text }]}>{v.season ? `Season ${v.season}, ` : ''}
                     {v.undated ? 'Date unknown' : friendlyDate(v.watchedOn)}
                   </Text>
@@ -294,6 +319,7 @@ const styles = StyleSheet.create({
   },
   toolText: { fontFamily: fonts.uiSemibold, fontSize: font.caption },
   block: { gap: 10 },
+  note: { marginBottom: 6 },
   viewing: { flexDirection: 'row', alignItems: 'center', gap: 4, borderWidth: 1, borderRadius: 10, paddingLeft: 12 },
   viewingOpen: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 48 },
   viewingDelete: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },

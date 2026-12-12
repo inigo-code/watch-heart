@@ -163,16 +163,26 @@ export default function WatchlistScreen() {
       <ContinueWatching items={watchlist} theme={theme} hidden={view !== 'watching'} />
       {view === 'next' && queue.length > 0 && (
         <>
+          {/* The screen's one flat gold block (DESIGN.md): the whole block is the button. */}
           <Tap
             onPress={spin}
             disabled={!shown.length}
             accessibilityRole="button"
-            style={[styles.pickBtn, { backgroundColor: theme.accent }]}
+            accessibilityLabel={`Can’t decide? Pick for me, from ${shown.length} ${shown.length === 1 ? 'title' : 'titles'}`}
+            style={[styles.pickBlock, { backgroundColor: theme.accent }]}
           >
-            <MaterialCommunityIcons name="dice-5-outline" size={22} color={theme.accentText} />
-            <Text style={[styles.pickText, { color: theme.accentText }]} numberOfLines={1}>
-              Can’t decide? Pick for me
-            </Text>
+            <View style={styles.pickWords}>
+              <Text style={[styles.pickTitle, { color: theme.accentText }]}>Can’t decide?</Text>
+              <Text style={[styles.pickSub, { color: theme.accentText }]}>
+                {shown.length === 1 ? 'Your one title, picked for tonight.' : `One of ${shown.length === queue.length ? 'your' : 'these'} ${shown.length}, picked for tonight.`}
+              </Text>
+            </View>
+            <View style={[styles.pickBtn, { backgroundColor: theme.accentText }]}>
+              <MaterialCommunityIcons name="dice-5-outline" size={20} color={theme.accent} />
+              <Text style={[styles.pickText, { color: theme.accent }]} numberOfLines={1}>
+                Pick for me
+              </Text>
+            </View>
           </Tap>
           <View style={styles.toolbar}>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips} style={styles.chipScroll}>
@@ -386,8 +396,12 @@ const styles = StyleSheet.create({
   // The gold word is a span a little taller than the line; the gap keeps it off the line below.
   titleBlock: { flex: 1, gap: 4 },
   sub: { fontFamily: fonts.ui, fontSize: font.footnote },
-  pickBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, minHeight: 50, paddingVertical: 12, borderRadius: 25 },
-  pickText: { fontFamily: fonts.uiSemibold, fontSize: font.footnote },
+  pickBlock: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: 16, borderRadius: 18 },
+  pickWords: { flexGrow: 1, flexShrink: 1, flexBasis: 160, gap: 2 },
+  pickTitle: { fontFamily: fonts.uiBold, fontSize: 20, lineHeight: 25 },
+  pickSub: { fontFamily: fonts.uiMedium, fontSize: font.footnote, opacity: 0.9 },
+  pickBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 48, paddingHorizontal: 18, borderRadius: 24 },
+  pickText: { fontFamily: fonts.uiBold, fontSize: font.body },
   toolbar: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   headRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   listsBtn: { flexShrink: 0, flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 48, paddingHorizontal: 16, borderRadius: 24 },

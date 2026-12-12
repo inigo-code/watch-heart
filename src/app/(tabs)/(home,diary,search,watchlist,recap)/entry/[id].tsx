@@ -359,7 +359,7 @@ const styles = StyleSheet.create({
   unrated: { fontFamily: fonts.ticket, fontSize: font.body },
   progress: { fontFamily: fonts.ticket, fontSize: font.footnote },
   reviewWrap: { gap: 8 },
-  review: { fontSize: font.headline, lineHeight: 26 },
+  review: { fontFamily: fonts.note, fontSize: 21, lineHeight: 28 },
   spoiler: { flexDirection: 'row', alignItems: 'center', gap: 10, borderWidth: 1, borderRadius: 10, padding: 16 },
   spoilerText: { fontFamily: fonts.ui, fontSize: font.body },
   tags: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },

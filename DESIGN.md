@@ -164,6 +164,17 @@ Five tabs with Watch Heart's own icons (Home, Diary, Find, Watchlist, Recap); th
 Tokens (`src/lib/theme.ts`: warm black, cream, gold `#F5B53D`, `paper*`, `fonts.poster/heading/number/note`,
 `pageTitle`, `bigNumber`), Instrument Serif loaded, page titles in sentence-case bold sans (Diary, Find, Watchlist,
 Recap, set-up), big numbers in bold sans (Diary, Recap, profile, friend, lists, Episodes, Log, ratings, scores), Home's
-hero and This week. Still in the cinema look, to be redrawn: the Diary's tickets and month reels, the title page's
-note, Log and the LOGGED stamp, the Watchlist's Pick for me block, Episodes' still, Recap's layout, story cards, the
-widget (its fonts are native and need a new build).
+Up next hero and plain This week, the Diary as rows under a month band (`DiaryRow`, `MonthBand`), the title page's
+programme note (`ProgrammeNote`: your newest review on cream above the viewing rows), the Log flourish (`LoggedStamp`:
+the poster lifts and your note slides out from under it), the Watchlist's Pick for me as the screen's one gold block,
+Episodes led by the show's still with its title in poster capitals, and reviews in the serif (entry, friend, friend's
+entry, friends on a title; italic runs use the serif's italic).
+
+Left as they were, on purpose: the title page has no rating bars (there is no per-title rating spread to draw, and
+inventing one would lie), Recap keeps its order (it is mostly the story maker; moving the numbers up pushes the share
+preview off screen), small ticket labels on the entry page keep the typewriter face until that page is redrawn, and the
+widget keeps its native fonts until the next app build.
+
+watchheart.in has the same look by hand (it has its own CSS, not the app's theme): the tokens and gold, Instrument
+Serif, page titles and numbers in bold sans, Home's Up next hero and plain This week, Diary rows under month bands,
+the title page's notes, the Watchlist's gold block, and reviews in the serif.
