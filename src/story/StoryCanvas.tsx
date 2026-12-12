@@ -167,14 +167,9 @@ function Masthead({ p, title, subtitle, count, compact }: { p: Palette; title: s
   );
 }
 
-function Holes({ color, count }: { color: string; count: number }) {
-  return (
-    <View style={styles.holes}>
-      {Array.from({ length: count }, (_, i) => (
-        <View key={i} style={[styles.hole, { backgroundColor: color }]} />
-      ))}
-    </View>
-  );
+/** Where the strip's sprocket rows were: the same height, so `stripFit`'s sums still hold. */
+function Edge() {
+  return <View style={styles.edge} />;
 }
 
 function StoryStars({ rating, size, color }: { rating: number; size: number; color: string }) {
@@ -220,13 +215,13 @@ function More({ n, w, p }: { n: number; w: number; p: Palette }) {
 
 type LayoutProps = { p: Palette; entries: Entry[]; total: number; options: StoryOptions; area: number; settled: (u: string) => void };
 
-/** Posters in the frames of a strip of film, sprocket holes above and below. */
+/** Posters (the layout once called Film strip): every title's poster in rows, stars and heart under each. */
 function Strip({ p, entries, total, options, area, settled }: LayoutProps) {
   const { w, gap, label } = stripFit(total, options.ratings, area);
   const extra = total - entries.length;
   return (
-    <View style={[styles.strip, { backgroundColor: p.strip }]}>
-      <Holes color={p.bg[0]} count={16} />
+    <View style={styles.strip}>
+      <Edge />
       <View style={[styles.stripGrid, { gap }]}>
         {entries.map((e, i) => (
           <View key={e.id} style={{ width: w, alignItems: 'center' }}>
@@ -242,12 +237,12 @@ function Strip({ p, entries, total, options, area, settled }: LayoutProps) {
         ))}
         {extra > 0 && <More n={extra} w={w} p={p} />}
       </View>
-      <Holes color={p.bg[0]} count={16} />
+      <Edge />
     </View>
   );
 }
 
-/** One ticket stub per title: the day, the title, the stars. */
+/** A list (the layout once called Tickets): one row per title, the day, the poster, the title, the stars. */
 function Tickets({ p, entries, total, options, settled }: LayoutProps) {
   const extra = total - entries.length;
   return (
@@ -352,14 +347,13 @@ function StatsBar({ p, stats }: { p: Palette; stats: ReturnType<typeof computeSt
 const styles = StyleSheet.create({
   canvas: { width: STORY_W, height: STORY_H, overflow: 'hidden' },
   inner: { flex: 1, paddingTop: SAFE_TOP, paddingBottom: SAFE_BOTTOM - 24, paddingHorizontal: PAD, gap: 12 },
-  // Clips anything too tall; spans the full width so the film strip can run edge to edge.
+  // Clips anything too tall; spans the full width so the poster rows can run edge to edge.
   middle: { flex: 1, justifyContent: 'center', overflow: 'hidden', marginHorizontal: -PAD, paddingHorizontal: PAD },
   masthead: { alignItems: 'center' },
   kicker: { marginBottom: 6 },
   title: { fontFamily: fonts.display, letterSpacing: 2, includeFontPadding: false, marginTop: 2 },
   subtitle: { ...CARD_TYPE.kicker, letterSpacing: 1.6 },
-  holes: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 6 },
-  hole: { width: 9, height: 6, borderRadius: 1.5 },
+  edge: { height: 6 },
   strip: { marginHorizontal: -PAD, paddingVertical: 6, gap: 8 },
   stripGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', paddingHorizontal: PAD + 10 },
   stripMeta: { flexDirection: 'row', alignItems: 'center', gap: 2, height: STARS_H },
@@ -368,17 +362,17 @@ const styles = StyleSheet.create({
   noPosterText: { fontFamily: fonts.display, textAlign: 'center' },
   more: { borderWidth: 1, borderStyle: 'dashed', borderRadius: 3, alignItems: 'center', justifyContent: 'center' },
   moreText: { fontFamily: fonts.display },
-  ticket: { flexDirection: 'row', alignItems: 'center', gap: 8, height: TICKET_H, borderWidth: 1, borderRadius: 6, paddingRight: 8, overflow: 'hidden' },
+  ticket: { flexDirection: 'row', alignItems: 'center', gap: 8, height: TICKET_H, borderWidth: 1, borderRadius: 10, paddingRight: 8, overflow: 'hidden' },
   ticketStub: { width: 34, alignItems: 'center' },
   ticketDay: { fontFamily: fonts.display, fontSize: 22, lineHeight: 22, includeFontPadding: false },
   ticketMonth: { ...CARD_TYPE.small },
-  ticketTear: { alignSelf: 'stretch', borderLeftWidth: 1, borderStyle: 'dashed', marginLeft: -4 },
+  ticketTear: { alignSelf: 'stretch', borderLeftWidth: 1, marginLeft: -4 },
   ticketTitle: { fontSize: 14, fontWeight: '800' },
   ticketMeta: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   ticketProgress: { ...CARD_TYPE.small, flexShrink: 1 },
   andMore: { ...CARD_TYPE.label, lineHeight: MORE_H - TICKET_GAP, letterSpacing: 1.5, textAlign: 'center' },
   favTitle: { fontFamily: fonts.display, fontSize: 28, lineHeight: 30, textAlign: 'center', letterSpacing: 1, includeFontPadding: false },
-  quote: { ...CARD_TYPE.body, textAlign: 'center', fontStyle: 'italic', paddingHorizontal: 10 },
+  quote: { ...CARD_TYPE.quote, textAlign: 'center', paddingHorizontal: 10 },
   restRow: { flexDirection: 'row', justifyContent: 'center', gap: 5, marginTop: 2 },
   statsWrap: { gap: 6 },
   statsRow: { flexDirection: 'row', borderTopWidth: 1, borderBottomWidth: 1, paddingVertical: 6 },

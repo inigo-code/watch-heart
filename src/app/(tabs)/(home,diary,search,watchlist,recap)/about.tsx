@@ -6,7 +6,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text } from '@/components/AppText';
 import { BrandTitle } from '@/components/BrandTitle';
 import { HeartAppsCard } from '@/components/HeartApps';
-import { Sprockets } from '@/components/Film';
 import { Row, Section } from '@/components/SettingsUI';
 import { useToast } from '@/components/Toast';
 import { UpdateCard } from '@/components/UpdateRow';
@@ -22,7 +21,6 @@ export default function AboutScreen() {
   return (
     <ScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 32 }]}>
       <View style={[styles.card, { backgroundColor: theme.dark ? '#000000' : theme.text }]}>
-        <Sprockets color={theme.bg} count={14} hole={6} />
         <View style={styles.cardBody}>
           <BrandTitle theme={{ ...theme, text: theme.dark ? theme.text : theme.bg, accent: theme.accentOnDark }} size={44} />
           <Text style={[styles.tagline, { color: theme.accentOnDark }]}>{APP_TAGLINE}</Text>
@@ -37,7 +35,6 @@ export default function AboutScreen() {
             <Text style={styles.familyText}>A Heart App</Text>
           </Pressable>
         </View>
-        <Sprockets color={theme.bg} count={14} hole={6} />
       </View>
 
       <UpdateCard theme={theme} />
@@ -86,7 +83,7 @@ export default function AboutScreen() {
 
 const styles = StyleSheet.create({
   content: { padding: 16, gap: 24 },
-  card: { borderRadius: 6, paddingVertical: 8, gap: 12 },
+  card: { borderRadius: 18, paddingVertical: 12, gap: 12 },
   cardBody: { alignItems: 'center', gap: 6, paddingVertical: 14 },
   tagline: { fontFamily: fonts.uiSemibold, fontSize: font.caption },
   // On the card that stays dark in both looks.

@@ -6,7 +6,7 @@ import { Image, StyleSheet, View } from 'react-native';
 
 import { Text } from '@/components/AppText';
 import { CardBrand } from '@/components/BrandTitle';
-import { admit, namesLine } from '@/lib/companions';
+import { namesLine, party } from '@/lib/companions';
 import { friendlyDate } from '@/lib/dates';
 import { headingOf } from '@/lib/review';
 import { plainText } from '@/lib/richText';
@@ -116,7 +116,7 @@ export const ReviewCard = forwardRef<StoryHandle, Props>(function ReviewCard({ e
         )}
 
         <View style={styles.spacer} />
-        <CardStub p={p} left={admit(entry.companions?.length ?? 0)} right={friendlyDate(entry.watchedOn).toUpperCase()} />
+        <CardStub p={p} left={party(entry.companions?.length ?? 0)} right={friendlyDate(entry.watchedOn).toUpperCase()} />
         <CardBrand color={p.muted} style={styles.brand} />
       </View>
     </View>
@@ -137,8 +137,8 @@ const styles = StyleSheet.create({
   title: { fontFamily: fonts.display, fontSize: 38, lineHeight: 38, textAlign: 'center', letterSpacing: 1, includeFontPadding: false },
   meta: { ...CARD_TYPE.label, textAlign: 'center' },
   rating: { flexDirection: 'row', alignItems: 'center', marginTop: 8 },
-  heading: { fontFamily: fonts.ticketBold, fontSize: 15, lineHeight: 20, textAlign: 'center', marginTop: 12, paddingHorizontal: 6 },
-  review: { ...CARD_TYPE.body, textAlign: 'center', fontStyle: 'italic', marginTop: 10 },
+  heading: { fontFamily: fonts.uiBold, fontSize: 16, lineHeight: 21, textAlign: 'center', marginTop: 12, paddingHorizontal: 6 },
+  review: { ...CARD_TYPE.quote, fontSize: 18, lineHeight: 23, textAlign: 'center', marginTop: 10 },
   reviewUnder: { marginTop: 4, opacity: 0.85 },
   spacer: { flexGrow: 1 },
   brand: { marginTop: 10 },

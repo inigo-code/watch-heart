@@ -58,12 +58,12 @@ export type ReviewFit = { size: number; lineHeight: number; paragraphs: string[]
  * The size for a review in a `width` × `height` box: the largest from `max` down to `min` (in half points) that it
  * fits at. If it doesn't fit even at `min`, as many words as fit, ending in "…", with `cut` set.
  */
-export function fitReview(review: string, width: number, height: number, max = 16, min = 12): ReviewFit {
+export function fitReview(review: string, width: number, height: number, max = 16, min = 12, em = 0.6): ReviewFit {
   const paragraphs = paragraphsOf(review);
   const at = (size: number) => {
     const lineHeight = Math.round(size * 1.45);
     // A little slack on the width, so the phone's own wrapping never needs a line the count didn't.
-    return { lineHeight, cols: Math.floor((width * 0.97) / (size * 0.6)), rows: Math.floor(height / lineHeight) };
+    return { lineHeight, cols: Math.floor((width * 0.97) / (size * em)), rows: Math.floor(height / lineHeight) };
   };
   for (let size = max; size >= min; size -= 0.5) {
     const { lineHeight, cols, rows } = at(size);

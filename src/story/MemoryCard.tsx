@@ -6,7 +6,7 @@ import { Image, StyleSheet, View } from 'react-native';
 
 import { Text } from '@/components/AppText';
 import { CardBrand } from '@/components/BrandTitle';
-import { admit, namesLine } from '@/lib/companions';
+import { namesLine, party } from '@/lib/companions';
 import { friendlyDate } from '@/lib/dates';
 import { DEVICES } from '@/lib/viewing';
 import { fonts } from '@/lib/theme';
@@ -104,22 +104,13 @@ const SPOTS = {
   tl: { left: 10, top: 10, transform: [{ rotate: '4deg' }] },
 } as const;
 
-const HOLES = 11;
-
-/** A strip of sprocket holes, for the top and bottom of the frame. */
-function Sprockets({ color }: { color: string }) {
-  return (
-    <View style={styles.sprockets}>
-      {Array.from({ length: HOLES }, (_, i) => (
-        <View key={i} style={[styles.hole, { backgroundColor: color }]} />
-      ))}
-    </View>
-  );
-}
+/** The print's border: cream on dark palettes, the card's own ground on light ones. */
+const printColor = (p: { light?: boolean; card: string }) => (p.light ? p.card : '#F4EEE4');
 
 /**
- * A memory: your own photo from the night (the cinema, the people you went with) in a film frame, with the
- * title, who was there, the date and your stars on a ticket stub. The photo only lives in the story.
+ * A memory: your own photo from the night (the cinema, the people you went with) as a print, with the title,
+ * who was there, your words in the serif, your stars, and who and when at the foot. The photo only lives in the
+ * story.
  */
 export const MemoryCard = forwardRef<StoryHandle, Props>(function MemoryCard({ entry, photo, palette, kicker: own, caption, poster = 'br', filter = 'none', onReady }, ref) {
   const p = PALETTES[palette];
@@ -145,8 +136,7 @@ export const MemoryCard = forwardRef<StoryHandle, Props>(function MemoryCard({ e
       <View style={styles.inner}>
         <CardKicker p={p} style={styles.kicker}>★ {kicker} ★</CardKicker>
 
-        <View style={[styles.frame, { backgroundColor: p.strip, borderColor: p.muted + '55' }]}>
-          <Sprockets color={p.bg[0]} />
+        <View style={[styles.frame, { backgroundColor: printColor(p), borderColor: p.muted + '55' }]}>
           <View style={[styles.photo, { backgroundColor: p.card }]}>
             {photo ? (
               <>
@@ -162,7 +152,7 @@ export const MemoryCard = forwardRef<StoryHandle, Props>(function MemoryCard({ e
               </View>
             )}
             {spot && entry.posterUrl && (
-              <View style={[styles.poster, SPOTS[spot], { borderColor: p.strip }]}>
+              <View style={[styles.poster, SPOTS[spot], { borderColor: printColor(p) }]}>
                 <Image
                   source={{ uri: sharp(entry.posterUrl, 56) }}
                   style={StyleSheet.absoluteFill}
@@ -174,7 +164,6 @@ export const MemoryCard = forwardRef<StoryHandle, Props>(function MemoryCard({ e
               </View>
             )}
           </View>
-          <Sprockets color={p.bg[0]} />
         </View>
 
         <Text allowFontScaling={false} style={[styles.title, { color: p.text }]} numberOfLines={2}>
@@ -198,7 +187,7 @@ export const MemoryCard = forwardRef<StoryHandle, Props>(function MemoryCard({ e
         )}
 
         <View style={styles.spacer} />
-        <CardStub p={p} left={admit(entry.companions?.length ?? 0)} right={friendlyDate(entry.watchedOn).toUpperCase()} />
+        <CardStub p={p} left={party(entry.companions?.length ?? 0)} right={friendlyDate(entry.watchedOn).toUpperCase()} />
         <CardBrand color={p.muted} style={styles.brand} />
       </View>
     </View>
@@ -210,14 +199,13 @@ const styles = StyleSheet.create({
   inner: { flex: 1, paddingTop: 54, paddingBottom: 32, paddingHorizontal: 24, alignItems: 'center', gap: 8 },
   kicker: { marginBottom: 4 },
   // The frame gives up height first, so a long title or many names never push the stub off the card.
-  frame: { alignSelf: 'stretch', flexShrink: 1, borderRadius: 6, borderWidth: 1, paddingHorizontal: 10, paddingVertical: 6, gap: 6, transform: [{ rotate: '-1.5deg' }], boxShadow: '0 16px 36px rgba(0,0,0,0.6)' },
-  sprockets: { flexDirection: 'row', justifyContent: 'space-between' },
-  hole: { width: 12, height: 8, borderRadius: 2 },
+  // A print: an even border on three sides and a deeper one below, as a photo from the night would have.
+  frame: { alignSelf: 'stretch', flexShrink: 1, borderRadius: 4, borderWidth: 1, paddingHorizontal: 10, paddingTop: 10, paddingBottom: 26, transform: [{ rotate: '-1.5deg' }], boxShadow: '0 16px 36px rgba(0,0,0,0.6)' },
   photo: { flexBasis: 360, flexShrink: 1, minHeight: 200, borderRadius: 3, overflow: 'hidden' },
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 8 },
   emptyText: { ...CARD_TYPE.label, letterSpacing: 2 },
   poster: { position: 'absolute', width: 56, height: 84, borderRadius: 4, borderWidth: 2, overflow: 'hidden' },
-  caption: { ...CARD_TYPE.body, textAlign: 'center', fontStyle: 'italic' },
+  caption: { ...CARD_TYPE.quote, fontSize: 18, lineHeight: 23, textAlign: 'center' },
   title: { fontFamily: fonts.display, fontSize: 32, lineHeight: 33, textAlign: 'center', letterSpacing: 1, includeFontPadding: false, marginTop: 10 },
   meta: { ...CARD_TYPE.label, textAlign: 'center' },
   rating: { flexDirection: 'row', alignItems: 'center', gap: 1 },

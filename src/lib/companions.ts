@@ -50,5 +50,5 @@ export function namesLine(names: string[]): string {
 
 const NUMBERS = ['ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN', 'EIGHT', 'NINE', 'TEN'];
 
-/** The ticket stub: "ADMIT ONE" alone, "ADMIT THREE" with two friends. */
-export const admit = (companions: number) => `ADMIT ${NUMBERS[companions] ?? String(companions + 1)}`;
+/** Who was there, for the foot of a story card: "JUST ME" alone, "THE THREE OF US" with two friends. */
+export const party = (companions: number) => (companions <= 0 ? 'JUST ME' : `THE ${NUMBERS[companions] ?? String(companions + 1)} OF US`);

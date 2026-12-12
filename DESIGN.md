@@ -171,13 +171,16 @@ Episodes led by the show's still with its title in poster capitals, reviews in t
 entry, friends on a title; italic runs use the serif's italic), empty pages as one dashed poster slot with the tab's
 icon and one gold button (`EmptyScene`), the entry page's viewing as a plain card (the day as a big number beside
 what you noted, sentence case, no typewriter), and Recap's titles as a poster row "In the order you watched" with the
-day under each and the busiest day ringed in gold (`RecapReel`, no black strip or sprockets).
+day under each and the busiest day ringed in gold (`RecapReel`, no black strip or sprockets). Stage 5: a planned
+watch is a plain card with its day as a big number (`MovieNightCard`), About's header card lost its sprocket edges,
+and story cards set labels in bold sans capitals and your words in the serif (`CARD_TYPE.body`/`quote`); the month's
+story layouts are Posters and List (stored values `strip` and `tickets` kept), the memory is a cream-bordered print,
+and a card's foot is a hairline with who was there (`party()`: JUST ME, THE THREE OF US) and the day. `fitReview`
+counts the serif at 0.5 em. Nothing in the app uses Courier now except the widget (native, until the next build).
 
 Left as they were, on purpose: the title page has no rating bars (there is no per-title rating spread to draw, and
 inventing one would lie), Recap keeps its order (it is mostly the story maker; moving the numbers up pushes the share
-preview off screen), the story card's layouts (Film strip, Tickets, Spotlight) stay as choices for the shared picture, the
-About page keeps its sprocket edge, a planned movie night stays a ticket, and the widget keeps its native fonts until
-the next app build.
+preview off screen), and the widget keeps its native fonts until the next app build.
 
 watchheart.in has the same look by hand (it has its own CSS, not the app's theme): the tokens and gold, Instrument
 Serif, page titles and numbers in bold sans, Home's Up next hero and plain This week, Diary rows under month bands,

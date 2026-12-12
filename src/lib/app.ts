@@ -50,6 +50,19 @@ export const DATA_SOURCES = {
 type Note = string | { text: string; fromApp: string };
 const NOTES: { id: string; items: Note[] }[] = [
   {
+    id: '1.9.15',
+    items: [
+      'A new look: pictures lead like posters, and your own words are printed in a serif. Projector is a warm black, Paper a soft cream, with one gold',
+      'Home opens on what’s up next with its picture, and This week is a plain row of days',
+      'The Diary is a list under each month, with the month’s best picture at the top. Everything the tickets showed is still there',
+      'A title’s page shows your newest review as a note, and when you log something your note slides out from under its poster',
+      'Pick for me is a gold block on the Watchlist, Episodes opens on the show’s picture, and Recap shows your titles in the order you watched',
+      'Empty pages, a viewing’s page, planned watches, About and story cards are redrawn to match, without tickets or film strips',
+      'Story layouts are now Posters, List and Spotlight, and the foot of a card says who you watched with',
+      'Fixed a thin line across a title’s picture in Paper',
+    ],
+  },
+  {
     id: '1.9.14',
     items: [
       'Story cards are easier to read: the top line sits on its own label over the poster, and the small print, your review and the ticket stub are all bigger',

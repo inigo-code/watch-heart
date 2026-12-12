@@ -1,52 +1,23 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image as Picture } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Image, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Text } from '@/components/AppText';
 import { Tap } from '@/components/Motion';
 import { Poster, KindBadge, Stars } from '@/components/Film';
 import { dayParts, monthName } from '@/lib/dates';
-import { KIND_COLORS, bigNumber, font, fonts, kindColor } from '@/lib/theme';
+import { bigNumber, font, fonts } from '@/lib/theme';
 import type { Theme } from '@/lib/theme';
-import type { Entry, MediaKind } from '@/store/types';
+import type { Entry } from '@/store/types';
 import { hasReview, reviewLine } from '@/lib/review';
 import { plainProgress } from '@/lib/tracking';
 import { useSettings } from '@/settings/SettingsProvider';
 
-const NOTCH = 14;
-const PAPER_PRINT = require('../../assets/ticket-paper.png');
-
-/** Mixes `b` into `a` (both #RRGGBB) by `t`. */
-function mix(a: string, b: string, t: number) {
-  const c = (hex: string, i: number) => parseInt(hex.slice(1 + i * 2, 3 + i * 2), 16);
-  return `#${[0, 1, 2].map((i) => Math.round(c(a, i) + (c(b, i) - c(a, i)) * t).toString(16).padStart(2, '0')).join('')}`;
-}
-
-/**
- * Ticket paper, coloured by class as old Indian cinema tickets were: films on gold, series on teal, anime
- * on pink, faint enough that the card still reads as the app's own. `ink` prints the serial and the
- * engraving.
- */
-export function ticketPaper(kind: MediaKind, theme: Theme) {
-  return {
-    paper: mix(theme.card, KIND_COLORS[kind], theme.dark ? 0.075 : 0.16),
-    border: mix(theme.border, KIND_COLORS[kind], theme.dark ? 0.18 : 0.3),
-    ink: kindColor(kind, theme),
-    print: theme.dark ? 0.09 : 0.14,
-  };
-}
-
-/** The engraved security print behind a ticket. Sits first inside the ticket, which clips it. */
-export function TicketPrint({ kind, theme }: { kind: MediaKind; theme: Theme }) {
-  const p = ticketPaper(kind, theme);
-  return <Image source={PAPER_PRINT} style={[StyleSheet.absoluteFill, { opacity: p.print, tintColor: p.ink, width: '100%', height: '100%' }]} resizeMode="cover" pointerEvents="none" />;
-}
-
 /**
  * One diary entry as a row (Poster and print): the day, the poster, the title and year, the kind and how far,
  * your stars, and your first line in serif. A loved title has the heart at its right, where the ticket's stamp
- * was. Everything the ticket showed is here; the ticket itself (`TicketStub`) stays for the LOGGED stamp.
+ * was. Everything the ticket showed is here.
  */
 export function DiaryRow({ entry, theme, onPress, onLongPress }: { entry: Entry; theme: Theme; onPress: () => void; onLongPress?: () => void }) {
   const { day, weekday } = dayParts(entry.watchedOn);
@@ -140,17 +111,6 @@ export function monthPicture(entries: Entry[]): string | null {
   return best ? (best.backdropUrl ?? best.posterUrl) : null;
 }
 
-/** A ticket's tear line: a perforation with a notch punched out of each edge. Its ticket has 7dp of padding above and below. */
-export function TicketTear({ theme, border }: { theme: Theme; border: string }) {
-  return (
-    <View style={styles.tear}>
-      <View style={[styles.notch, styles.notchTop, { backgroundColor: theme.hole, borderColor: border }]} />
-      <View style={[styles.dashes, { borderColor: border }]} />
-      <View style={[styles.notch, styles.notchBottom, { backgroundColor: theme.hole, borderColor: border }]} />
-    </View>
-  );
-}
-
 /** A poster on the wall (grid layout), with stars and a heart under it. */
 export function PosterTile({ entry, theme, width, onPress }: { entry: Entry; theme: Theme; width: number; onPress: () => void }) {
   return (
@@ -181,11 +141,6 @@ const styles = StyleSheet.create({
   bandMeta: { fontFamily: fonts.uiSemibold, fontSize: 13, marginTop: 2 },
   bandShare: { flexDirection: 'row', alignItems: 'center', gap: 6, borderRadius: 20, minHeight: 40, paddingHorizontal: 14 },
   bandShareText: { fontFamily: fonts.uiBold, fontSize: 14 },
-  tear: { alignSelf: 'stretch', width: NOTCH, alignItems: 'center', marginVertical: -7, marginLeft: -6 },
-  dashes: { flex: 1, borderLeftWidth: 1.5, borderStyle: 'dashed' },
-  notch: { width: NOTCH, height: NOTCH / 2, borderWidth: StyleSheet.hairlineWidth },
-  notchTop: { borderBottomLeftRadius: NOTCH, borderBottomRightRadius: NOTCH, borderTopWidth: 0 },
-  notchBottom: { borderTopLeftRadius: NOTCH, borderTopRightRadius: NOTCH, borderBottomWidth: 0 },
   body: { flex: 1, gap: 3 },
   title: { fontSize: font.body, fontWeight: '700', lineHeight: 19 },
   meta: { flexDirection: 'row', alignItems: 'center', gap: 6 },

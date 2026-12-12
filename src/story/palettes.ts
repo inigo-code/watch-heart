@@ -149,7 +149,7 @@ export function photoFade(p: Palette, height: number, from: number, solid = 1): 
 }
 
 export const LAYOUTS: { value: StoryLayout; label: string }[] = [
-  { value: 'strip', label: 'Film strip' },
-  { value: 'tickets', label: 'Tickets' },
+  { value: 'strip', label: 'Posters' },
+  { value: 'tickets', label: 'List' },
   { value: 'spotlight', label: 'Spotlight' },
 ];

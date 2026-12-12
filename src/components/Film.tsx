@@ -13,7 +13,7 @@ import { KIND_COLORS, font, fonts, kindColor } from '@/lib/theme';
 import type { Theme } from '@/lib/theme';
 import type { MediaKind } from '@/store/types';
 
-// The film-flavoured building blocks: posters, stars, kind badges, sprocket strips and filter chips.
+// The film-flavoured building blocks: posters, stars, kind badges and filter chips.
 
 /** A 2:3 poster. Without an image it shows a slate with the title in marquee letters. */
 export function Poster({ uri, title, width, theme, radius = 6, style }: {
@@ -164,17 +164,6 @@ export function KindBadge({ kind, theme, small, onPicture }: { kind: MediaKind; 
   );
 }
 
-/** A row of sprocket holes, like the edge of a strip of film. */
-export function Sprockets({ color, count = 14, hole = 7 }: { color: string; count?: number; hole?: number }) {
-  return (
-    <View style={styles.sprockets} pointerEvents="none">
-      {Array.from({ length: count }, (_, i) => (
-        <View key={i} style={{ width: hole * 1.4, height: hole, borderRadius: 2, backgroundColor: color }} />
-      ))}
-    </View>
-  );
-}
-
 /** A filter chip in typewriter caps. */
 export function Chip({ label, active, icon, color, theme, onPress }: {
   label: string;
@@ -210,7 +199,6 @@ const styles = StyleSheet.create({
   badgeSmall: { paddingHorizontal: 4, paddingVertical: 0 },
   badgeText: { fontFamily: fonts.uiSemibold, fontSize: font.caption },
   badgeTextSmall: { fontSize: 12 },
-  sprockets: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 6 },
   chip: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 32, paddingHorizontal: 12, borderRadius: 16, borderWidth: 1 },
   chipText: { fontFamily: fonts.uiSemibold, fontSize: font.caption },
 });

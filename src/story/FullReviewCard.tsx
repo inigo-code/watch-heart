@@ -6,7 +6,7 @@ import { Image, StyleSheet, View } from 'react-native';
 
 import { Text } from '@/components/AppText';
 import { CardBrand } from '@/components/BrandTitle';
-import { admit } from '@/lib/companions';
+import { party } from '@/lib/companions';
 import { friendlyDate } from '@/lib/dates';
 import { fitReview, headingOf } from '@/lib/review';
 import { KIND_LABEL } from '@/lib/stats';
@@ -30,6 +30,9 @@ const BODY_W = STORY_W - PAD * 2;
  * A long review as a story: the poster, title and stars small at the top, and the words filling the rest of the
  * card, as large as they fit (src/lib/review.ts fitReview). Too long even at the smallest size, it ends in "…".
  */
+/** Instrument Serif's widest run of letters, as a share of its size (Courier's was 0.6): what `fitReview` counts by. */
+const SERIF_EM = 0.5;
+
 export const FullReviewCard = forwardRef<StoryHandle, Props>(function FullReviewCard({ entry, palette, onReady }, ref) {
   const p = PALETTES[palette];
   const [loaded, setLoaded] = useState(!entry.posterUrl);
@@ -37,7 +40,7 @@ export const FullReviewCard = forwardRef<StoryHandle, Props>(function FullReview
   const [area, setArea] = useState(0);
   useEffect(() => onReady?.(loaded && area > 0), [loaded, area, onReady]);
   const heading = headingOf(entry);
-  const fit = useMemo(() => (area ? fitReview(entry.review, BODY_W, area) : null), [entry.review, area]);
+  const fit = useMemo(() => (area ? fitReview(entry.review, BODY_W, area, 20, 14, SERIF_EM) : null), [entry.review, area]);
   const meta = [KIND_LABEL[entry.kind].toUpperCase(), entry.year, entry.progress ? plainProgress(entry.progress) : null].filter(Boolean).join(', ');
   const stars = [];
   for (let i = 1; i <= 5; i++) {
@@ -103,7 +106,7 @@ export const FullReviewCard = forwardRef<StoryHandle, Props>(function FullReview
         </View>
 
         <View style={styles.foot}>
-          <CardStub p={p} left={admit(entry.companions?.length ?? 0)} right={friendlyDate(entry.watchedOn).toUpperCase()} />
+          <CardStub p={p} left={party(entry.companions?.length ?? 0)} right={friendlyDate(entry.watchedOn).toUpperCase()} />
           <CardBrand color={p.muted} style={styles.brand} />
         </View>
       </View>
@@ -125,10 +128,10 @@ const styles = StyleSheet.create({
   meta: { ...CARD_TYPE.label, letterSpacing: 0.6 },
   rating: { flexDirection: 'row', alignItems: 'center', marginTop: 2 },
   rule: { borderTopWidth: 1, borderStyle: 'dashed', marginVertical: 16 },
-  heading: { fontFamily: fonts.ticketBold, fontSize: 15, lineHeight: 20, marginBottom: 10, textAlign: 'center' },
+  heading: { fontFamily: fonts.uiBold, fontSize: 16, lineHeight: 21, marginBottom: 10, textAlign: 'center' },
   body: { flex: 1, overflow: 'hidden' },
   // Justified: the spaces stretch, so where lines break (and so fitReview's count) is the same as left-aligned.
-  words: { fontFamily: fonts.ticket, textAlign: 'justify' },
+  words: { fontFamily: fonts.note, textAlign: 'justify' },
   foot: { alignItems: 'center', paddingTop: 14 },
   brand: { marginTop: 10 },
 });

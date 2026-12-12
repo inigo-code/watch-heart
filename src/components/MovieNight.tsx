@@ -8,12 +8,11 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text } from '@/components/AppText';
 import { BottomSheet } from '@/components/BottomSheet';
 import { useConfirm } from '@/components/Confirm';
-import { TicketPrint, TicketTear, ticketPaper } from '@/components/Diary';
 import { Poster } from '@/components/Film';
 import { useToast } from '@/components/Toast';
 import { openInGoogleCalendar, shareCalendarFile } from '@/lib/calendar';
 import { askToRemindOnTime, canRemindOnTime, cancelMovieNight, hasAlarmSwitch, scheduleMovieNight } from '@/lib/movieNight';
-import { font, fonts } from '@/lib/theme';
+import { bigNumber, font, fonts } from '@/lib/theme';
 import type { Theme } from '@/lib/theme';
 import { useSettings } from '@/settings/SettingsProvider';
 import type { MovieNight } from '@/settings/SettingsProvider';
@@ -269,18 +268,15 @@ const nightTitle = (n: MovieNight): Title => ({
 export function MovieNightCard({ night, theme, showTitle }: { night: MovieNight; theme: Theme; showTitle?: boolean }) {
   const { cancel } = useMovieNights();
   const [editing, setEditing] = useState(false);
-  const p = ticketPaper(night.kind, theme);
   const d = new Date(night.at);
   const time = d.toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true }).replace(' ', '');
   return (
-    <View style={[styles.ticket, { backgroundColor: p.paper, borderColor: p.border }]}>
-      <TicketPrint kind={night.kind} theme={theme} />
-      <View style={styles.stub} accessible accessibilityLabel={`Planned for ${nightLabel(night.at)}`}>
-        <Text style={[styles.stubDay, { color: theme.textMuted }]}>{d.toLocaleDateString('en-GB', { weekday: 'short' }).toUpperCase()}</Text>
-        <Text style={[styles.stubDate, { color: theme.text }]}>{d.getDate()}</Text>
-        <Text style={[styles.stubTime, { color: theme.textMuted }]}>{time.toUpperCase()}</Text>
+    <View style={[styles.ticket, { backgroundColor: theme.card, borderColor: theme.border }]}>
+      <View style={[styles.stub, { borderRightColor: theme.border }]} accessible accessibilityLabel={`Planned for ${nightLabel(night.at)}`}>
+        <Text style={[styles.stubDay, { color: theme.textMuted }]} maxFontSizeMultiplier={1.3}>{d.toLocaleDateString('en-GB', { weekday: 'short' })}</Text>
+        <Text style={[styles.stubDate, { color: theme.text }]} maxFontSizeMultiplier={1.2}>{d.getDate()}</Text>
+        <Text style={[styles.stubTime, { color: theme.textMuted }]} maxFontSizeMultiplier={1.3}>{time}</Text>
       </View>
-      <TicketTear theme={theme} border={p.border} />
       <Pressable
         onPress={() => (showTitle ? router.push({ pathname: '/title/[id]', params: { id: night.sourceId } }) : setEditing(true))}
         accessibilityRole="button"
@@ -289,7 +285,7 @@ export function MovieNightCard({ night, theme, showTitle }: { night: MovieNight;
       >
         {showTitle && <Poster uri={night.posterUrl} title={night.title} width={40} theme={theme} radius={3} />}
         <View style={{ flex: 1, gap: 2 }}>
-          <Text style={[styles.admit, { color: theme.textMuted }]}>{'ADMIT ONE   PLANNED'}</Text>
+          <Text style={[styles.admit, { color: theme.textMuted }]}>Planned</Text>
           <Text style={[styles.cardWhen, { color: theme.text }]} numberOfLines={2}>
             {showTitle ? night.title : nightLabel(night.at)}
           </Text>
@@ -317,14 +313,14 @@ const styles = StyleSheet.create({
   sheetSub: { fontFamily: fonts.ui, fontSize: font.caption, lineHeight: 17, marginBottom: 4 },
   option: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 50, borderRadius: 12, borderWidth: 1, paddingHorizontal: 14 },
   optionText: { fontSize: font.body, fontWeight: '600' },
-  // The same paper and tear as a Diary ticket.
-  ticket: { flexDirection: 'row', alignItems: 'center', borderRadius: 10, borderWidth: StyleSheet.hairlineWidth, paddingVertical: 7, paddingRight: 6, gap: 10, overflow: 'hidden' },
-  stub: { minWidth: 64, paddingLeft: 8, alignItems: 'center' },
-  stubDay: { fontFamily: fonts.ticketBold, fontSize: 12, letterSpacing: 1 },
-  stubDate: { fontFamily: fonts.display, fontSize: 30, lineHeight: 31, includeFontPadding: false },
-  stubTime: { fontFamily: fonts.ticketBold, fontSize: 11 },
+  // A plain card (Poster and print): the day in a big number at the left, behind a hairline.
+  ticket: { flexDirection: 'row', alignItems: 'center', borderRadius: 14, borderWidth: 1, paddingVertical: 8, paddingRight: 6, gap: 10, overflow: 'hidden' },
+  stub: { minWidth: 68, paddingHorizontal: 8, alignItems: 'center', alignSelf: 'stretch', justifyContent: 'center', borderRightWidth: StyleSheet.hairlineWidth },
+  stubDay: { fontFamily: fonts.uiSemibold, fontSize: 12 },
+  stubDate: { ...bigNumber, fontSize: 26, lineHeight: 30 },
+  stubTime: { fontFamily: fonts.uiSemibold, fontSize: 12 },
   cardMain: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 4 },
-  admit: { fontFamily: fonts.ticketBold, fontSize: 11, letterSpacing: 1 },
+  admit: { fontFamily: fonts.uiSemibold, fontSize: font.caption },
   cardWhen: { fontSize: font.body, fontWeight: '700' },
   cardTitle: { fontFamily: fonts.ui, fontSize: font.caption },
   cancel: { padding: 6 },
