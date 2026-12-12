@@ -4,6 +4,8 @@ import * as Sharing from 'expo-sharing';
 import { Platform } from 'react-native';
 
 import { APP_NAME, APP_SLUG } from '@/lib/app';
+import { UNREADABLE_PICK } from '@/lib/errors';
+import { noteError } from '@/lib/problemLog';
 import { toHtml } from '@/lib/richText';
 import { contextLabel, deviceLabel } from '@/lib/viewing';
 import type { Entry, WatchItem } from '@/store/types';
@@ -112,7 +114,14 @@ export async function pickBackup(): Promise<Backup | null> {
   const res = await DocumentPicker.getDocumentAsync({ type: ['application/json', 'text/plain', '*/*'], copyToCacheDirectory: true });
   if (res.canceled || !res.assets?.[0]) return null;
   const asset = res.assets[0];
-  const text = Platform.OS === 'web' ? await (await fetch(asset.uri)).text() : await new File(asset.uri).text();
+  let text: string;
+  try {
+    text = Platform.OS === 'web' ? await (await fetch(asset.uri)).text() : await new File(asset.uri).text();
+  } catch (e) {
+    // Android can refuse a picked file (seen in Expo Go as "Missing 'READ' permission"): say it in plain words.
+    noteError(e, 'Reading a picked backup file');
+    throw new Error(UNREADABLE_PICK);
+  }
 
   let data: Backup;
   try {

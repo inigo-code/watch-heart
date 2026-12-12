@@ -6,6 +6,9 @@ import { noteError } from '@/lib/problemLog';
 
 export const NO_CONNECTION = 'No connection. Check your internet and try again.';
 
+/** When the phone won't let the app read a file just picked. */
+export const UNREADABLE_PICK = "Couldn't open that file. Save it to Downloads and pick it again.";
+
 const NETWORK =
   /network request failed|fetch failed|failed to fetch|load failed|network ?error|unknownhost|unable to resolve host|no address associated|connectexception|failed to connect|connection (?:refused|reset|abort|closed)|sockettimeout|timed? ?out|econn|enotfound|enetunreach|ssl|unreachable|internet connection appears to be offline/i;
 

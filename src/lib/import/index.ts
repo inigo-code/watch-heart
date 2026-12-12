@@ -3,6 +3,8 @@ import { File } from 'expo-file-system';
 import { gunzipSync, strFromU8, unzipSync } from 'fflate';
 import { Platform } from 'react-native';
 
+import { UNREADABLE_PICK } from '@/lib/errors';
+import { noteError } from '@/lib/problemLog';
 import type { Entry, WatchItem } from '@/store/types';
 
 import { records } from './common';
@@ -151,7 +153,12 @@ export function readImport(picked: Picked[]): ImportBundle {
 
 async function bytesOf(uri: string): Promise<Uint8Array> {
   if (Platform.OS === 'web') return new Uint8Array(await (await fetch(uri)).arrayBuffer());
-  return new File(uri).bytes();
+  try {
+    return await new File(uri).bytes();
+  } catch (e) {
+    noteError(e, 'Reading a picked import file');
+    throw new Error(UNREADABLE_PICK);
+  }
 }
 
 /** Lets you pick one or more export files and reads them. Null if cancelled. */
