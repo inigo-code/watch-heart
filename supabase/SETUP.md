@@ -87,8 +87,8 @@ notification through Expo's push service, using `pg_net` (it turns that extensio
    folder. Skip the console's "Add Firebase SDK" step: expo-notifications brings what push needs at build time, and
    `app.config.js` adds the file to the build when it's there. It's kept out of git (`.gitignore`): Firebase says it's
    safe inside an app, but it holds a Google API key and this repo is public. A build made without it works, without push.
-   EAS's build servers only get what git tracks, so give them the file as a secret variable, once (Inigo runs it):
-   `npx eas-cli@latest env:create --name GOOGLE_SERVICES_JSON --type file --value ./google-services.json --visibility secret --environment preview --environment production`.
+   EAS's build servers only get what git tracks, so give them the file as a secret variable, once (Inigo runs it, in the Watch Heart folder):
+   `npx eas-cli@latest env:set --name GOOGLE_SERVICES_JSON --type file --value ./google-services.json --visibility secret --environment preview --environment production`.
    `app.config.js` uses that variable on EAS and the local file everywhere else.
 3. **Project settings → Service accounts → Generate new private key**. That file *is* secret: don't commit it.
    Run `npx eas-cli@latest credentials`, Android, production, **Google Service Account → Manage your Google
