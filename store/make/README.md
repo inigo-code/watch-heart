@@ -1,18 +1,18 @@
 # Store graphics
 
-How the Google Play pictures in `store/graphics` are made: real screens of the app with a made-up demo diary, put into frames with captions. Made 2026-12-05 from What's new 1.9.14.
+How the Google Play pictures in `store/graphics` are made: real screens of the app with a made-up demo diary, put into frames with captions. Made 2026-12-12 from What's new 1.9.18 (the Poster and print look).
 
 | File | What it shows | Screens |
 |---|---|---|
-| `screenshots/01.png` | Every viewing, a ticket: the Diary as ticket stubs | `diary` |
-| `screenshots/02.png` | Your week at a glance: Home with This week (weekday names), Continue watching, Up next | `home` |
+| `screenshots/01.png` | Your diary, month by month: the Diary with its stats and the December band | `diary` |
+| `screenshots/02.png` | What’s up next: Home with the Up next picture and This week | `home` |
 | `screenshots/03.png` | Everything about a title: Dune: Part Two, scores, where to watch, cast | `title`, `title-more` |
 | `screenshots/04.png` | Episode by episode: ticks on an unknown day, yesterday and today | `episodes`, `episodes-list` |
 | `screenshots/05.png` | Your month as a story: the Recap, Spotlight layout | `story` |
 | `screenshots/06.png` | Keep the memory: a memory story with a photo, Warm filter and a line of text | `memory` |
 | `screenshots/07.png` | Find your next favourite: Discover's lists and award winners | `discover` |
 | `screenshots/08.png` | Can't decide? Pick for me, on the Watchlist | `pick` |
-| `feature-graphic.png` | Logo, "Every viewing, a ticket.", the Diary and Home | `diary`, `home` |
+| `feature-graphic.png` | Logo, "Every film you watch, kept in your own diary", the Diary and Home | `diary`, `home` |
 | `icon-512.png` | The app icon (only redrawn with `node store/make/compose.mjs icon`) | `assets/icon.png` |
 
 All are 24-bit PNGs with no alpha: screenshots 1080 × 1920 (9:16), feature graphic 1024 × 500.
@@ -45,12 +45,12 @@ The screens come from the web build (`watch-heart-web` in `..\.claude\launch.jso
    - `diary`: `/diary`.
    - `home`: `/`.
    - `title`: `/title/movie:693134`; `title-more` is the same page scrolled 610.
-   - `story`: `/recap`, Nov, Spotlight.
-   - `memory`: `/card/demo-entry-12?style=memory`. Run `upload "Choose a photo" <full path>\photos\dusk-5.jpg`, type into the "A line of your own" field, then pick Warm. If the preview draws small in a corner, press Review and then Memory.
+   - `story`: `/recap`, Spotlight, then `fit` before the shot.
+   - `memory`: `/card/demo-entry-12?style=memory`. Run `upload "Choose a photo" <full path>\photos\dusk-5.jpg`, type into the "A line of your own" field, then pick Warm. Run `fit` before the shot (the preview draws small in a corner otherwise). Leaving the page clears the photo.
    - `discover`: `/search`, Discover, scrolled 100.
    - `pick`: `/watchlist`, then `tap 216 186` (Can’t decide? Pick for me).
 6. `node store/make/cdp.mjs close`, delete the profile folder and `keys.env`, then run `compose.mjs`.
 
-**The website's phone screens** (`Sites\Watch Heartssets\screens\diary.webp`, `entry.webp`, `pick.webp`, 824 × 1784) come from the same session with `WH_SIZE=412x892x2` set and a `.webp` path: `shot x <path>\diary.webp` on `/diary`, `entry.webp` on `/entry/demo-entry-04` (Past Lives), `pick.webp` on `/watchlist` after `tap 206 171`. Update the `alt` text in the site's `index.html` to what the new screens show.
+**The website's phone screens** (`Sites\Watch Heart\assets\screens\diary.webp`, `entry.webp`, `pick.webp`, 824 × 1784) come from the same session with `WH_SIZE=412x892x2` set and a `.webp` path: `shot x <path>\diary.webp` on `/diary`, `entry.webp` on `/entry/demo-entry-04` (Past Lives), `pick.webp` on `/watchlist` after tapping Pick for me. Update the `alt` text in the site's `index.html` to what the new screens show.
 
 `photos/dusk-5.jpg` is a generated landscape (`..\Tools\scene.py`, seed 5), so no real photo is used. TMDB data and posters need TMDB's attribution, which the listing text carries. The web build has two quirks to avoid: long month names in the Film strip story get cut ("NOVEMB…") because `adjustsFontSizeToFit` doesn't work on the web, and flags show as letters.

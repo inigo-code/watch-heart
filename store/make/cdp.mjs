@@ -150,6 +150,9 @@ if (cmd === 'open') {
       await c.evaluate('document.activeElement.blur(), 1');
       await sleep(800);
       console.log('typed', args[1]);
+    } else if (cmd === 'fit') {
+      // The story preview draws small in a corner in headless Edge at 2.5x: scale the 360x640 story to fill its preview box.
+      console.log('fit', await c.evaluate("(()=>{const out=[];[...document.querySelectorAll('div')].filter(d=>d.offsetWidth===360&&d.offsetHeight===640).forEach(d=>{const p=d.parentElement;const s=p.offsetWidth/360;d.style.transformOrigin='0 0';d.style.transform=`scale(${s})`;const q=p;const box=q.parentElement;const ds=box.offsetWidth/q.offsetWidth;q.style.transformOrigin='0 0';q.style.transform=`scale(${ds})`;out.push(p.offsetWidth+' up '+s+' down '+ds.toFixed(3))});return out.join(' | ')||'none'})()"));
     } else if (cmd === 'tap') {
       await press(c, { x: Number(args[0]), y: Number(args[1]) });
       await sleep(1200);
