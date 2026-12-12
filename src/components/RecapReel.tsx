@@ -12,13 +12,12 @@ import { fonts } from '@/lib/theme';
 import type { Theme } from '@/lib/theme';
 import type { Entry } from '@/store/types';
 
-const FRAME = 64;
+const FRAME = 76;
 const GAP = 8;
-const ON_STRIP = 'rgba(244,239,230,0.6)';
 
 /**
- * The month (or year) as a reel of film: each title once, in the order you watched it, with the day printed on
- * the strip's edge like a film's edge code. The busiest day's frames are lit. A frame opens its entry.
+ * The month (or year) in order (Poster and print): each title once, in the order you watched it, its poster with
+ * the day under it. The busiest day's posters are ringed in gold. A poster opens its entry.
  */
 export function RecapReel({ entries, theme }: { entries: Entry[]; theme: Theme }) {
   const frames = useMemo(
@@ -26,7 +25,6 @@ export function RecapReel({ entries, theme }: { entries: Entry[]; theme: Theme }
     [entries],
   );
   const busiest = useMemo(() => busiestDay(entries), [entries]);
-  const holes = theme.dark ? theme.border : theme.bg;
   const busiestWords = busiest ? (({ weekday, day, month }) => `${weekday} ${day} ${month}`)(dayParts(busiest.day)) : '';
 
   return (
@@ -36,7 +34,7 @@ export function RecapReel({ entries, theme }: { entries: Entry[]; theme: Theme }
         data={frames}
         keyExtractor={(e) => e.id}
         showsHorizontalScrollIndicator={false}
-        style={[rail.edge, { backgroundColor: theme.dark ? '#000000' : theme.text }]}
+        style={rail.edge}
         contentContainerStyle={styles.row}
         initialNumToRender={8}
         windowSize={5}
@@ -46,19 +44,17 @@ export function RecapReel({ entries, theme }: { entries: Entry[]; theme: Theme }
           const lit = busiest?.day === e.watchedOn;
           return (
             <View style={styles.cell}>
-              <Holes color={holes} />
               <Tap
                 onPress={() => router.push({ pathname: '/entry/[id]', params: { id: e.id } })}
                 accessibilityRole="button"
                 accessibilityLabel={`${e.title}, ${weekday} ${day} ${month}`}
-                style={[styles.frame, { borderColor: lit ? theme.accentOnDark : 'transparent' }]}
+                style={[styles.frame, { borderColor: lit ? theme.accent : 'transparent' }]}
               >
-                <Poster uri={e.posterUrl} title={e.title} width={FRAME - 3} theme={theme} radius={2} />
+                <Poster uri={e.posterUrl} title={e.title} width={FRAME - 4} theme={theme} radius={5} />
               </Tap>
-              <Text style={[styles.code, { color: lit ? theme.accentOnDark : ON_STRIP }]} maxFontSizeMultiplier={1.2} numberOfLines={1}>
-                {`${day} ${month.toUpperCase()}`}
+              <Text style={[styles.code, { color: lit ? theme.text : theme.textMuted }]} maxFontSizeMultiplier={1.2} numberOfLines={1}>
+                {`${day} ${month}`}
               </Text>
-              <Holes color={holes} />
             </View>
           );
         }}
@@ -71,24 +67,11 @@ export function RecapReel({ entries, theme }: { entries: Entry[]; theme: Theme }
   );
 }
 
-/** A frame's share of the strip's perforation, so the holes scroll with the film. */
-function Holes({ color }: { color: string }) {
-  return (
-    <View style={styles.holes} pointerEvents="none">
-      {[0, 1, 2].map((i) => (
-        <View key={i} style={[styles.hole, { backgroundColor: color }]} />
-      ))}
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   wrap: { gap: 8 },
-  row: { paddingHorizontal: 16, gap: GAP },
-  cell: { width: FRAME, paddingVertical: 5, gap: 5, alignItems: 'center' },
-  frame: { borderWidth: 1.5, borderRadius: 3, overflow: 'hidden' },
-  code: { fontFamily: fonts.ticketBold, fontSize: 10, letterSpacing: 0.5 },
-  holes: { flexDirection: 'row', justifyContent: 'space-around', alignSelf: 'stretch' },
-  hole: { width: 7, height: 5, borderRadius: 1.5 },
+  row: { paddingHorizontal: 16, paddingVertical: 2, gap: GAP },
+  cell: { width: FRAME, gap: 6, alignItems: 'center' },
+  frame: { borderWidth: 2, borderRadius: 7, overflow: 'hidden' },
+  code: { fontFamily: fonts.uiSemibold, fontSize: 12 },
   caption: { fontFamily: fonts.ui, fontSize: 13, lineHeight: 18 },
 });

@@ -167,14 +167,19 @@ Recap, set-up), big numbers in bold sans (Diary, Recap, profile, friend, lists, 
 Up next hero and plain This week, the Diary as rows under a month band (`DiaryRow`, `MonthBand`), the title page's
 programme note (`ProgrammeNote`: your newest review on cream above the viewing rows), the Log flourish (`LoggedStamp`:
 the poster lifts and your note slides out from under it), the Watchlist's Pick for me as the screen's one gold block,
-Episodes led by the show's still with its title in poster capitals, and reviews in the serif (entry, friend, friend's
-entry, friends on a title; italic runs use the serif's italic).
+Episodes led by the show's still with its title in poster capitals, reviews in the serif (entry, friend, friend's
+entry, friends on a title; italic runs use the serif's italic), empty pages as one dashed poster slot with the tab's
+icon and one gold button (`EmptyScene`), the entry page's viewing as a plain card (the day as a big number beside
+what you noted, sentence case, no typewriter), and Recap's titles as a poster row "In the order you watched" with the
+day under each and the busiest day ringed in gold (`RecapReel`, no black strip or sprockets).
 
 Left as they were, on purpose: the title page has no rating bars (there is no per-title rating spread to draw, and
 inventing one would lie), Recap keeps its order (it is mostly the story maker; moving the numbers up pushes the share
-preview off screen), small ticket labels on the entry page keep the typewriter face until that page is redrawn, and the
-widget keeps its native fonts until the next app build.
+preview off screen), the story card's layouts (Film strip, Tickets, Spotlight) stay as choices for the shared picture, the
+About page keeps its sprocket edge, a planned movie night stays a ticket, and the widget keeps its native fonts until
+the next app build.
 
 watchheart.in has the same look by hand (it has its own CSS, not the app's theme): the tokens and gold, Instrument
 Serif, page titles and numbers in bold sans, Home's Up next hero and plain This week, Diary rows under month bands,
-the title page's notes, the Watchlist's gold block, and reviews in the serif.
+the title page's notes, the Watchlist's gold block, reviews in the serif, empty pages as a dashed poster slot, the
+entry page's plain viewing card in sentence case, and Recap's posters in plain rows "In the order you watched".

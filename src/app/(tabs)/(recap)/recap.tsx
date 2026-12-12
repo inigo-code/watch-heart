@@ -78,7 +78,7 @@ export default function RecapScreen() {
           scene="strip"
          
           icon="recap"
-          title="Nothing on the reel yet"
+          title="Nothing to recap yet"
           text={
             all.length
               ? 'Your diary’s entries have no watch dates, so they can’t go in a month. What you log from now on shows up here.'
@@ -121,7 +121,7 @@ export default function RecapScreen() {
               </View>
 
               <View style={styles.reel}>
-                <Label theme={theme}>The reel</Label>
+                <Label theme={theme}>In the order you watched</Label>
                 <RecapReel entries={chosen} theme={theme} />
               </View>
 

@@ -11,7 +11,6 @@ import { Hero, heroHeight } from '@/components/Hero';
 import { trackable } from '@/api/episodes';
 import { DangerButton } from '@/components/DangerButton';
 import { AddToList } from '@/components/lists/AddToList';
-import { TicketPrint, ticketPaper } from '@/components/Diary';
 import { ConfirmTrash } from '@/components/ConfirmTrash';
 import { ReviewText } from '@/components/ReviewText';
 import { hasReview } from '@/lib/review';
@@ -29,7 +28,7 @@ import { TopScrim } from '@/components/TopScrim';
 import { dayParts, friendlyDate } from '@/lib/dates';
 import { easeNextLayout } from '@/lib/motion';
 import { viewingLine } from '@/lib/viewing';
-import { font, fonts, useTheme } from '@/lib/theme';
+import { bigNumber, font, fonts, useTheme } from '@/lib/theme';
 import { useLists } from '@/lists/ListsProvider';
 import { useDiary } from '@/store/DiaryStore';
 import type { Title } from '@/store/types';
@@ -81,7 +80,6 @@ export default function EntryScreen() {
   const onLists = listsWith(entry);
   const { day, weekday, month } = dayParts(entry.watchedOn);
   const hideReview = entry.spoilers && !reveal;
-  const paper = ticketPaper(entry.kind, theme);
 
   const remove = () => {
     deleteEntry(entry.id);
@@ -115,19 +113,20 @@ export default function EntryScreen() {
         />
 
         <View style={styles.body}>
-          <View style={[styles.ticket, { backgroundColor: paper.paper, borderColor: paper.border }]}>
-            <TicketPrint kind={entry.kind} theme={theme} />
-            {/* Undated: the same "DATE ?" stub as the diary's ticket, not the day it was logged. */}
-            <View style={[styles.stub, { borderRightColor: paper.border }]}>
-              <Text style={[styles.stubSmall, { color: theme.textMuted }]}>{entry.undated ? 'DATE' : weekday.toUpperCase()}</Text>
-              <Text style={[styles.stubDay, { color: theme.text }]}>{entry.undated ? '?' : day}</Text>
-              {!entry.undated && <Text style={[styles.stubSmall, { color: theme.textMuted }]}>{month.toUpperCase()}</Text>}
+          {/* The viewing (Poster and print): the day in a big number beside what you noted, on a plain card. */}
+          <View style={[styles.ticket, { backgroundColor: theme.card, borderColor: theme.border }]}>
+            {/* Undated: "Date ?", as in the diary's row, not the day it was logged. */}
+            <View style={[styles.stub, { borderRightColor: theme.border }]}>
+              <Text style={[styles.stubSmall, { color: theme.textMuted }]} maxFontSizeMultiplier={1.3}>{entry.undated ? 'Date' : weekday}</Text>
+              <Text style={[styles.stubDay, { color: theme.text }]} maxFontSizeMultiplier={1.2}>{entry.undated ? '?' : day}</Text>
+              {!entry.undated && <Text style={[styles.stubSmall, { color: theme.textMuted }]} maxFontSizeMultiplier={1.3}>{month}</Text>}
             </View>
             <View style={styles.ticketBody}>
               <Text style={[styles.watched, { color: theme.textMuted }]}>
-                {entry.season ? `SEASON ${entry.season}, ` : ''}
-                {/* The stub already has the day and month; the line adds the year. */}
-                {entry.rewatch ? 'REWATCHED' : 'WATCHED'}{entry.undated ? ', DATE UNKNOWN' : ` IN ${entry.watchedOn.slice(0, 4)}`}
+                {entry.season ? `Season ${entry.season}, ` : ''}
+                {/* The day and month are beside it; the line adds the year. */}
+                {entry.season ? (entry.rewatch ? 'rewatched' : 'watched') : entry.rewatch ? 'Rewatched' : 'Watched'}
+                {entry.undated ? ', date unknown' : ` in ${entry.watchedOn.slice(0, 4)}`}
               </Text>
               <View style={styles.line}>
                 {entry.rating ? (
@@ -141,7 +140,7 @@ export default function EntryScreen() {
               {!!entry.companions?.length && (
                 <View style={styles.with}>
                   <Ionicons name="people" size={15} color={theme.textMuted} />
-                  <Text style={[styles.withLabel, { color: theme.textMuted }]}>WITH</Text>
+                  <Text style={[styles.withLabel, { color: theme.textMuted }]}>With</Text>
                   {entry.companions.map((n) => (
                     <Pressable
                       key={n}
@@ -343,21 +342,21 @@ const styles = StyleSheet.create({
   characterName: { fontSize: font.body, fontWeight: '700' },
   characterActor: { fontFamily: fonts.ui, fontSize: font.caption },
   with: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginTop: 6 },
-  withLabel: { fontFamily: fonts.ticketBold, fontSize: font.caption, letterSpacing: 1.5 },
+  withLabel: { fontFamily: fonts.uiSemibold, fontSize: font.caption },
   withName: { fontSize: font.body, fontWeight: '700', textDecorationLine: 'underline' },
   missing: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 32 },
   missingText: { fontFamily: fonts.ui, fontSize: font.body, textAlign: 'center' },
   body: { padding: 16, gap: 20 },
   social: { gap: 12 },
-  ticket: { flexDirection: 'row', borderWidth: 1, borderRadius: 12, overflow: 'hidden' },
-  stub: { width: 76, alignItems: 'center', justifyContent: 'center', paddingVertical: 12, borderRightWidth: 1.5, borderStyle: 'dashed' },
-  stubSmall: { fontFamily: fonts.ticketBold, fontSize: 12, letterSpacing: 1 },
-  stubDay: { fontFamily: fonts.display, fontSize: 44, lineHeight: 46, includeFontPadding: false },
+  ticket: { flexDirection: 'row', borderWidth: 1, borderRadius: 16, overflow: 'hidden' },
+  stub: { width: 84, alignItems: 'center', justifyContent: 'center', paddingVertical: 14, borderRightWidth: StyleSheet.hairlineWidth },
+  stubSmall: { fontFamily: fonts.uiSemibold, fontSize: 13 },
+  stubDay: { ...bigNumber, fontSize: 40, lineHeight: 46 },
   ticketBody: { flex: 1, padding: 14, gap: 8, justifyContent: 'center' },
-  watched: { fontFamily: fonts.ticketBold, fontSize: 12, letterSpacing: 1.2 },
+  watched: { fontFamily: fonts.uiSemibold, fontSize: font.caption },
   line: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  unrated: { fontFamily: fonts.ticket, fontSize: font.body },
-  progress: { fontFamily: fonts.ticket, fontSize: font.footnote },
+  unrated: { fontFamily: fonts.ui, fontSize: font.body },
+  progress: { fontFamily: fonts.uiMedium, fontSize: font.footnote },
   reviewWrap: { gap: 8 },
   review: { fontFamily: fonts.note, fontSize: 21, lineHeight: 28 },
   spoiler: { flexDirection: 'row', alignItems: 'center', gap: 10, borderWidth: 1, borderRadius: 10, padding: 16 },
